@@ -38,9 +38,9 @@
                             Dashboard
                         </a>
 
-                        @if(auth()->user()->role === 'p3m')
+                        @if(in_array(auth()->user()->role, ['p3m', 'rtpu']))
                             <a href="{{ route('inovasi.create') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('inovasi.create') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
-                                + Ajukan Inovasi
+                                + Tambah Inovasi
                             </a>
                         @endif
 

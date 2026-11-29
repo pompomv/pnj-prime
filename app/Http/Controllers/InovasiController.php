@@ -76,6 +76,8 @@ class InovasiController extends Controller
             'is_published'          => false,
         ]);
 
+        $actorLabel = Auth::user()->role === 'rtpu' ? 'RTPU' : 'Admin Jurusan/P3M';
+
         // Catat ke audit log
         AuditLog::create([
             'user_id'    => Auth::id(),
@@ -89,12 +91,12 @@ class InovasiController extends Controller
                 'tipe_item'  => $inovasi->tipe_item,
                 'pengaju_id' => $pengaju->id,
             ],
-            'deskripsi'  => 'Admin Jurusan/P3M menginput inovasi baru: ' . $inovasi->judul . ' (Pemilik: ' . $pengaju->name . ')',
+            'deskripsi'  => $actorLabel . ' menginput inovasi baru: ' . $inovasi->judul . ' (Pemilik: ' . $pengaju->name . ')',
             'ip_address' => request()->ip(),
         ]);
 
         return redirect()->route('dashboard')
-            ->with('success', 'Inovasi "' . $inovasi->judul . '" atas nama ' . $pengaju->name . ' berhasil diajukan ke antrian kurasi.');
+            ->with('success', 'Inovasi "' . $inovasi->judul . '" atas nama ' . $pengaju->name . ' berhasil ditambahkan dan masuk antrian validasi P3M.');
     }
 
     // ── Detail Inovasi ────────────────────────────────────────────────────────
@@ -102,8 +104,8 @@ class InovasiController extends Controller
     {
         $inovasi = Inovasi::with(['pengaju', 'kurator', 'penetapHarga', 'publisher', 'media'])->findOrFail($id);
 
-        // Hanya Admin Jurusan / P3M yang bisa edit saat status menunggu/revisi
-        $bisaEdit = Auth::user()->role === 'p3m'
+        // Admin Jurusan / P3M dan RTPU bisa edit saat status menunggu/revisi
+        $bisaEdit = in_array(Auth::user()->role, ['p3m', 'rtpu'], true)
             && in_array($inovasi->status_kurasi, ['menunggu_validasi', 'revisi']);
 
         return view('inovasi.show', compact('inovasi', 'bisaEdit'));
@@ -171,6 +173,8 @@ class InovasiController extends Controller
             'status_kurasi'         => $inovasi->status_kurasi === 'revisi' ? 'menunggu_validasi' : $inovasi->status_kurasi,
         ]);
 
+        $actorLabel = Auth::user()->role === 'rtpu' ? 'RTPU' : 'Admin Jurusan/P3M';
+
         AuditLog::create([
             'user_id'    => Auth::id(),
             'user_name'  => Auth::user()->name,
@@ -180,7 +184,7 @@ class InovasiController extends Controller
             'record_id'  => $inovasi->id,
             'nilai_lama' => $nilaiLama,
             'nilai_baru' => $inovasi->only(['pengaju_id', 'judul', 'deskripsi', 'status_kurasi']),
-            'deskripsi'  => 'Admin Jurusan/P3M memperbarui inovasi: ' . $inovasi->judul,
+            'deskripsi'  => $actorLabel . ' memperbarui inovasi: ' . $inovasi->judul,
             'ip_address' => request()->ip(),
         ]);
 

@@ -41,8 +41,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // ── PENGAJUAN INOVASI (Melalui Admin Jurusan / P3M) ───────────────────────
-    Route::middleware('role:p3m')->prefix('inovasi')->name('inovasi.')->group(function () {
+    // ── PENGAJUAN INOVASI (Melalui Admin Jurusan / P3M & RTPU) ────────────────
+    Route::middleware('role:p3m,rtpu')->prefix('inovasi')->name('inovasi.')->group(function () {
         Route::get('/ajukan',     [InovasiController::class, 'create'])->name('create');
         Route::post('/ajukan',    [InovasiController::class, 'store'])->name('store');
         Route::get('/{id}/edit',  [InovasiController::class, 'edit'])->name('edit');

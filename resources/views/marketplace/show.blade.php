@@ -85,12 +85,30 @@
                 </div>
 
                 {{-- Status Ketersediaan --}}
-                <div class="mt-4 p-3 bg-gray-50 rounded-2xl text-xs text-gray-600 flex items-center justify-between">
-                    <span>Ketersediaan:</span>
-                    @if($inovasi->tipe_item === 'produk_fisik')
-                        <span class="font-bold text-gray-900">{{ $inovasi->stok ?? 0 }} {{ $inovasi->satuan ?: 'unit' }} siap dipesan</span>
-                    @else
-                        <span class="font-bold text-teal-700">Tersedia untuk Booking Jadwal</span>
+                <div class="mt-4 p-3 {{ $inovasi->isPreOrder() ? 'bg-amber-50 border border-amber-200' : 'bg-gray-50' }} rounded-2xl text-xs text-gray-600 space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span>Ketersediaan:</span>
+                        @if($inovasi->tipe_item === 'produk_fisik')
+                            @if($inovasi->isPreOrder())
+                                <span class="font-bold text-amber-800">⏳ Dapat di-Pre-Order</span>
+                            @else
+                                <span class="font-bold text-emerald-700">✓ {{ $inovasi->stok }} {{ $inovasi->satuan ?: 'unit' }} siap dipesan</span>
+                            @endif
+                        @else
+                            <span class="font-bold text-teal-700">Tersedia untuk Booking Jadwal</span>
+                        @endif
+                    </div>
+                    @if($inovasi->isPreOrder())
+                        <p class="text-[11px] text-amber-800 leading-snug">
+                            @if(($inovasi->stok ?? 0) <= 0 && $inovasi->status_ketersediaan === 'tersedia')
+                                Stok saat ini habis — produk otomatis dialihkan ke <strong>Pre-Order</strong> agar tetap dapat dipesan.
+                            @else
+                                Produk diproduksi sesuai pesanan (Pre-Order).
+                            @endif
+                            @if($inovasi->estimasi_preorder)
+                                Estimasi pengerjaan: <strong>{{ $inovasi->estimasi_preorder }}</strong>.
+                            @endif
+                        </p>
                     @endif
                 </div>
 
@@ -102,22 +120,47 @@
                 </div>
 
                 {{-- Informasi Pemesanan / Kemitraan BLU --}}
-                <div class="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-900 space-y-2">
+                @php
+                    $isPerusahaan = auth()->check()
+                        && auth()->user()->role === 'eksternal'
+                        && auth()->user()->jenis_akun === 'perusahaan';
+
+                    $waMessage = $isPerusahaan
+                        ? "Halo Tim RTPU PNJ, kami dari " . (auth()->user()->nama_perusahaan ?? auth()->user()->name) . " (NIB: " . (auth()->user()->nib ?? '-') . ") ingin mengajukan kerjasama privat terkait item: " . $inovasi->judul
+                        : "Halo Tim RTPU PNJ, saya ingin berkonsultasi mengenai: " . $inovasi->judul;
+
+                    $emailSubject = $isPerusahaan
+                        ? "Pengajuan Kerjasama Privat Perusahaan: " . $inovasi->judul . " - " . (auth()->user()->nama_perusahaan ?? auth()->user()->name)
+                        : "Inquiry Kemitraan: " . $inovasi->judul;
+
+                    $emailBody = $isPerusahaan
+                        ? "Yth. Tim RTPU PNJ,\n\nKami dari perusahaan " . (auth()->user()->nama_perusahaan ?? '-') . " (NIB: " . (auth()->user()->nib ?? '-') . ", PIC: " . auth()->user()->name . ") bermaksud mengajukan kerjasama privat untuk barang/layanan:\n- Nama Item: " . $inovasi->judul . "\n- Kebutuhan / Jumlah: \n\nMohon informasi lebih lanjut. Terima kasih."
+                        : "Yth. Tim RTPU PNJ,\n\nSaya ingin menanyakan informasi kerjasama terkait: " . $inovasi->judul . "\n\nTerima kasih.";
+                @endphp
+
+                <div class="mt-6 p-4 {{ $isPerusahaan ? 'bg-teal-50 border border-teal-200 text-teal-950' : 'bg-amber-50 border border-amber-200 text-amber-900' }} rounded-2xl text-xs space-y-2">
                     <p class="font-bold text-sm flex items-center">
-                        <span class="mr-1.5">🤝</span> Layanan Kemitraan Kampus
+                        <span class="mr-1.5">{{ $isPerusahaan ? '🏢' : '🤝' }}</span>
+                        {{ $isPerusahaan ? 'Pengajuan Kerjasama Privat Perusahaan' : 'Layanan Kemitraan Kampus' }}
                     </p>
                     <p class="leading-relaxed">
-                        Seluruh transaksi dan pengujian riset disalurkan melalui Rekening Resmi BLU Politeknik Negeri Jakarta.
-                    </p>
-                    <p class="leading-relaxed text-amber-800">
-                        Untuk penawaran kerjasama industri, pengujian massal, atau implementasi prototipe, silakan berkoordinasi dengan Unit Layanan RTPU PNJ.
+                        @if($isPerusahaan)
+                            Sebagai mitra <strong>Perusahaan ({{ auth()->user()->nama_perusahaan ?? auth()->user()->name }})</strong>, Anda dapat mengajukan kerjasama atau pengadaan barang ini secara privat langsung kepada tim RTPU PNJ melalui WhatsApp atau Email resmi.
+                        @else
+                            Seluruh transaksi dan pengujian riset disalurkan melalui Rekening Resmi BLU Politeknik Negeri Jakarta. Mitra perusahaan juga dapat mengajukan kerjasama barang secara privat melalui WhatsApp atau Email RTPU.
+                        @endif
                     </p>
                 </div>
 
-                <div class="mt-6">
-                    <a href="mailto:rtpu@pnj.ac.id?subject=Inquiry Kemitraan: {{ urlencode($inovasi->judul) }}"
-                       class="w-full block text-center py-3 px-4 bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm rounded-xl shadow-sm transition">
-                        Hubungi Tim RTPU via Email
+                <div class="mt-5 space-y-2.5">
+                    <a href="https://wa.me/6281119000765?text={{ rawurlencode($waMessage) }}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+                        <span>💬</span> Hubungi RTPU via WhatsApp
+                    </a>
+                    <a href="mailto:rtpu@pnj.ac.id?subject={{ rawurlencode($emailSubject) }}&body={{ rawurlencode($emailBody) }}"
+                       class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+                        <span>✉️</span> Ajukan via Email RTPU
                     </a>
                 </div>
             </div>

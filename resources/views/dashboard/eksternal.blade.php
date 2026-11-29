@@ -57,6 +57,36 @@
 
 {{-- ─── Stat Cards (Jika Disetujui) ────────────────────────────────────────── --}}
 @if($user->status_verifikasi === 'disetujui')
+
+@if($user->jenis_akun === 'perusahaan')
+@php
+    $waPerusahaanMsg = "Halo Tim RTPU PNJ, kami dari " . ($user->nama_perusahaan ?? $user->name) . " (NIB: " . ($user->nib ?? '-') . ", PIC: " . $user->name . ") ingin mengajukan kerjasama privat terkait pengadaan/komersialisasi barang inovasi PNJ.";
+    $emailPerusahaanSubject = "Pengajuan Kerjasama Privat Perusahaan - " . ($user->nama_perusahaan ?? $user->name);
+    $emailPerusahaanBody = "Yth. Tim RTPU PNJ,\n\nKami dari mitra perusahaan:\n- Nama Perusahaan: " . ($user->nama_perusahaan ?? '-') . "\n- NIB: " . ($user->nib ?? '-') . "\n- PIC: " . $user->name . "\n\nBermaksud mengajukan kerjasama privat untuk barang/inovasi:\n- Nama Barang/Layanan: \n- Estimasi Kebutuhan: \n\nMohon jadwal diskusi atau tindak lanjut dari tim RTPU. Terima kasih.";
+@endphp
+<div class="mb-8 bg-gradient-to-r from-teal-800 to-teal-700 rounded-2xl p-6 text-white shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+    <div class="space-y-1.5 max-w-2xl">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/15 text-teal-100">
+            🏢 Mitra Perusahaan Terverifikasi &bull; {{ $user->nama_perusahaan ?? $user->name }}
+        </div>
+        <h2 class="text-lg font-bold">Ajukan Kerjasama Barang Secara Privat ke RTPU</h2>
+        <p class="text-xs text-teal-100 leading-relaxed">
+            Untuk pengadaan khusus, kontrak kerjasama B2B, atau lisensi barang inovasi secara privat, Anda dapat langsung menghubungi Unit Layanan RTPU melalui WhatsApp atau Email resmi.
+        </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="https://wa.me/6281119000765?text={{ rawurlencode($waPerusahaanMsg) }}" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs rounded-xl shadow-sm transition">
+            <span>💬</span> WhatsApp RTPU
+        </a>
+        <a href="mailto:rtpu@pnj.ac.id?subject={{ rawurlencode($emailPerusahaanSubject) }}&body={{ rawurlencode($emailPerusahaanBody) }}"
+           class="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-teal-50 text-teal-900 font-semibold text-xs rounded-xl shadow-sm transition">
+            <span>✉️</span> Email RTPU
+        </a>
+    </div>
+</div>
+@endif
+
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
     <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
         <p class="text-sm text-gray-500 mb-1">Total Pesanan</p>

@@ -170,8 +170,21 @@
 
                     @if($inovasi->tipe_item === 'produk_fisik')
                     <div>
-                        <dt class="text-xs text-gray-500">Stok &amp; Satuan</dt>
-                        <dd class="font-semibold text-gray-800 mt-0.5">{{ $inovasi->stok ?? 0 }} {{ $inovasi->satuan }}</dd>
+                        <dt class="text-xs text-gray-500">Ketersediaan &amp; Stok</dt>
+                        <dd class="font-semibold text-gray-800 mt-0.5">
+                            @if($inovasi->isPreOrder())
+                                <span class="px-2.5 py-0.5 rounded-full text-xs bg-amber-100 text-amber-800">
+                                    ⏳ {{ $inovasi->ketersediaan_label }}
+                                </span>
+                                @if($inovasi->estimasi_preorder)
+                                    <span class="block text-xs text-gray-500 mt-1">Estimasi: {{ $inovasi->estimasi_preorder }}</span>
+                                @endif
+                            @else
+                                <span class="px-2.5 py-0.5 rounded-full text-xs bg-green-100 text-green-800">
+                                    ✓ {{ $inovasi->ketersediaan_label }}
+                                </span>
+                            @endif
+                        </dd>
                     </div>
                     @else
                     <div>

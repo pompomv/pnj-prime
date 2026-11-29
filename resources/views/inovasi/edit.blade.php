@@ -34,6 +34,24 @@
             @method('PUT')
 
             <div>
+                <label for="pengaju_id" class="block text-sm font-semibold text-gray-800 mb-1">
+                    Pemilik / Pengaju Inovasi (Dosen / Mahasiswa) <span class="text-red-500">*</span>
+                </label>
+                <select
+                    id="pengaju_id"
+                    name="pengaju_id"
+                    required
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                >
+                    @foreach($pengajuList as $p)
+                        <option value="{{ $p->id }}" {{ old('pengaju_id', $inovasi->pengaju_id) === $p->id ? 'selected' : '' }}>
+                            {{ $p->name }} ({{ ucfirst($p->role) }} — {{ $p->email }})
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div>
                 <label for="judul" class="block text-sm font-semibold text-gray-800 mb-1">
                     Judul Inovasi <span class="text-red-500">*</span>
                 </label>
@@ -68,27 +86,59 @@
             </div>
 
             @if($inovasi->tipe_item === 'produk_fisik')
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-4 p-4 bg-gray-50 rounded-xl border border-gray-200">
                 <div>
-                    <label for="stok" class="block text-sm font-semibold text-gray-800 mb-1">Stok</label>
-                    <input
-                        type="number"
-                        id="stok"
-                        name="stok"
-                        value="{{ old('stok', $inovasi->stok) }}"
-                        min="0"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
-                    >
+                    <label class="block text-sm font-semibold text-gray-800 mb-2">Status Ketersediaan Produk</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="relative flex items-center p-3.5 bg-white border rounded-xl cursor-pointer hover:bg-gray-50 transition border-gray-200 has-[:checked]:border-green-600 has-[:checked]:bg-green-50/40">
+                            <input type="radio" name="status_ketersediaan" value="tersedia" class="h-4 w-4 text-green-600" {{ old('status_ketersediaan', $inovasi->status_ketersediaan ?? 'tersedia') === 'tersedia' ? 'checked' : '' }}>
+                            <div class="ml-3">
+                                <span class="block text-sm font-semibold text-gray-900">Tersedia (Ready Stock)</span>
+                                <span class="block text-xs text-gray-500">Jika stok 0, otomatis dialihkan ke Pre-Order.</span>
+                            </div>
+                        </label>
+                        <label class="relative flex items-center p-3.5 bg-white border rounded-xl cursor-pointer hover:bg-gray-50 transition border-gray-200 has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50/40">
+                            <input type="radio" name="status_ketersediaan" value="pre_order" class="h-4 w-4 text-amber-600" {{ old('status_ketersediaan', $inovasi->status_ketersediaan) === 'pre_order' ? 'checked' : '' }}>
+                            <div class="ml-3">
+                                <span class="block text-sm font-semibold text-gray-900">Pre-Order</span>
+                                <span class="block text-xs text-gray-500">Diproduksi sesuai pesanan masuk.</span>
+                            </div>
+                        </label>
+                    </div>
                 </div>
-                <div>
-                    <label for="satuan" class="block text-sm font-semibold text-gray-800 mb-1">Satuan</label>
-                    <input
-                        type="text"
-                        id="satuan"
-                        name="satuan"
-                        value="{{ old('satuan', $inovasi->satuan) }}"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
-                    >
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label for="stok" class="block text-sm font-semibold text-gray-800 mb-1">Stok</label>
+                        <input
+                            type="number"
+                            id="stok"
+                            name="stok"
+                            value="{{ old('stok', $inovasi->stok) }}"
+                            min="0"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        >
+                    </div>
+                    <div>
+                        <label for="satuan" class="block text-sm font-semibold text-gray-800 mb-1">Satuan</label>
+                        <input
+                            type="text"
+                            id="satuan"
+                            name="satuan"
+                            value="{{ old('satuan', $inovasi->satuan) }}"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        >
+                    </div>
+                    <div>
+                        <label for="estimasi_preorder" class="block text-sm font-semibold text-gray-800 mb-1">Estimasi Pre-Order</label>
+                        <input
+                            type="text"
+                            id="estimasi_preorder"
+                            name="estimasi_preorder"
+                            value="{{ old('estimasi_preorder', $inovasi->estimasi_preorder) }}"
+                            placeholder="Contoh: 14 hari kerja"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        >
+                    </div>
                 </div>
             </div>
             @endif

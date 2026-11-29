@@ -28,9 +28,14 @@
 
 {{-- ─── Antrian Kurasi ──────────────────────────────────────────────────────── --}}
 <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-    <div class="px-6 py-4 border-b border-gray-100">
-        <h2 class="font-semibold text-gray-800">Antrian Kurasi Inovasi</h2>
-        <p class="text-xs text-gray-500 mt-0.5">Inovasi dengan status Menunggu Validasi dan Perlu Revisi</p>
+    <div class="px-6 py-4 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="font-semibold text-gray-800">Antrian Kurasi Inovasi</h2>
+            <p class="text-xs text-gray-500 mt-0.5">Inovasi dengan status Menunggu Validasi dan Perlu Revisi</p>
+        </div>
+        <a href="{{ route('inovasi.create') }}" class="bg-blue-800 hover:bg-blue-900 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+            + Ajukan Inovasi Baru
+        </a>
     </div>
 
     @if($antrian->isEmpty())

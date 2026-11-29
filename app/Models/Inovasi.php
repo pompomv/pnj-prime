@@ -38,6 +38,8 @@ class Inovasi extends Model
         'dipublikasi_oleh',
         'dipublikasi_pada',
         'stok',
+        'status_ketersediaan',
+        'estimasi_preorder',
         'satuan',
     ];
 
@@ -157,5 +159,33 @@ class Inovasi extends Model
             'jasa'         => 'Jasa',
             default        => ucfirst($this->tipe_item ?? '-'),
         };
+    }
+
+    /**
+     * Produk fisik dianggap Pre-Order jika dipilih pre_order ATAU stok habis (<= 0).
+     */
+    public function isPreOrder(): bool
+    {
+        if ($this->tipe_item !== 'produk_fisik') {
+            return false;
+        }
+
+        return $this->status_ketersediaan === 'pre_order' || ($this->stok ?? 0) <= 0;
+    }
+
+    public function getKetersediaanLabelAttribute(): string
+    {
+        if ($this->tipe_item === 'jasa') {
+            return 'Tersedia (Booking Jadwal)';
+        }
+
+        if ($this->isPreOrder()) {
+            if (($this->stok ?? 0) <= 0 && $this->status_ketersediaan === 'tersedia') {
+                return 'Stok Habis (Pre-Order)';
+            }
+            return 'Pre-Order';
+        }
+
+        return 'Tersedia (' . ($this->stok ?? 0) . ' ' . ($this->satuan ?: 'unit') . ')';
     }
 }

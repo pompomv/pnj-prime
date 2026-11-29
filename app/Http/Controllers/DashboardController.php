@@ -29,14 +29,21 @@ class DashboardController extends Controller
         $inovasiQuery = Inovasi::where('pengaju_id', $user->id);
 
         $stats = [
-            'total'      => (clone $inovasiQuery)->count(),
-            'lolos'      => (clone $inovasiQuery)->where('status_kurasi', 'lolos_p3m')->count(),
-            'published'  => (clone $inovasiQuery)->where('is_published', true)->count(),
+            'total'         => (clone $inovasiQuery)->count(),
+            'lolos'         => (clone $inovasiQuery)->where('status_kurasi', 'lolos_p3m')->count(),
+            'published'     => (clone $inovasiQuery)->where('is_published', true)->count(),
+            'total_pesanan' => Transaksi::where('pembeli_id', $user->id)->count(),
+            'pesanan_aktif' => Transaksi::where('pembeli_id', $user->id)
+                ->whereIn('status_pembayaran', ['menunggu_pembayaran', 'lunas'])
+                ->count(),
         ];
 
         $inovasiList = (clone $inovasiQuery)->latest()->get();
+        $transaksiList = Transaksi::where('pembeli_id', $user->id)
+            ->latest()
+            ->get();
 
-        return view('dashboard.pengaju', compact('user', 'stats', 'inovasiList'));
+        return view('dashboard.pengaju', compact('user', 'stats', 'inovasiList', 'transaksiList'));
     }
 
     private function dashboardP3m(User $user)
@@ -81,12 +88,32 @@ class DashboardController extends Controller
             ->latest()
             ->get();
 
+        $sudahPublikasi = Inovasi::where('status_kurasi', 'lolos_p3m')
+            ->whereNotNull('harga_jual')
+            ->where('is_published', true)
+            ->with('pengaju')
+            ->latest('dipublikasi_pada')
+            ->get();
+
         $jadwalPending = \App\Models\PenjadwalanJasa::where('status_jadwal', 'menunggu_jadwal')
             ->with(['detailTransaksi.transaksi.pembeli', 'detailTransaksi.inovasi'])
             ->latest()
             ->get();
 
-        return view('dashboard.rtpu', compact('user', 'stats', 'akunMenunggu', 'siapPublikasi', 'jadwalPending'));
+        $jadwalTerjadwal = \App\Models\PenjadwalanJasa::where('status_jadwal', 'terjadwal')
+            ->with(['detailTransaksi.transaksi.pembeli', 'detailTransaksi.inovasi'])
+            ->orderBy('waktu_mulai')
+            ->get();
+
+        return view('dashboard.rtpu', compact(
+            'user',
+            'stats',
+            'akunMenunggu',
+            'siapPublikasi',
+            'sudahPublikasi',
+            'jadwalPending',
+            'jadwalTerjadwal'
+        ));
     }
 
     private function dashboardPimpinan(User $user)

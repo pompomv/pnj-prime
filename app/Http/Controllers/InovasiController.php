@@ -4,51 +4,73 @@ namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
 use App\Models\Inovasi;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 /**
  * InovasiController
- * Digunakan oleh Dosen & Mahasiswa untuk mengajukan, mengedit, dan menghapus inovasi.
+ * Digunakan oleh Admin Jurusan / P3M untuk mengajukan, mengedit, dan menghapus inovasi atas nama Dosen/Mahasiswa.
  */
 class InovasiController extends Controller
 {
     // ── Form Ajukan Inovasi ───────────────────────────────────────────────────
     public function create()
     {
-        return view('inovasi.create');
+        $pengajuList = User::whereIn('role', ['dosen', 'mahasiswa'])
+            ->orderBy('role')
+            ->orderBy('name')
+            ->get();
+
+        return view('inovasi.create', compact('pengajuList'));
     }
 
     // ── Simpan Pengajuan Baru ─────────────────────────────────────────────────
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'pengaju_id'            => [
+                'required',
+                'uuid',
+                Rule::exists('users', 'id')->whereIn('role', ['dosen', 'mahasiswa']),
+            ],
             'judul'                 => 'required|string|max:500',
             'deskripsi'             => 'required|string',
             'tipe_item'             => 'required|in:produk_fisik,jasa',
             'url_dokumen_pendukung' => 'nullable|url|max:2000',
             'url_foto_prototipe'    => 'nullable|url|max:2000',
             'stok'                  => 'nullable|integer|min:0',
+            'status_ketersediaan'   => 'nullable|in:tersedia,pre_order',
+            'estimasi_preorder'     => 'nullable|string|max:100',
             'satuan'                => 'nullable|string|max:50',
         ], [
-            'judul.required'     => 'Judul inovasi wajib diisi.',
-            'deskripsi.required' => 'Deskripsi inovasi wajib diisi.',
-            'tipe_item.required' => 'Tipe item wajib dipilih.',
-            'tipe_item.in'       => 'Tipe item tidak valid.',
+            'pengaju_id.required' => 'Pemilik/Pengaju inovasi (Dosen/Mahasiswa) wajib dipilih.',
+            'pengaju_id.exists'   => 'Pengaju yang dipilih harus berstatus Dosen atau Mahasiswa.',
+            'judul.required'      => 'Judul inovasi wajib diisi.',
+            'deskripsi.required'  => 'Deskripsi inovasi wajib diisi.',
+            'tipe_item.required'  => 'Tipe item wajib dipilih.',
+            'tipe_item.in'        => 'Tipe item tidak valid.',
         ]);
 
         $slug = Str::slug($validated['judul']) . '-' . Str::random(6);
+        $pengaju = User::findOrFail($validated['pengaju_id']);
+        $isProduk = $validated['tipe_item'] === 'produk_fisik';
+        $statusKetersediaan = $isProduk ? ($validated['status_ketersediaan'] ?? 'tersedia') : 'tersedia';
+        $stok = $isProduk ? ($statusKetersediaan === 'pre_order' ? ($validated['stok'] ?? 0) : ($validated['stok'] ?? 0)) : null;
 
         $inovasi = Inovasi::create([
-            'pengaju_id'            => Auth::id(),
+            'pengaju_id'            => $pengaju->id,
             'judul'                 => $validated['judul'],
             'slug'                  => $slug,
             'deskripsi'             => $validated['deskripsi'],
             'tipe_item'             => $validated['tipe_item'],
             'url_dokumen_pendukung' => $validated['url_dokumen_pendukung'] ?? null,
             'url_foto_prototipe'    => $validated['url_foto_prototipe'] ?? null,
-            'stok'                  => $validated['tipe_item'] === 'produk_fisik' ? ($validated['stok'] ?? 0) : null,
+            'stok'                  => $stok,
+            'status_ketersediaan'   => $statusKetersediaan,
+            'estimasi_preorder'     => $isProduk ? ($validated['estimasi_preorder'] ?? null) : null,
             'satuan'                => $validated['satuan'] ?? ($validated['tipe_item'] === 'jasa' ? 'sesi' : 'pcs'),
             'status_kurasi'         => 'menunggu_validasi',
             'is_published'          => false,
@@ -62,13 +84,17 @@ class InovasiController extends Controller
             'aksi'       => 'INSERT',
             'nama_tabel' => 'inovasi',
             'record_id'  => $inovasi->id,
-            'nilai_baru' => ['judul' => $inovasi->judul, 'tipe_item' => $inovasi->tipe_item],
-            'deskripsi'  => 'Pengajuan inovasi baru: ' . $inovasi->judul,
+            'nilai_baru' => [
+                'judul'      => $inovasi->judul,
+                'tipe_item'  => $inovasi->tipe_item,
+                'pengaju_id' => $pengaju->id,
+            ],
+            'deskripsi'  => 'Admin Jurusan/P3M menginput inovasi baru: ' . $inovasi->judul . ' (Pemilik: ' . $pengaju->name . ')',
             'ip_address' => request()->ip(),
         ]);
 
         return redirect()->route('dashboard')
-            ->with('success', 'Inovasi "' . $inovasi->judul . '" berhasil diajukan dan menunggu validasi P3M.');
+            ->with('success', 'Inovasi "' . $inovasi->judul . '" atas nama ' . $pengaju->name . ' berhasil diajukan ke antrian kurasi.');
     }
 
     // ── Detail Inovasi ────────────────────────────────────────────────────────
@@ -76,9 +102,8 @@ class InovasiController extends Controller
     {
         $inovasi = Inovasi::with(['pengaju', 'kurator', 'penetapHarga', 'publisher', 'media'])->findOrFail($id);
 
-        // Hanya pengaju sendiri yang bisa edit
-        $bisaEdit = Auth::user()->role !== 'eksternal'
-            && $inovasi->pengaju_id === Auth::id()
+        // Hanya Admin Jurusan / P3M yang bisa edit saat status menunggu/revisi
+        $bisaEdit = Auth::user()->role === 'p3m'
             && in_array($inovasi->status_kurasi, ['menunggu_validasi', 'revisi']);
 
         return view('inovasi.show', compact('inovasi', 'bisaEdit'));
@@ -87,7 +112,7 @@ class InovasiController extends Controller
     // ── Form Edit Inovasi ─────────────────────────────────────────────────────
     public function edit(string $id)
     {
-        $inovasi = Inovasi::where('pengaju_id', Auth::id())->findOrFail($id);
+        $inovasi = Inovasi::findOrFail($id);
 
         // Hanya bisa edit jika masih dalam status menunggu atau revisi
         if (!in_array($inovasi->status_kurasi, ['menunggu_validasi', 'revisi'])) {
@@ -95,13 +120,18 @@ class InovasiController extends Controller
                 ->with('error', 'Inovasi tidak dapat diedit karena sudah dikurasi.');
         }
 
-        return view('inovasi.edit', compact('inovasi'));
+        $pengajuList = User::whereIn('role', ['dosen', 'mahasiswa'])
+            ->orderBy('role')
+            ->orderBy('name')
+            ->get();
+
+        return view('inovasi.edit', compact('inovasi', 'pengajuList'));
     }
 
     // ── Update Inovasi ────────────────────────────────────────────────────────
     public function update(Request $request, string $id)
     {
-        $inovasi = Inovasi::where('pengaju_id', Auth::id())->findOrFail($id);
+        $inovasi = Inovasi::findOrFail($id);
 
         if (!in_array($inovasi->status_kurasi, ['menunggu_validasi', 'revisi'])) {
             return redirect()->route('inovasi.show', $id)
@@ -109,22 +139,33 @@ class InovasiController extends Controller
         }
 
         $validated = $request->validate([
+            'pengaju_id'            => [
+                'required',
+                'uuid',
+                Rule::exists('users', 'id')->whereIn('role', ['dosen', 'mahasiswa']),
+            ],
             'judul'                 => 'required|string|max:500',
             'deskripsi'             => 'required|string',
             'url_dokumen_pendukung' => 'nullable|url|max:2000',
             'url_foto_prototipe'    => 'nullable|url|max:2000',
             'stok'                  => 'nullable|integer|min:0',
+            'status_ketersediaan'   => 'nullable|in:tersedia,pre_order',
+            'estimasi_preorder'     => 'nullable|string|max:100',
             'satuan'                => 'nullable|string|max:50',
         ]);
 
-        $nilaiLama = $inovasi->only(['judul', 'deskripsi', 'status_kurasi']);
+        $nilaiLama = $inovasi->only(['pengaju_id', 'judul', 'deskripsi', 'status_kurasi', 'status_ketersediaan']);
+        $isProduk = $inovasi->tipe_item === 'produk_fisik';
 
         $inovasi->update([
+            'pengaju_id'            => $validated['pengaju_id'],
             'judul'                 => $validated['judul'],
             'deskripsi'             => $validated['deskripsi'],
             'url_dokumen_pendukung' => $validated['url_dokumen_pendukung'] ?? null,
             'url_foto_prototipe'    => $validated['url_foto_prototipe'] ?? null,
-            'stok'                  => $inovasi->tipe_item === 'produk_fisik' ? ($validated['stok'] ?? 0) : null,
+            'stok'                  => $isProduk ? ($validated['stok'] ?? 0) : null,
+            'status_ketersediaan'   => $isProduk ? ($validated['status_ketersediaan'] ?? $inovasi->status_ketersediaan) : 'tersedia',
+            'estimasi_preorder'     => $isProduk ? ($validated['estimasi_preorder'] ?? null) : null,
             'satuan'                => $validated['satuan'] ?? $inovasi->satuan,
             // Jika sedang revisi, kembali ke menunggu_validasi setelah diedit
             'status_kurasi'         => $inovasi->status_kurasi === 'revisi' ? 'menunggu_validasi' : $inovasi->status_kurasi,
@@ -138,8 +179,8 @@ class InovasiController extends Controller
             'nama_tabel' => 'inovasi',
             'record_id'  => $inovasi->id,
             'nilai_lama' => $nilaiLama,
-            'nilai_baru' => $inovasi->only(['judul', 'deskripsi', 'status_kurasi']),
-            'deskripsi'  => 'Pengaju memperbarui inovasi: ' . $inovasi->judul,
+            'nilai_baru' => $inovasi->only(['pengaju_id', 'judul', 'deskripsi', 'status_kurasi']),
+            'deskripsi'  => 'Admin Jurusan/P3M memperbarui inovasi: ' . $inovasi->judul,
             'ip_address' => request()->ip(),
         ]);
 
@@ -150,7 +191,7 @@ class InovasiController extends Controller
     // ── Hapus Inovasi ─────────────────────────────────────────────────────────
     public function destroy(string $id)
     {
-        $inovasi = Inovasi::where('pengaju_id', Auth::id())->findOrFail($id);
+        $inovasi = Inovasi::findOrFail($id);
 
         if (!in_array($inovasi->status_kurasi, ['menunggu_validasi', 'revisi'])) {
             return redirect()->route('dashboard')

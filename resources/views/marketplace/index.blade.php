@@ -374,6 +374,13 @@
                                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold tracking-wider uppercase shadow-sm {{ $item->tipe_item === 'produk_fisik' ? 'bg-white/95 text-teal-800' : 'bg-white/95 text-amber-800' }}">
                                     {{ $item->tipe_item === 'produk_fisik' ? 'PRODUK FISIK REKAYASA' : 'JASA PENGUJIAN' }}
                                 </span>
+
+                                {{-- Ketersediaan / Pre-Order Badge --}}
+                                @if($item->tipe_item === 'produk_fisik')
+                                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase shadow-sm {{ $item->isPreOrder() ? 'bg-amber-100/95 text-amber-800' : 'bg-emerald-100/95 text-emerald-800' }}">
+                                        {{ $item->isPreOrder() ? '⏳ Pre-Order' : '✓ Ready (' . ($item->stok ?? 0) . ')' }}
+                                    </span>
+                                @endif
                             </div>
 
                             {{-- Card Body --}}
@@ -403,9 +410,9 @@
                                     @endif
                                 </div>
                             </div>
-                            <a href="{{ route('marketplace.show', $item->id) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-teal-primary hover:bg-teal-800 transition shadow-sm">
+                            <a href="{{ route('marketplace.show', $item->id) }}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-white {{ $item->isPreOrder() ? 'bg-amber-600 hover:bg-amber-700' : 'bg-teal-primary hover:bg-teal-800' }} transition shadow-sm">
                                 @if($item->tipe_item === 'produk_fisik')
-                                    + Tambah
+                                    {{ $item->isPreOrder() ? '⏳ Pre-Order' : '+ Tambah' }}
                                 @else
                                     📅 Booking
                                 @endif

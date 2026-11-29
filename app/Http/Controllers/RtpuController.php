@@ -20,9 +20,11 @@ class RtpuController extends Controller
     public function setujuiAkun(string $id)
     {
         $user = User::where('role', 'eksternal')->findOrFail($id);
+        $statusLama = $user->status_verifikasi;
 
         $user->update([
             'status_verifikasi'  => 'disetujui',
+            'is_active'          => true,
             'diverifikasi_oleh'  => Auth::id(),
             'diverifikasi_pada'  => now(),
             'catatan_verifikasi' => null,
@@ -35,14 +37,14 @@ class RtpuController extends Controller
             'aksi'       => 'VERIFIKASI_AKUN',
             'nama_tabel' => 'users',
             'record_id'  => $user->id,
-            'nilai_lama' => ['status_verifikasi' => 'menunggu'],
-            'nilai_baru' => ['status_verifikasi' => 'disetujui'],
+            'nilai_lama' => ['status_verifikasi' => $statusLama],
+            'nilai_baru' => ['status_verifikasi' => 'disetujui', 'is_active' => true],
             'deskripsi'  => 'RTPU menyetujui akun eksternal: ' . $user->name . ' (' . $user->email . ')',
             'ip_address' => request()->ip(),
         ]);
 
         return redirect()->route('dashboard')
-            ->with('success', 'Akun eksternal "' . $user->name . '" telah disetujui.');
+            ->with('success', 'Akun eksternal "' . $user->name . '" telah disetujui dan diaktifkan.');
     }
 
     // ── Verifikasi Akun Eksternal: Tolak ───────────────────────────────────────
@@ -56,9 +58,11 @@ class RtpuController extends Controller
         ]);
 
         $user = User::where('role', 'eksternal')->findOrFail($id);
+        $statusLama = $user->status_verifikasi;
 
         $user->update([
             'status_verifikasi'  => 'ditolak',
+            'is_active'          => false,
             'diverifikasi_oleh'  => Auth::id(),
             'diverifikasi_pada'  => now(),
             'catatan_verifikasi' => $request->catatan_verifikasi,
@@ -71,9 +75,10 @@ class RtpuController extends Controller
             'aksi'       => 'VERIFIKASI_AKUN',
             'nama_tabel' => 'users',
             'record_id'  => $user->id,
-            'nilai_lama' => ['status_verifikasi' => 'menunggu'],
+            'nilai_lama' => ['status_verifikasi' => $statusLama],
             'nilai_baru' => [
                 'status_verifikasi'  => 'ditolak',
+                'is_active'          => false,
                 'catatan_verifikasi' => $request->catatan_verifikasi
             ],
             'deskripsi'  => 'RTPU menolak akun eksternal: ' . $user->name . '. Alasan: ' . $request->catatan_verifikasi,
@@ -112,13 +117,18 @@ class RtpuController extends Controller
             'deskripsi_promosi' => 'nullable|string',
         ]);
 
-        $aksi = $validated['is_published'] ? 'PUBLISH' : 'UNPUBLISH';
+        $isPublished = $request->boolean('is_published');
+        $aksi = $isPublished ? 'PUBLISH' : 'UNPUBLISH';
+        $lama = [
+            'is_published'      => $inovasi->is_published,
+            'deskripsi_promosi' => $inovasi->deskripsi_promosi,
+        ];
 
         $inovasi->update([
-            'is_published'      => $validated['is_published'],
+            'is_published'      => $isPublished,
             'deskripsi_promosi' => $validated['deskripsi_promosi'] ?? $inovasi->deskripsi_promosi,
             'dipublikasi_oleh'  => Auth::id(),
-            'dipublikasi_pada'  => now(),
+            'dipublikasi_pada'  => $isPublished ? now() : $inovasi->dipublikasi_pada,
         ]);
 
         AuditLog::create([
@@ -128,11 +138,12 @@ class RtpuController extends Controller
             'aksi'       => $aksi,
             'nama_tabel' => 'inovasi',
             'record_id'  => $inovasi->id,
+            'nilai_lama' => $lama,
             'nilai_baru' => [
-                'is_published'      => $validated['is_published'],
+                'is_published'      => $isPublished,
                 'deskripsi_promosi' => $validated['deskripsi_promosi'] ?? null,
             ],
-            'deskripsi'  => 'RTPU mengubah status publikasi inovasi: ' . $inovasi->judul . ' menjadi ' . ($validated['is_published'] ? 'PUBLIK (Aktif di Etalase)' : 'DRAFT / DIHAPUS DARI ETALASE'),
+            'deskripsi'  => 'RTPU mengubah status publikasi inovasi: ' . $inovasi->judul . ' menjadi ' . ($isPublished ? 'PUBLIK (Aktif di Etalase)' : 'DRAFT / DIHAPUS DARI ETALASE'),
             'ip_address' => request()->ip(),
         ]);
 
@@ -154,15 +165,16 @@ class RtpuController extends Controller
         $detail = DetailTransaksi::findOrFail($detailId);
 
         $validated = $request->validate([
-            'waktu_mulai'       => 'required|date|after_or_equal:now',
+            'waktu_mulai'       => 'required|date|after_or_equal:today',
             'waktu_selesai'     => 'required|date|after:waktu_mulai',
             'lokasi'            => 'required|string|max:255',
             'keterangan_jadwal' => 'nullable|string',
         ], [
-            'waktu_mulai.required'   => 'Waktu mulai pelaksanaan wajib diisi.',
-            'waktu_selesai.required' => 'Waktu selesai wajib diisi.',
-            'waktu_selesai.after'    => 'Waktu selesai harus setelah waktu mulai.',
-            'lokasi.required'        => 'Lokasi ruangan/laboratorium wajib diisi.',
+            'waktu_mulai.required'       => 'Waktu mulai pelaksanaan wajib diisi.',
+            'waktu_mulai.after_or_equal' => 'Waktu mulai tidak boleh di tanggal yang sudah lewat.',
+            'waktu_selesai.required'     => 'Waktu selesai wajib diisi.',
+            'waktu_selesai.after'        => 'Waktu selesai harus setelah waktu mulai.',
+            'lokasi.required'            => 'Lokasi ruangan/laboratorium wajib diisi.',
         ]);
 
         $jadwal = PenjadwalanJasa::updateOrCreate(

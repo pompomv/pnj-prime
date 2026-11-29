@@ -38,15 +38,18 @@
                             Dashboard
                         </a>
 
-                        @if(in_array(auth()->user()->role, ['dosen', 'mahasiswa']))
+                        @if(auth()->user()->role === 'p3m')
                             <a href="{{ route('inovasi.create') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('inovasi.create') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
                                 + Ajukan Inovasi
                             </a>
                         @endif
 
-                        @if(auth()->user()->role === 'eksternal')
-                            <a href="{{ route('marketplace.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('marketplace.*') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
-                                Katalog Etalase
+                        @if(in_array(auth()->user()->role, ['eksternal', 'dosen', 'mahasiswa']))
+                            <a href="{{ route('katalog.produk') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('katalog.produk') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
+                                Katalog Produk
+                            </a>
+                            <a href="{{ route('katalog.lab') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('katalog.lab') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
+                                Layanan Lab
                             </a>
                         @endif
                     </div>

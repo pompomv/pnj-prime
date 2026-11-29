@@ -9,7 +9,7 @@ class RekeningBluSeeder extends Seeder
 {
     public function run(): void
     {
-        RekeningBlu::insert([
+        $rekeningList = [
             [
                 'id'             => \Illuminate\Support\Str::uuid()->toString(),
                 'nama_bank'      => 'Bank Mandiri',
@@ -30,6 +30,13 @@ class RekeningBluSeeder extends Seeder
                 'created_at'     => now(),
                 'updated_at'     => now(),
             ],
-        ]);
+        ];
+
+        foreach ($rekeningList as $rekening) {
+            RekeningBlu::updateOrCreate(
+                ['nomor_rekening' => $rekening['nomor_rekening']],
+                $rekening
+            );
+        }
     }
 }

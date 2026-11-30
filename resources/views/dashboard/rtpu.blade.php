@@ -10,7 +10,10 @@
         <h1 class="text-2xl font-bold text-gray-900">Dashboard RTPU</h1>
         <p class="text-gray-500 text-sm mt-1">Verifikasi akun, publikasi inovasi, dan jadwal jasa.</p>
     </div>
-    <div>
+    <div class="flex flex-wrap items-center gap-2">
+        <a href="{{ route('laporan.index') }}" class="inline-flex items-center px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+            📊 Laporan Keuangan &amp; Analitik
+        </a>
         <a href="{{ route('inovasi.create') }}" class="inline-flex items-center px-4 py-2.5 bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm rounded-xl shadow-sm transition">
             + Tambah Inovasi Baru
         </a>

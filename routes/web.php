@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InovasiController;
 use App\Http\Controllers\KurasiController;
 use App\Http\Controllers\HargaController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\RtpuController;
 use App\Http\Controllers\MarketplaceController;
 use Illuminate\Support\Facades\Route;
@@ -80,5 +81,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/jadwal/{detailId}/form',   [RtpuController::class, 'formJadwal'])->name('jadwal.form');
         Route::post('/jadwal/{detailId}',       [RtpuController::class, 'simpanJadwal'])->name('jadwal.simpan');
         Route::post('/jadwal/{jadwalId}/selesai',[RtpuController::class, 'selesaiJadwal'])->name('jadwal.selesai');
+    });
+
+    // ── LAPORAN KEUANGAN & ANALITIK (RTPU & Pimpinan) ─────────────────────────
+    Route::middleware('role:rtpu,pimpinan')->prefix('laporan')->name('laporan.')->group(function () {
+        Route::get('/',           [LaporanController::class, 'index'])->name('index');
+        Route::get('/export-csv', [LaporanController::class, 'exportCsv'])->name('export');
     });
 });

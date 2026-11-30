@@ -44,6 +44,12 @@
                             </a>
                         @endif
 
+                        @if(in_array(auth()->user()->role, ['rtpu', 'pimpinan']))
+                            <a href="{{ route('laporan.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('laporan.*') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
+                                Laporan &amp; Analitik
+                            </a>
+                        @endif
+
                         @if(in_array(auth()->user()->role, ['eksternal', 'dosen', 'mahasiswa']))
                             <a href="{{ route('katalog.produk') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('katalog.produk') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
                                 Katalog Produk

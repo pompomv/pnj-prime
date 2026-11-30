@@ -5,9 +5,16 @@
 @section('content')
 
 {{-- ─── Header ─────────────────────────────────────────────────────────────── --}}
-<div class="mb-8">
-    <h1 class="text-2xl font-bold text-gray-900">Dashboard Pimpinan</h1>
-    <p class="text-gray-500 text-sm mt-1">Pantau inovasi dan tetapkan harga jual.</p>
+<div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold text-gray-900">Dashboard Pimpinan</h1>
+        <p class="text-gray-500 text-sm mt-1">Pantau inovasi dan tetapkan harga jual.</p>
+    </div>
+    <div>
+        <a href="{{ route('laporan.index') }}" class="inline-flex items-center px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+            📊 Laporan Keuangan &amp; Analitik
+        </a>
+    </div>
 </div>
 
 {{-- ─── Stat Cards ──────────────────────────────────────────────────────────── --}}

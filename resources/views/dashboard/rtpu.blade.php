@@ -65,7 +65,9 @@
                     @foreach($akunMenunggu as $akun)
                     <tr class="hover:bg-gray-50">
                         <td class="px-6 py-3">
-                            <div class="font-medium text-gray-900">{{ $akun->name }}</div>
+                            <a href="{{ route('rtpu.verifikasi.detail', $akun->id) }}" class="font-medium text-blue-800 hover:underline">
+                                {{ $akun->name }}
+                            </a>
                             @if($akun->nama_perusahaan)
                                 <div class="text-xs text-gray-500 font-normal">{{ $akun->nama_perusahaan }}</div>
                             @endif
@@ -119,6 +121,9 @@
                         <td class="px-6 py-3 text-gray-500 text-xs">{{ $akun->created_at->format('d M Y') }}</td>
                         <td class="px-6 py-3">
                             <div class="flex items-center space-x-2">
+                                <a href="{{ route('rtpu.verifikasi.detail', $akun->id) }}" class="text-xs px-2.5 py-1 bg-blue-50 text-blue-700 font-semibold rounded-lg hover:bg-blue-100 transition">
+                                    Detail
+                                </a>
                                 <form action="{{ route('rtpu.verifikasi.setujui', $akun->id) }}" method="POST" onsubmit="return confirm('Setujui akun eksternal ini?')">
                                     @csrf
                                     <button type="submit" class="text-xs px-2.5 py-1 bg-green-100 text-green-700 font-semibold rounded-lg hover:bg-green-200 transition">

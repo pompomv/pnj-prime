@@ -72,6 +72,7 @@ Route::middleware('auth')->group(function () {
     // ── KELOLA RTPU ───────────────────────────────────────────────────────────
     Route::middleware('role:rtpu')->prefix('rtpu')->name('rtpu.')->group(function () {
         // Verifikasi akun eksternal
+        Route::get('/verifikasi/{id}',          [RtpuController::class, 'detailAkun'])->name('verifikasi.detail');
         Route::post('/verifikasi/{id}/setujui', [RtpuController::class, 'setujuiAkun'])->name('verifikasi.setujui');
         Route::post('/verifikasi/{id}/tolak',   [RtpuController::class, 'tolakAkun'])->name('verifikasi.tolak');
         // Publikasi inovasi

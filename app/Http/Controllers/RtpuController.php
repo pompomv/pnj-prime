@@ -16,6 +16,16 @@ use Illuminate\Support\Facades\Auth;
  */
 class RtpuController extends Controller
 {
+    // ── Detail Akun Eksternal ──────────────────────────────────────────────────
+    public function detailAkun(string $id)
+    {
+        $akun = User::where('role', 'eksternal')
+            ->with('verifikator')
+            ->findOrFail($id);
+
+        return view('rtpu.akun_detail', compact('akun'));
+    }
+
     // ── Verifikasi Akun Eksternal: Setujui ─────────────────────────────────────
     public function setujuiAkun(string $id)
     {

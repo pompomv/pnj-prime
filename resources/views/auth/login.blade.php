@@ -157,6 +157,44 @@
         <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#04786B]"></i>
         <span>Tersertifikasi SSL • Keamanan Data PNJ</span>
       </div>
+
+      {{-- Demo Akun (Dev Only) --}}
+      @if(config('app.env') !== 'production')
+        <details class="mt-5 text-left rounded-2xl bg-[#FAF4EE]/80 border border-[#EAD9CA] px-3.5 py-2.5">
+          <summary class="text-[11px] font-bold text-slate-600 cursor-pointer hover:text-[#04786B] text-center select-none list-none flex items-center justify-center gap-1.5">
+            <i data-lucide="wrench" class="w-3.5 h-3.5 text-[#04786B]"></i>
+            <span>Akun Demo (Dev Only)</span>
+          </summary>
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full text-[11px] text-slate-600">
+              <thead>
+                <tr class="border-b border-[#EAD9CA] text-slate-500">
+                  <th class="text-left py-1.5 pr-2 font-bold">Role</th>
+                  <th class="text-left py-1.5 pr-2 font-bold">Email</th>
+                  <th class="text-left py-1.5 font-bold">Pass</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#F0DFD0]">
+                @foreach([
+                  ['Dosen', 'dosen@pnj.ac.id'],
+                  ['Mahasiswa', 'mahasiswa@pnj.ac.id'],
+                  ['P3M', 'p3m@pnj.ac.id'],
+                  ['RTPU', 'rtpu@pnj.ac.id'],
+                  ['Pimpinan', 'pimpinan@pnj.ac.id'],
+                  ['Eksternal', 'eksternal@gmail.com'],
+                ] as [$role, $em])
+                  <tr class="cursor-pointer hover:bg-white/90 transition" onclick="fillLogin('{{ $em }}')">
+                    <td class="py-1.5 pr-2 font-bold text-slate-800">{{ $role }}</td>
+                    <td class="py-1.5 pr-2 font-mono text-[10px] text-[#04786B]">{{ $em }}</td>
+                    <td class="py-1.5 font-mono text-[10px] text-slate-500">password123</td>
+                  </tr>
+                @endforeach
+              </tbody>
+            </table>
+            <p class="text-[10px] text-slate-400 mt-2 text-center">Klik salah satu baris untuk mengisi email & kata sandi otomatis.</p>
+          </div>
+        </details>
+      @endif
     </div>
   </main>
 
@@ -168,6 +206,10 @@
 
   <script>
     lucide.createIcons();
+    function fillLogin(email) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = 'password123';
+    }
     function togglePassword(inputId, btn) {
       const input = document.getElementById(inputId);
       const isPassword = input.type === 'password';

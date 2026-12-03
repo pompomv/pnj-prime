@@ -322,7 +322,7 @@
     </div>
 
     <div class="flex flex-col items-start lg:items-end gap-2 shrink-0">
-      <a href="{{ url('/katalog') }}"
+      <a href="{{ url('/bantuan') }}"
          class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-[#04786B] font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition">
         <i data-lucide="message-square" class="w-4 h-4"></i>
         <span>Hubungi Layanan Mitra</span>

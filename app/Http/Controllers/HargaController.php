@@ -13,6 +13,23 @@ use Illuminate\Support\Facades\Auth;
  */
 class HargaController extends Controller
 {
+    public function index()
+    {
+        $belumHarga = Inovasi::where('status_kurasi', 'lolos_p3m')
+            ->whereNull('harga_jual')
+            ->with(['pengaju', 'kurator'])
+            ->latest()
+            ->get();
+
+        $sudahHarga = Inovasi::where('status_kurasi', 'lolos_p3m')
+            ->whereNotNull('harga_jual')
+            ->with(['pengaju', 'kurator'])
+            ->latest('harga_ditetapkan_pada')
+            ->get();
+
+        return view('dashboard.pimpinan-harga', compact('belumHarga', 'sudahHarga'));
+    }
+
     public function form(string $id)
     {
         $inovasi = Inovasi::with(['pengaju', 'kurator'])->findOrFail($id);

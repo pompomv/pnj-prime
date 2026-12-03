@@ -97,9 +97,9 @@ class MarketplaceController extends Controller
             }
         }
 
-        // Pencarian teks
-        if ($request->filled('search')) {
-            $search = $request->search;
+        // Pencarian teks (mendukung ?search= maupun ?q= dari navbar)
+        $search = $request->input('search', $request->input('q'));
+        if (! empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('judul', 'ILIKE', "%{$search}%")
                   ->orWhere('deskripsi', 'ILIKE', "%{$search}%")
@@ -143,13 +143,32 @@ class MarketplaceController extends Controller
         ));
     }
 
-    public function show(string $id)
+    public function show(?string $id = null)
     {
-        $inovasi = Inovasi::where('is_published', true)
+        $query = Inovasi::where('is_published', true)
             ->where('status_kurasi', 'lolos_p3m')
-            ->with(['pengaju', 'media', 'publisher'])
-            ->findOrFail($id);
+            ->with(['pengaju', 'media', 'publisher']);
+
+        $inovasi = $id
+            ? $query->findOrFail($id)
+            : $query->latest('dipublikasi_pada')->first();
 
         return view('marketplace.show', compact('inovasi'));
+    }
+
+    public function showPo(?string $id = null)
+    {
+        $query = Inovasi::where('is_published', true)
+            ->where('status_kurasi', 'lolos_p3m')
+            ->with(['pengaju', 'media', 'publisher']);
+
+        $inovasi = $id
+            ? $query->findOrFail($id)
+            : (clone $query)->where(function ($q) {
+                $q->where('tipe_item', 'jasa')
+                  ->orWhere('status_ketersediaan', 'pre_order');
+            })->latest('dipublikasi_pada')->first() ?? $query->latest('dipublikasi_pada')->first();
+
+        return view('marketplace.show-po', compact('inovasi'));
     }
 }

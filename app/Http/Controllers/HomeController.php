@@ -28,7 +28,7 @@ class HomeController extends Controller
         $totalJasa    = Inovasi::where('is_published', true)->where('tipe_item', 'jasa')->count();
         $totalMitra   = User::where('role', 'eksternal')->where('status_verifikasi', 'disetujui')->count();
 
-        return view('home', compact(
+        return view('welcome', compact(
             'sorotanInovasi',
             'totalInovasi',
             'totalProduk',

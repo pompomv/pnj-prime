@@ -27,6 +27,17 @@ class InovasiController extends Controller
         return view('inovasi.create', compact('pengajuList'));
     }
 
+    // ── Form Ajukan Inovasi (Tampilan P3M / Admin Jurusan) ───────────────────
+    public function p3mAjukan()
+    {
+        $pengajuList = User::whereIn('role', ['dosen', 'mahasiswa'])
+            ->orderBy('role')
+            ->orderBy('name')
+            ->get();
+
+        return view('dashboard.p3m-ajukan', compact('pengajuList'));
+    }
+
     // ── Simpan Pengajuan Baru ─────────────────────────────────────────────────
     public function store(Request $request)
     {

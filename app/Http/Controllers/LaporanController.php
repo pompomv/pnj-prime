@@ -229,4 +229,33 @@ class LaporanController extends Controller
 
         return [$startDate, $endDate, $status];
     }
+
+    /**
+     * Halaman Rekapitulasi Transaksi & Keuangan Pimpinan (Tampilan Baru).
+     */
+    public function transaksi(Request $request)
+    {
+        [$startDate, $endDate, $status] = $this->parseFilters($request);
+
+        $transaksiList = Transaksi::query()
+            ->when($startDate, fn ($q) => $q->where('created_at', '>=', $startDate->copy()->startOfDay()))
+            ->when($endDate, fn ($q) => $q->where('created_at', '<=', $endDate->copy()->endOfDay()))
+            ->when($status !== 'semua', fn ($q) => $q->where('status_pembayaran', $status))
+            ->with(['pembeli', 'rekeningBlu', 'items'])
+            ->latest()
+            ->paginate(15)
+            ->withQueryString();
+
+        $totalPendapatan = (float) Transaksi::where('status_pembayaran', 'lunas')->sum('total_harga');
+        $jumlahLunas     = Transaksi::where('status_pembayaran', 'lunas')->count();
+        $jumlahPending   = Transaksi::where('status_pembayaran', 'menunggu_pembayaran')->count();
+
+        return view('dashboard.pimpinan-transaksi', compact(
+            'transaksiList',
+            'totalPendapatan',
+            'jumlahLunas',
+            'jumlahPending',
+            'status'
+        ));
+    }
 }

@@ -6,9 +6,11 @@ use App\Models\AuditLog;
 use App\Models\DetailTransaksi;
 use App\Models\Inovasi;
 use App\Models\PenjadwalanJasa;
+use App\Models\Transaksi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 /**
  * RtpuController
@@ -249,6 +251,107 @@ class RtpuController extends Controller
 
         return redirect()->route('dashboard')
             ->with('success', 'Jasa telah ditandai selesai dilaksanakan.');
+    }
+
+    // ── Halaman Antrean Verifikasi KYC (Tampilan Baru) ───────────────────────
+    public function kyc()
+    {
+        $akunMenunggu = User::where('role', 'eksternal')
+            ->where('status_verifikasi', 'menunggu')
+            ->latest()
+            ->get();
+
+        return view('dashboard.rtpu-kyc', compact('akunMenunggu'));
+    }
+
+    // ── Halaman Tambah Produk dari Hasil Kurasi ──────────────────────────────
+    public function tambahProduk()
+    {
+        $siapPublikasi = Inovasi::where('status_kurasi', 'lolos_p3m')
+            ->whereNotNull('harga_jual')
+            ->where('is_published', false)
+            ->with(['pengaju', 'kurator', 'penetapHarga'])
+            ->latest()
+            ->get();
+
+        return view('dashboard.rtpu-tambah-produk', compact('siapPublikasi'));
+    }
+
+    // ── Halaman Publikasi Produk (Tampilan Baru) ─────────────────────────────
+    public function publikasiList(?string $id = null)
+    {
+        $inovasi = $id
+            ? Inovasi::with(['pengaju', 'kurator', 'penetapHarga'])->findOrFail($id)
+            : Inovasi::where('status_kurasi', 'lolos_p3m')
+                ->whereNotNull('harga_jual')
+                ->with(['pengaju', 'kurator', 'penetapHarga'])
+                ->latest()
+                ->first();
+
+        return view('dashboard.rtpu-publikasi', compact('inovasi'));
+    }
+
+    // ── Konfirmasi Pembayaran BLU ────────────────────────────────────────────
+    public function konfirmasiPembayaran(string $id)
+    {
+        $trx = Transaksi::findOrFail($id);
+        $lama = ['status_pembayaran' => $trx->status_pembayaran];
+
+        $trx->update([
+            'status_pembayaran' => 'lunas',
+            'dikonfirmasi_oleh' => Auth::id(),
+            'dikonfirmasi_pada' => now(),
+        ]);
+
+        AuditLog::create([
+            'user_id'    => Auth::id(),
+            'user_name'  => Auth::user()->name,
+            'user_role'  => Auth::user()->role,
+            'aksi'       => 'APPROVE',
+            'nama_tabel' => 'transaksi',
+            'record_id'  => $trx->id,
+            'nilai_lama' => $lama,
+            'nilai_baru' => ['status_pembayaran' => 'lunas'],
+            'deskripsi'  => 'RTPU mengkonfirmasi pembayaran lunas untuk order ' . $trx->nomor_order,
+            'ip_address' => request()->ip(),
+        ]);
+
+        return back()->with('success', 'Pembayaran order ' . $trx->nomor_order . ' telah dikonfirmasi LUNAS.');
+    }
+
+    // ── Pengaturan Role & Permissions (Superadmin RTPU) ──────────────────────
+    public function roles()
+    {
+        $permissions = Cache::get('pnj_prime_role_permissions', [
+            'pengajuan' => ['p3m' => true,  'pimp' => false, 'rtpu' => true],
+            'kurasi'    => ['p3m' => true,  'pimp' => true,  'rtpu' => true],
+            'hpp'       => ['p3m' => false, 'pimp' => true,  'rtpu' => false],
+            'kyc'       => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
+            'etalase'   => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
+            'laporan'   => ['p3m' => false, 'pimp' => true,  'rtpu' => true],
+        ]);
+
+        return view('dashboard.superadmin-roles', compact('permissions'));
+    }
+
+    public function simpanRoles(Request $request)
+    {
+        $matrix = $request->input('permissions', []);
+        Cache::forever('pnj_prime_role_permissions', $matrix);
+
+        AuditLog::create([
+            'user_id'    => Auth::id(),
+            'user_name'  => Auth::user()->name,
+            'user_role'  => Auth::user()->role,
+            'aksi'       => 'UPDATE',
+            'nama_tabel' => 'role_permissions',
+            'record_id'  => null,
+            'nilai_baru' => $matrix,
+            'deskripsi'  => 'Superadmin RTPU memperbarui matriks Role & Permissions sistem.',
+            'ip_address' => request()->ip(),
+        ]);
+
+        return back()->with('success', 'Matriks Role & Permissions berhasil disimpan dan dicatat ke Audit Log.');
     }
 }
 

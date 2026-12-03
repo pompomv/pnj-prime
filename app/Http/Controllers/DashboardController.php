@@ -43,7 +43,20 @@ class DashboardController extends Controller
             ->latest()
             ->get();
 
-        return view('dashboard.pengaju', compact('user', 'stats', 'inovasiList', 'transaksiList'));
+        $inovasis    = $inovasiList;
+        $transaksis  = $transaksiList;
+        $notifikasis = $user->notifikasi()->latest('created_at')->take(5)->get();
+
+        return view('dashboard.pengaju', compact('user', 'stats', 'inovasiList', 'transaksiList', 'inovasis', 'transaksis', 'notifikasis'));
+    }
+
+    public function pengajuRiwayat()
+    {
+        $user          = Auth::user();
+        $inovasiList   = Inovasi::where('pengaju_id', $user->id)->latest()->get();
+        $transaksiList = Transaksi::where('pembeli_id', $user->id)->with(['items', 'rekeningBlu'])->latest()->get();
+
+        return view('dashboard.pengaju-riwayat', compact('user', 'inovasiList', 'transaksiList'));
     }
 
     private function dashboardP3m(User $user)

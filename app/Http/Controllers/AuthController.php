@@ -55,43 +55,52 @@ class AuthController extends Controller
     // ─── Show SSO Login ────────────────────────────────────────────────────
     public function showSso()
     {
-        return view('auth.sso');
+        return view('auth.login-sso');
     }
 
     // ─── SSO Login (simulasi — real SSO via API kampus belum aktif) ────────
     public function ssoLogin(Request $request)
     {
+        $nimNip   = $request->input('nim', $request->input('nim_nip'));
+        $password = $request->input('password', $request->input('password_sso'));
+        $remember = $request->boolean('remember', $request->boolean('remember_device'));
+
+        $request->merge([
+            'nim_nip'      => $nimNip,
+            'password_sso' => $password,
+        ]);
+
         $request->validate([
-            'nim_nip'      => 'required|string|min:8',
+            'nim_nip'      => 'required|string|min:4',
             'password_sso' => 'required|string|min:6',
         ], [
             'nim_nip.required'      => 'NIM/NIP/NIDN wajib diisi.',
-            'nim_nip.min'           => 'NIM/NIP/NIDN minimal 8 karakter.',
+            'nim_nip.min'           => 'NIM/NIP/NIDN minimal 4 karakter.',
             'password_sso.required' => 'Kata sandi SSO wajib diisi.',
         ]);
 
         // Cari user berdasarkan NIM/NIP, SSO ID, atau email
-        $user = User::where(function ($q) use ($request) {
-                        $q->where('nim_nip', $request->nim_nip)
-                          ->orWhere('sso_id', $request->nim_nip)
-                          ->orWhere('email', $request->nim_nip);
+        $user = User::where(function ($q) use ($nimNip) {
+                        $q->where('nim_nip', $nimNip)
+                          ->orWhere('sso_id', $nimNip)
+                          ->orWhere('email', $nimNip);
                     })
                     ->whereIn('role', ['dosen', 'mahasiswa', 'p3m', 'rtpu', 'pimpinan'])
                     ->first();
 
-        if (! $user || ! Hash::check($request->password_sso, $user->password_hash)) {
+        if (! $user || ! Hash::check($password, $user->password_hash)) {
             return back()
-                ->withInput($request->only('nim_nip'))
-                ->withErrors(['nim_nip' => 'NIM/NIP/NIDN atau kata sandi SSO tidak sesuai.']);
+                ->withInput($request->only('nim', 'nim_nip'))
+                ->withErrors(['nim' => 'NIM/NIP/NIDN atau kata sandi SSO tidak sesuai.']);
         }
 
         if (! $user->is_active) {
             return back()
-                ->withInput($request->only('nim_nip'))
-                ->withErrors(['nim_nip' => 'Akun tidak aktif. Hubungi UPT TIK.']);
+                ->withInput($request->only('nim', 'nim_nip'))
+                ->withErrors(['nim' => 'Akun tidak aktif. Hubungi UPT TIK.']);
         }
 
-        Auth::login($user, $request->boolean('remember_device'));
+        Auth::login($user, $remember);
 
         $user->update(['last_login_at' => now()]);
         $request->session()->regenerate();
@@ -103,6 +112,95 @@ class AuthController extends Controller
     public function showRegister()
     {
         return view('auth.register');
+    }
+
+    // ─── Unified Register (dari form auth/register.blade.php) ──────────────
+    public function register(Request $request)
+    {
+        $tipe = $request->input('tipe_akun', 'personal');
+
+        if ($tipe === 'perusahaan') {
+            $request->validate([
+                'name'                    => 'required|string|max:255',
+                'email'                   => 'required|email|unique:users,email',
+                'password'                => 'required|string|min:8|confirmed',
+                'nama_perusahaan'         => 'required|string|max:255',
+                'nib'                     => 'required|digits:13',
+                'npwp_perusahaan'         => 'required|digits:16',
+                'alamat_perusahaan'       => 'required|string',
+                'dokumen_npwp_perusahaan' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:5120',
+                'dokumen_nib'             => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:10240',
+                'terms'                   => 'accepted',
+            ]);
+
+            $dokNpwpPath = $request->hasFile('dokumen_npwp_perusahaan')
+                ? $request->file('dokumen_npwp_perusahaan')->store('dokumen/perusahaan/npwp', 'public')
+                : null;
+            $dokNibPath = $request->hasFile('dokumen_nib')
+                ? $request->file('dokumen_nib')->store('dokumen/perusahaan/nib', 'public')
+                : null;
+
+            User::create([
+                'id'                => Str::uuid(),
+                'name'              => $request->name,
+                'nama_lengkap'      => $request->name,
+                'email'             => $request->email,
+                'password_hash'     => Hash::make($request->password),
+                'role'              => 'eksternal',
+                'is_active'         => false,
+                'status_verifikasi' => 'menunggu',
+                'nama_perusahaan'   => $request->nama_perusahaan,
+                'nib'               => $request->nib,
+                'npwp'              => $request->npwp_perusahaan,
+                'alamat'            => $request->alamat_perusahaan,
+                'dok_npwp'          => $dokNpwpPath,
+                'dok_nib_akta'      => $dokNibPath,
+                'jenis_akun'        => 'perusahaan',
+            ]);
+
+            return redirect()->route('login')
+                ->with('success', 'Pendaftaran perusahaan berhasil! Akun Anda sedang dalam proses verifikasi oleh tim RTPU.');
+        }
+
+        // Default: personal
+        $request->validate([
+            'name'                 => 'required|string|max:255',
+            'email'                => 'required|email|unique:users,email',
+            'password'             => 'required|string|min:8|confirmed',
+            'nik'                  => 'required|digits:16',
+            'npwp_pribadi'         => 'nullable|digits:16',
+            'dokumen_ktp'          => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:5120',
+            'dokumen_npwp_pribadi' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:5120',
+            'terms'                => 'accepted',
+        ]);
+
+        $fotoKtpPath = $request->hasFile('dokumen_ktp')
+            ? $request->file('dokumen_ktp')->store('dokumen/ktp', 'public')
+            : null;
+        $fotoNpwpPath = $request->hasFile('dokumen_npwp_pribadi')
+            ? $request->file('dokumen_npwp_pribadi')->store('dokumen/npwp', 'public')
+            : null;
+
+        User::create([
+            'id'                => Str::uuid(),
+            'name'              => $request->name,
+            'nama_lengkap'      => $request->name,
+            'email'             => $request->email,
+            'password_hash'     => Hash::make($request->password),
+            'role'              => 'eksternal',
+            'is_active'         => false,
+            'status_verifikasi' => 'menunggu',
+            'nik'               => $request->nik,
+            'npwp'              => $request->npwp_pribadi,
+            'foto_ktp'          => $fotoKtpPath,
+            'url_foto_ktp'      => $fotoKtpPath,
+            'foto_npwp'         => $fotoNpwpPath,
+            'url_foto_npwp'     => $fotoNpwpPath,
+            'jenis_akun'        => 'personal',
+        ]);
+
+        return redirect()->route('login')
+            ->with('success', 'Pendaftaran berhasil! Akun Anda sedang dalam proses verifikasi oleh RTPU.');
     }
 
     // ─── Register Personal ─────────────────────────────────────────────────

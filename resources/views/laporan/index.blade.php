@@ -3,6 +3,7 @@
 @section('title', 'Laporan Keuangan & Analitik — PNJ PRIME')
 
 @section('content')
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
 
 {{-- ─── Header & Aksi Ekspor ───────────────────────────────────────────────── --}}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -306,6 +307,7 @@
             </div>
         @endif
     @endif
+</div>
 </div>
 
 @endsection

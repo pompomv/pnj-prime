@@ -17,13 +17,12 @@
         <div><div class="text-sm font-extrabold text-slate-900 leading-none">PNJ Prime</div><div class="text-[8px] font-extrabold uppercase text-slate-400 mt-1">Super Admin / Sentra Bisnis PNJ</div></div>
       </a>
       <nav class="space-y-1 text-xs font-semibold">
-        <a href="{{ url('/preview-dashboard/pimpinan') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="layout-grid" class="w-4 h-4 text-slate-400"></i><span>Overview / Ringkasan Dasbor</span></a>
+        <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="layout-grid" class="w-4 h-4 text-slate-400"></i><span>Overview / Ringkasan Dasbor</span></a>
         <div class="px-3.5 py-2 text-slate-900 font-extrabold">Manajemen Pengguna</div>
-        <a href="{{ url('/preview-dashboard/superadmin/roles') }}" class="block ml-4 px-3.5 py-2 rounded-xl bg-[#EFE2D4] text-[#04786B] font-extrabold">Pengaturan Hak Akses</a>
-        <a href="{{ url('/preview-dashboard/pengaju') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="badge-check" class="w-4 h-4 text-slate-400"></i><span>Manajemen Inovasi &amp; Kurasi</span></a>
-        <a href="{{ url('/preview-dashboard/rtpu') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="store" class="w-4 h-4 text-slate-400"></i><span>Inventaris &amp; Etalase Produk</span></a>
-        <a href="{{ url('/preview-dashboard/rtpu/kyc') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="shield-check" class="w-4 h-4 text-slate-400"></i><span>Verifikasi KYC</span></a>
-        <a href="{{ url('/preview-dashboard/pimpinan/transaksi') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="landmark" class="w-4 h-4 text-slate-400"></i><span>Keuangan &amp; BLU</span></a>
+        <a href="{{ route('rtpu.roles') }}" class="block ml-4 px-3.5 py-2 rounded-xl bg-[#EFE2D4] text-[#04786B] font-extrabold">Pengaturan Hak Akses</a>
+        <a href="{{ route('rtpu.publikasi.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="store" class="w-4 h-4 text-slate-400"></i><span>Publikasi &amp; Etalase Produk</span></a>
+        <a href="{{ route('rtpu.kyc') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="shield-check" class="w-4 h-4 text-slate-400"></i><span>Verifikasi KYC</span></a>
+        <a href="{{ route('laporan.index') }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="landmark" class="w-4 h-4 text-slate-400"></i><span>Laporan Keuangan &amp; BLU</span></a>
       </nav>
     </div>
     <div class="p-4"><div class="p-3 rounded-2xl bg-[#EFE2D4] text-xs font-extrabold">Bambang Wicaksono, M.K<div class="text-[9px] font-normal text-slate-500">Super Admin Sistem PNJ</div></div></div>

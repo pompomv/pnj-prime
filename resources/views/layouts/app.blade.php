@@ -91,8 +91,8 @@
         <!-- Menu Text Links (Sesuai Gambar) -->
         <nav class="hidden lg:flex items-center gap-4 text-xs font-bold text-slate-700">
           <a href="{{ url('/beranda') }}" class="hover:text-[#04786B] transition {{ request()->is('beranda') || request()->is('/') ? 'text-[#04786B]' : '' }}">Beranda</a>
-          <a href="{{ url('/katalog') }}" class="hover:text-[#04786B] transition {{ request()->is('katalog*') ? 'text-[#04786B]' : '' }}">Katalog Produk</a>
-          <a href="{{ url('/detail-produk-po') }}" class="hover:text-[#04786B] transition {{ request()->is('detail-produk-po*') ? 'text-[#04786B]' : '' }}">Layanan Lab</a>
+          <a href="{{ url('/katalog') }}" class="hover:text-[#04786B] transition {{ (request()->is('katalog*') && request('kategori') !== 'lab') || request()->is('katalog-inovasi*') ? 'text-[#04786B]' : '' }}">Katalog Produk</a>
+          <a href="{{ url('/katalog?kategori=lab') }}" class="hover:text-[#04786B] transition {{ (request()->is('katalog*') && request('kategori') === 'lab') || request()->is('layanan-lab*') ? 'text-[#04786B]' : '' }}">Layanan Lab</a>
           <a href="{{ url('/tentang-kami') }}" class="hover:text-[#04786B] transition {{ request()->is('tentang-kami*') ? 'text-[#04786B]' : '' }}">Tentang Kami</a>
         </nav>
 

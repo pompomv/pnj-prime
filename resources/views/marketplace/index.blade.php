@@ -71,6 +71,10 @@
               class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF4EE] text-slate-600 hover:bg-[#F2E5D8] transition">
         Inovasi Riset & Paten (10)
       </button>
+      <button type="button" data-cat-btn="lab" onclick="setCategory('lab', this)"
+              class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF4EE] text-slate-600 hover:bg-[#F2E5D8] transition">
+        Semua Layanan Lab (8)
+      </button>
       <button type="button" data-cat-btn="pengujian" onclick="setCategory('pengujian', this)"
               class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF4EE] text-slate-600 hover:bg-[#F2E5D8] transition">
         Pengujian Laboratorium (5)
@@ -180,16 +184,23 @@
 
   <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     @foreach ($sampleCatalog as $idx => $item)
+      @php
+        $detailUrl = ($item['kategori'] === 'pengujian' || $item['kategori'] === 'kalibrasi')
+          ? url('/detail-produk-po')
+          : url('/detail-produk');
+      @endphp
       <article data-category="{{ $item['kategori'] }}"
                data-price="{{ $item['harga_num'] }}"
                data-order="{{ $idx }}"
-               class="catalog-card bg-white rounded-2xl overflow-hidden border border-[#F0E2D6] shadow-2xs hover:shadow-md transition flex flex-col">
+               class="group catalog-card bg-white rounded-2xl overflow-hidden border border-[#F0E2D6] shadow-2xs hover:shadow-lg hover:-translate-y-1 hover:border-[#04786B]/40 transition duration-200 flex flex-col">
 
         <!-- Thumbnail -->
-        <div class="relative h-44 bg-slate-200">
-          <img src="{{ $item['img'] }}" alt="{{ $item['judul'] }}" class="w-full h-full object-cover" />
+        <div class="relative h-44 bg-slate-200 overflow-hidden">
+          <a href="{{ $detailUrl }}" class="block w-full h-full">
+            <img src="{{ $item['img'] }}" alt="{{ $item['judul'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+          </a>
 
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/75 backdrop-blur text-white text-[10px] font-bold tracking-wide">
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/75 backdrop-blur text-white text-[10px] font-bold tracking-wide pointer-events-none">
             {{ $item['badge'] }}
           </span>
 
@@ -199,7 +210,7 @@
           </button>
 
           @if ($item['tersedia'])
-            <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-semibold shadow-2xs">
+            <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-semibold shadow-2xs pointer-events-none">
               <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
               Jadwal Tersedia
             </span>
@@ -215,9 +226,11 @@
               <span>({{ $item['ulasan'] }})</span>
             </div>
 
-            <h2 class="text-sm font-bold text-slate-900 mt-1.5 leading-snug">
-              {{ $item['judul'] }}
-            </h2>
+            <a href="{{ $detailUrl }}" class="block mt-1.5">
+              <h2 class="text-sm font-bold text-slate-900 group-hover:text-[#04786B] transition leading-snug">
+                {{ $item['judul'] }}
+              </h2>
+            </a>
 
             <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
               {{ $item['deskripsi'] }}
@@ -236,19 +249,25 @@
               </div>
             </div>
 
-            @if ($item['tipe_aksi'] === 'tambah')
-              <a href="{{ url('/checkout') }}"
-                 class="inline-flex items-center gap-1.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-xs px-3.5 py-2 rounded-lg transition shadow-2xs">
-                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
-                <span>Tambah</span>
+            <div class="flex items-center gap-1.5">
+              <a href="{{ $detailUrl }}"
+                 class="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-[#E7D4C5] bg-[#FAF4EE] hover:bg-[#F2E5D8] text-slate-700 font-semibold text-xs transition">
+                <span>Detail</span>
               </a>
-            @else
-              <a href="{{ url('/checkout') }}"
-                 class="inline-flex items-center gap-1.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-xs px-3.5 py-2 rounded-lg transition shadow-2xs">
-                <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
-                <span>Booking</span>
-              </a>
-            @endif
+              @if ($item['tipe_aksi'] === 'tambah')
+                <a href="{{ url('/checkout') }}"
+                   class="inline-flex items-center gap-1.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-xs px-3 py-2 rounded-lg transition shadow-2xs">
+                  <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                  <span>Tambah</span>
+                </a>
+              @else
+                <a href="{{ url('/checkout') }}"
+                   class="inline-flex items-center gap-1.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-xs px-3 py-2 rounded-lg transition shadow-2xs">
+                  <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                  <span>Booking</span>
+                </a>
+              @endif
+            </div>
           </div>
         </div>
       </article>
@@ -363,11 +382,9 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
-    const kat = params.get('kategori');
+    const kat = params.get('kategori') || '{{ ($mode ?? '') === 'lab' ? 'lab' : (($mode ?? '') === 'produk' ? 'produk' : '') }}';
     if (kat) {
-      const targetBtn = kat === 'lab'
-        ? document.querySelector('[data-cat-btn="pengujian"]')
-        : document.querySelector(`[data-cat-btn="${kat}"]`);
+      const targetBtn = document.querySelector(`[data-cat-btn="${kat}"]`);
       setCategory(kat, targetBtn);
     } else if (document.getElementById('catalogSearch').value) {
       filterCatalog();

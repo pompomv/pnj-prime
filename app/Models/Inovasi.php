@@ -188,4 +188,24 @@ class Inovasi extends Model
 
         return 'Tersedia (' . ($this->stok ?? 0) . ' ' . ($this->satuan ?: 'unit') . ')';
     }
+
+    /**
+     * Ambil URL video YouTube mentah dari tabel media_inovasi (tipe_media = 'video').
+     */
+    public function getVideoYoutubeAttribute(): ?string
+    {
+        $media = $this->relationLoaded('media')
+            ? $this->media->firstWhere('tipe_media', 'video')
+            : $this->media()->where('tipe_media', 'video')->first();
+
+        return $media?->url_media;
+    }
+
+    /**
+     * Ambil URL embed YouTube siap pakai untuk <iframe>.
+     */
+    public function getYoutubeEmbedUrlAttribute(): ?string
+    {
+        return MediaInovasi::extractYoutubeEmbedUrl($this->video_youtube);
+    }
 }

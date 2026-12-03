@@ -168,6 +168,19 @@
                         class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
                     >
                 </div>
+                <div class="sm:col-span-2">
+                    <label for="url_video_youtube" class="block text-sm font-semibold text-gray-800 mb-1">
+                        URL Video Demo YouTube <span class="text-xs font-normal text-gray-400">(Opsional)</span>
+                    </label>
+                    <input
+                        type="url"
+                        id="url_video_youtube"
+                        name="url_video_youtube"
+                        value="{{ old('url_video_youtube', $inovasi->video_youtube) }}"
+                        placeholder="https://www.youtube.com/watch?v=xxxxxxxxxxx atau https://youtu.be/xxxxxxxxxxx"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    >
+                </div>
             </div>
 
             <div class="flex items-center justify-end space-x-3 pt-4 border-t border-gray-100">

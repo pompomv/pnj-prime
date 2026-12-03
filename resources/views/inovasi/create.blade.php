@@ -207,6 +207,20 @@
                     >
                     <span class="text-xs text-gray-400 mt-1 block">Tautan gambar visual produk/ruangan untuk ditampilkan di etalase.</span>
                 </div>
+                <div class="sm:col-span-2">
+                    <label for="url_video_youtube" class="block text-sm font-semibold text-gray-800 mb-1">
+                        URL Video Demo YouTube <span class="text-xs font-normal text-gray-400">(Opsional)</span>
+                    </label>
+                    <input
+                        type="url"
+                        id="url_video_youtube"
+                        name="url_video_youtube"
+                        value="{{ old('url_video_youtube') }}"
+                        placeholder="https://www.youtube.com/watch?v=xxxxxxxxxxx atau https://youtu.be/xxxxxxxxxxx"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    >
+                    <span class="text-xs text-gray-400 mt-1 block">Disimpan pada tabel media_inovasi dan ditampilkan sebagai video player di bawah gambar produk.</span>
+                </div>
             </div>
 
             {{-- Informasi Alur --}}

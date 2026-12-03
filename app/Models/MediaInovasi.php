@@ -45,4 +45,25 @@ class MediaInovasi extends Model
     {
         return $this->belongsTo(Inovasi::class);
     }
+
+    /**
+     * Ekstrak URL embed YouTube dari berbagai format link (watch?v=, youtu.be/, shorts/, embed/).
+     */
+    public static function extractYoutubeEmbedUrl(?string $url): ?string
+    {
+        if (empty($url)) {
+            return null;
+        }
+
+        if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/', $url, $matches)) {
+            return 'https://www.youtube.com/embed/' . $matches[1];
+        }
+
+        return null;
+    }
+
+    public function getYoutubeEmbedUrlAttribute(): ?string
+    {
+        return static::extractYoutubeEmbedUrl($this->url_media);
+    }
 }

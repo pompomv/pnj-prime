@@ -72,6 +72,42 @@
         </div>
       </div>
 
+      <!-- Video Demo YouTube Card (dari media_inovasi) -->
+      @php
+        $poYoutubeEmbed = (isset($inovasi) && is_object($inovasi) && !empty($inovasi->youtube_embed_url))
+            ? $inovasi->youtube_embed_url
+            : 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+        $poHasDbVideo = isset($inovasi) && is_object($inovasi) && !empty($inovasi->youtube_embed_url);
+      @endphp
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#F0E2D6] shadow-2xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-tight">Video Demo &amp; Uji Coba Layanan Lab</h3>
+              <p class="text-[11px] text-slate-500">Cuplikan demonstrasi mesin dan prosedur pengujian di laboratorium PNJ</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold {{ $poHasDbVideo ? 'bg-[#E6F4F1] text-[#04786B]' : 'bg-[#FAF4EE] text-slate-500' }}">
+            {{ $poHasDbVideo ? 'Video Resmi Produk' : 'Contoh Pratinjau YouTube' }}
+          </span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden bg-slate-900 aspect-video border border-slate-200/80 shadow-xs">
+          <iframe
+            src="{{ $poYoutubeEmbed }}"
+            title="Video Demo Layanan Lab PNJ Prime"
+            class="w-full h-full"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
       <!-- Kepala Lab / Peneliti Utama Card -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#F0E2D6] shadow-2xs flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">

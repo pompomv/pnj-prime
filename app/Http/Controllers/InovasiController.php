@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AuditLog;
 use App\Models\Inovasi;
+use App\Models\MediaInovasi;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -52,6 +53,7 @@ class InovasiController extends Controller
             'tipe_item'             => 'required|in:produk_fisik,jasa',
             'url_dokumen_pendukung' => 'nullable|url|max:2000',
             'url_foto_prototipe'    => 'nullable|url|max:2000',
+            'url_video_youtube'     => 'nullable|url|max:2000',
             'stok'                  => 'nullable|integer|min:0',
             'status_ketersediaan'   => 'nullable|in:tersedia,pre_order',
             'estimasi_preorder'     => 'nullable|string|max:100',
@@ -86,6 +88,17 @@ class InovasiController extends Controller
             'status_kurasi'         => 'menunggu_validasi',
             'is_published'          => false,
         ]);
+
+        // Simpan video YouTube ke tabel media_inovasi (tanpa migrasi baru)
+        if (! empty($validated['url_video_youtube'])) {
+            MediaInovasi::create([
+                'inovasi_id' => $inovasi->id,
+                'url_media'  => $validated['url_video_youtube'],
+                'tipe_media' => 'video',
+                'keterangan' => 'Video Demo YouTube',
+                'urutan'     => 1,
+            ]);
+        }
 
         $actorLabel = Auth::user()->role === 'rtpu' ? 'RTPU' : 'Admin Jurusan/P3M';
 
@@ -161,6 +174,7 @@ class InovasiController extends Controller
             'deskripsi'             => 'required|string',
             'url_dokumen_pendukung' => 'nullable|url|max:2000',
             'url_foto_prototipe'    => 'nullable|url|max:2000',
+            'url_video_youtube'     => 'nullable|url|max:2000',
             'stok'                  => 'nullable|integer|min:0',
             'status_ketersediaan'   => 'nullable|in:tersedia,pre_order',
             'estimasi_preorder'     => 'nullable|string|max:100',
@@ -183,6 +197,20 @@ class InovasiController extends Controller
             // Jika sedang revisi, kembali ke menunggu_validasi setelah diedit
             'status_kurasi'         => $inovasi->status_kurasi === 'revisi' ? 'menunggu_validasi' : $inovasi->status_kurasi,
         ]);
+
+        // Sinkronisasi video YouTube pada media_inovasi
+        if (! empty($validated['url_video_youtube'])) {
+            MediaInovasi::updateOrCreate(
+                ['inovasi_id' => $inovasi->id, 'tipe_media' => 'video'],
+                [
+                    'url_media'  => $validated['url_video_youtube'],
+                    'keterangan' => 'Video Demo YouTube',
+                    'urutan'     => 1,
+                ]
+            );
+        } elseif ($request->has('url_video_youtube')) {
+            MediaInovasi::where('inovasi_id', $inovasi->id)->where('tipe_media', 'video')->delete();
+        }
 
         $actorLabel = Auth::user()->role === 'rtpu' ? 'RTPU' : 'Admin Jurusan/P3M';
 

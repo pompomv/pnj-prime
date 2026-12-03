@@ -6,8 +6,12 @@
   $fotoUtama = ($hasBackendModel && !empty($inovasi->url_foto_prototipe))
       ? $inovasi->url_foto_prototipe
       : 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1000&q=80';
-  $hargaBase = ($hasBackendModel && isset($inovasi->harga)) ? (int) $inovasi->harga : 18500000;
+  $hargaBase = ($hasBackendModel && isset($inovasi->harga_jual)) ? (int) $inovasi->harga_jual : 18500000;
   $stokUnit = ($hasBackendModel && isset($inovasi->stok)) ? (int) $inovasi->stok : 8;
+  $youtubeEmbedUrl = ($hasBackendModel && !empty($inovasi->youtube_embed_url))
+      ? $inovasi->youtube_embed_url
+      : 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+  $hasDbVideo = $hasBackendModel && !empty($inovasi->youtube_embed_url);
 @endphp
 
 @section('title', $judulProduk . ' - PNJ Prime')
@@ -99,6 +103,36 @@
               </div>
             </button>
           @endforeach
+        </div>
+      </div>
+
+      <!-- Video Demo YouTube Card (dari media_inovasi) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#F0E2D6] shadow-2xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </span>
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-900 leading-tight">Video Demo &amp; Profil Produk</h3>
+              <p class="text-[11px] text-slate-500">Demonstrasi penggunaan unit langsung dari laboratorium Politeknik Negeri Jakarta</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold {{ $hasDbVideo ? 'bg-[#E6F4F1] text-[#04786B]' : 'bg-[#FAF4EE] text-slate-500' }}">
+            {{ $hasDbVideo ? 'Video Resmi Produk' : 'Contoh Pratinjau YouTube' }}
+          </span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden bg-slate-900 aspect-video border border-slate-200/80 shadow-xs">
+          <iframe
+            src="{{ $youtubeEmbedUrl }}"
+            title="Video Demo {{ $judulProduk }}"
+            class="w-full h-full"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
         </div>
       </div>
 

@@ -1,130 +1,377 @@
 @extends('layouts.app')
 
-@section('title', 'Katalog Etalase Riset & Jasa — PNJ PRIME')
+@section('title', 'Katalog Produk & Layanan - PNJ Prime')
 
 @section('content')
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-7">
 
-{{-- ─── Hero Section ───────────────────────────────────────────────────────── --}}
-<div class="bg-gradient-to-r from-blue-900 to-indigo-900 rounded-3xl p-8 sm:p-10 mb-8 text-white shadow-lg relative overflow-hidden">
-    <div class="relative z-10 max-w-2xl">
-        <span class="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider text-blue-200">
-            Hilirisasi Riset Kampus PNJ
+  <!-- Page Header -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <span class="text-[10px] font-bold tracking-widest text-[#04786B] uppercase">
+        Katalog Hilirisasi & Layanan Terakreditasi
+      </span>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+        Katalog Inovasi & Layanan Pengujian PNJ
+      </h1>
+      <p class="text-xs text-slate-500 mt-1">
+        Daftar resmi seluruh produk hilirisasi riset terapan, jasa laboratorium, dan kalibrasi terstandardisasi ISO/IEC 17025 langsung dari Politeknik Negeri Jakarta.
+      </p>
+    </div>
+
+    <!-- ISO Badge Card -->
+    <div class="bg-white rounded-xl px-4 py-3 border border-[#F0E2D6] shadow-2xs flex items-center gap-3 shrink-0 self-start md:self-auto">
+      <div class="w-9 h-9 rounded-lg bg-[#E6F4F1] text-[#04786B] flex items-center justify-center">
+        <i data-lucide="shield-check" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-slate-900">ISO/IEC 17025</div>
+        <div class="text-[11px] text-slate-500">Terakreditasi KAN & Riset Terapan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & Category Filter Box -->
+  <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#F0E2D6] shadow-2xs space-y-4">
+    <div class="flex flex-col md:flex-row gap-3">
+      <!-- Search Input -->
+      <div class="relative flex-1">
+        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+          <i data-lucide="search" class="w-4 h-4"></i>
         </span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold mt-3 tracking-tight">
-            Etalase Inovasi &amp; Jasa Pengujian
-        </h1>
-        <p class="text-blue-100 text-sm sm:text-base mt-2 leading-relaxed">
-            Temukan produk riset terapan inovatif karya dosen dan mahasiswa serta fasilitas pengujian laboratorium terakreditasi Politeknik Negeri Jakarta.
-        </p>
-    </div>
-</div>
+        <input type="text" id="catalogSearch" value="{{ request('q') }}" onkeyup="filterCatalog()"
+               placeholder="Cari kode modul, nama alat pengujian, nomor paten, atau laboratorium..."
+               class="w-full pl-10 pr-4 py-2.5 text-xs bg-[#FAF6F2] border border-[#EFE0D3] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#04786B]/20 focus:border-[#04786B] transition" />
+      </div>
 
-{{-- ─── Filter & Search Bar ────────────────────────────────────────────────── --}}
-<div class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-sm mb-8">
-    <form action="{{ route('marketplace.index') }}" method="GET" class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        {{-- Search Input --}}
-        <div class="relative w-full sm:w-96">
-            <input
-                type="text"
-                name="search"
-                value="{{ request('search') }}"
-                placeholder="Cari inovasi, alat, atau jasa pengujian..."
-                class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
-            >
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
+      <!-- Filter & Sort Controls -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button type="button" onclick="resetCatalogFilter()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span>Reset Filter</span>
+        </button>
+
+        <select id="catalogSort" onchange="sortCatalog()"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-[#04786B]">
+          <option value="popular">Urutan: Terpopuler</option>
+          <option value="price-asc">Harga: Terendah</option>
+          <option value="price-desc">Harga: Tertinggi</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="flex flex-wrap items-center gap-2 pt-1">
+      <button type="button" data-cat-btn="all" onclick="setCategory('all', this)"
+              class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#04786B] text-white transition">
+        Semua Kategori (18)
+      </button>
+      <button type="button" data-cat-btn="produk" onclick="setCategory('produk', this)"
+              class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF4EE] text-slate-600 hover:bg-[#F2E5D8] transition">
+        Inovasi Riset & Paten (10)
+      </button>
+      <button type="button" data-cat-btn="pengujian" onclick="setCategory('pengujian', this)"
+              class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF4EE] text-slate-600 hover:bg-[#F2E5D8] transition">
+        Pengujian Laboratorium (5)
+      </button>
+      <button type="button" data-cat-btn="kalibrasi" onclick="setCategory('kalibrasi', this)"
+              class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF4EE] text-slate-600 hover:bg-[#F2E5D8] transition">
+        Kalibrasi Presisi (3)
+      </button>
+    </div>
+  </div>
+
+  <!-- PRODUCT & SERVICE GRID -->
+  @php
+    $sampleCatalog = [
+      [
+        'kategori' => 'produk',
+        'badge' => 'TEKNOLOGI MANUFAKTUR',
+        'rating' => '4.9',
+        'ulasan' => '24 ulasan industri',
+        'judul' => 'Sistem IoT Monitoring Getaran Mesin CNC Industri',
+        'deskripsi' => 'Telemetri real-time dengan edge computing untuk deteksi dini aus bearing spindel mesin.',
+        'label_harga' => 'Harga Satuan',
+        'harga_num' => 8500000,
+        'harga' => 'Rp 8.500.000',
+        'satuan' => '',
+        'tersedia' => false,
+        'tipe_aksi' => 'tambah',
+        'img' => 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80',
+      ],
+      [
+        'kategori' => 'produk',
+        'badge' => 'ENERGI TERBARUKAN',
+        'rating' => '4.8',
+        'ulasan' => '19 ulasan mitra',
+        'judul' => 'Solar Tracker Controller Dual-Axis Otomatis',
+        'deskripsi' => 'Algoritma tracking astronomis presisi tinggi meningkatkan output konversi energi fotovoltaik.',
+        'label_harga' => 'Harga Satuan',
+        'harga_num' => 3250000,
+        'harga' => 'Rp 3.250.000',
+        'satuan' => '',
+        'tersedia' => false,
+        'tipe_aksi' => 'tambah',
+        'img' => 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=80',
+      ],
+      [
+        'kategori' => 'produk',
+        'badge' => 'OTOMASI & ROBOTIKA',
+        'rating' => '5.0',
+        'ulasan' => '42 institusi vokasi',
+        'judul' => 'Kit PLC Modular Trainer Pendidikan Vokasi',
+        'deskripsi' => 'Paket modul praktikum industri lengkap bersertifikat kurikulum vokasi, siap dihubungkan.',
+        'label_harga' => 'Harga Paket',
+        'harga_num' => 12000000,
+        'harga' => 'Rp 12.000.000',
+        'satuan' => '',
+        'tersedia' => false,
+        'tipe_aksi' => 'tambah',
+        'img' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=700&q=80',
+      ],
+      [
+        'kategori' => 'pengujian',
+        'badge' => 'LAB AKUSTIK & GETARAN',
+        'rating' => '4.9',
+        'ulasan' => '31 pengujian selesai',
+        'judul' => 'Pengujian Tingkat Kebisingan & Insulasi Ruang ISO',
+        'deskripsi' => 'Layanan pengukuran Sound Transmission Class (STC) dan reverberation time berbasis metode.',
+        'label_harga' => 'Tarif Layanan',
+        'harga_num' => 4500000,
+        'harga' => 'Rp 4.500.000',
+        'satuan' => '/ Sesi',
+        'tersedia' => true,
+        'tipe_aksi' => 'booking',
+        'img' => 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=80',
+      ],
+      [
+        'kategori' => 'kalibrasi',
+        'badge' => 'LAB KALIBRASI PRESISI',
+        'rating' => '5.0',
+        'ulasan' => '88 alat terkalibrasi',
+        'judul' => 'Uji Kalibrasi Presisi Dimensi & Torsi Peralatan Pabrik',
+        'deskripsi' => 'Kalibrasi bersertifikat resmi KAN untuk torque wrench, jangka sorong digital, dial indicator dan.',
+        'label_harga' => 'Tarif Layanan',
+        'harga_num' => 2800000,
+        'harga' => 'Rp 2.800.000',
+        'satuan' => '/ Alat',
+        'tersedia' => true,
+        'tipe_aksi' => 'booking',
+        'img' => 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80',
+      ],
+      [
+        'kategori' => 'pengujian',
+        'badge' => 'LAB UJI MATERIAL',
+        'rating' => '4.8',
+        'ulasan' => '67 sampel teruji',
+        'judul' => 'Uji Tarik & Kuat Tekan Material Baja Struktural',
+        'deskripsi' => 'Karakterisasi mekanik baja tulangan dan profil konstruksi standar SNI/ASTM dengan kurva.',
+        'label_harga' => 'Tarif Layanan',
+        'harga_num' => 1950000,
+        'harga' => 'Rp 1.950.000',
+        'satuan' => '/ Sampel',
+        'tersedia' => true,
+        'tipe_aksi' => 'booking',
+        'img' => 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80',
+      ],
+    ];
+  @endphp
+
+  <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    @foreach ($sampleCatalog as $idx => $item)
+      <article data-category="{{ $item['kategori'] }}"
+               data-price="{{ $item['harga_num'] }}"
+               data-order="{{ $idx }}"
+               class="catalog-card bg-white rounded-2xl overflow-hidden border border-[#F0E2D6] shadow-2xs hover:shadow-md transition flex flex-col">
+
+        <!-- Thumbnail -->
+        <div class="relative h-44 bg-slate-200">
+          <img src="{{ $item['img'] }}" alt="{{ $item['judul'] }}" class="w-full h-full object-cover" />
+
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-slate-900/75 backdrop-blur text-white text-[10px] font-bold tracking-wide">
+            {{ $item['badge'] }}
+          </span>
+
+          <button type="button" onclick="this.classList.toggle('text-[#04786B]')"
+                  class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-white/90 hover:bg-white text-slate-600 flex items-center justify-center shadow-2xs transition">
+            <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+          </button>
+
+          @if ($item['tersedia'])
+            <span class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[10px] font-semibold shadow-2xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+              Jadwal Tersedia
+            </span>
+          @endif
+        </div>
+
+        <!-- Body -->
+        <div class="p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+              <span class="font-bold text-slate-800">{{ $item['rating'] }}</span>
+              <span>({{ $item['ulasan'] }})</span>
             </div>
-        </div>
 
-        {{-- Type Badges --}}
-        <div class="flex items-center space-x-2 w-full sm:w-auto overflow-x-auto">
-            <a href="{{ route('marketplace.index', array_merge(request()->query(), ['tipe' => null])) }}"
-               class="px-4 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap {{ !request('tipe') ? 'bg-blue-800 text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
-                Semua
-            </a>
-            <a href="{{ route('marketplace.index', array_merge(request()->query(), ['tipe' => 'produk_fisik'])) }}"
-               class="px-4 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap {{ request('tipe') === 'produk_fisik' ? 'bg-indigo-700 text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
-                Produk Fisik
-            </a>
-            <a href="{{ route('marketplace.index', array_merge(request()->query(), ['tipe' => 'jasa'])) }}"
-               class="px-4 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap {{ request('tipe') === 'jasa' ? 'bg-teal-700 text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200' }}">
-                Jasa &amp; Pengujian
-            </a>
-        </div>
-    </form>
-</div>
+            <h2 class="text-sm font-bold text-slate-900 mt-1.5 leading-snug">
+              {{ $item['judul'] }}
+            </h2>
 
-{{-- ─── Product Grid ───────────────────────────────────────────────────────── --}}
-@if($items->isEmpty())
-    <div class="bg-white rounded-2xl border border-gray-200 p-12 text-center text-gray-400">
-        <svg class="w-16 h-16 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-        </svg>
-        <p class="text-base font-semibold text-gray-700">Tidak ada produk atau jasa ditemukan</p>
-        <p class="text-xs text-gray-400 mt-1">Coba gunakan kata kunci pencarian yang berbeda atau hapus filter tipe.</p>
-    </div>
-@else
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-        @foreach($items as $item)
-        <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+              {{ $item['deskripsi'] }}
+            </p>
+          </div>
+
+          <!-- Footer Price & Action -->
+          <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
             <div>
-                {{-- Image Thumbnail --}}
-                <div class="h-48 bg-gray-100 relative overflow-hidden flex items-center justify-center">
-                    @if($item->url_foto_prototipe)
-                        <img src="{{ $item->url_foto_prototipe }}" alt="{{ $item->judul }}" class="w-full h-full object-cover">
-                    @else
-                        <div class="text-center p-4">
-                            <span class="text-3xl">🔬</span>
-                            <span class="block text-xs text-gray-400 mt-1">Inovasi Riset PNJ</span>
-                        </div>
-                    @endif
-
-                    {{-- Badge --}}
-                    <div class="absolute top-3 left-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ $item->tipe_item === 'produk_fisik' ? 'bg-indigo-600 text-white' : 'bg-teal-600 text-white' }}">
-                            {{ $item->tipe_label }}
-                        </span>
-                    </div>
-                </div>
-
-                {{-- Card Content --}}
-                <div class="p-5">
-                    <p class="text-xs text-gray-400 mb-1">Inovator: {{ $item->pengaju?->name }}</p>
-                    <h3 class="font-bold text-gray-900 text-base line-clamp-2 mb-2 hover:text-blue-800 transition">
-                        <a href="{{ route('marketplace.show', $item->id) }}">{{ $item->judul }}</a>
-                    </h3>
-                    <p class="text-xs text-gray-500 line-clamp-3 leading-relaxed">
-                        {{ $item->deskripsi_promosi ?: $item->deskripsi }}
-                    </p>
-                </div>
+              <div class="text-[10px] text-slate-400">{{ $item['label_harga'] }}</div>
+              <div class="text-sm font-extrabold text-[#04786B]">
+                {{ $item['harga'] }}
+                @if ($item['satuan'])
+                  <span class="text-[11px] font-normal text-slate-400">{{ $item['satuan'] }}</span>
+                @endif
+              </div>
             </div>
 
-            {{-- Price & CTA --}}
-            <div class="p-5 pt-0">
-                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
-                    <div>
-                        <span class="text-[10px] text-gray-400 uppercase font-semibold block">Harga Resmi BLU</span>
-                        <span class="text-base font-extrabold text-blue-900">{{ $item->harga_format }}</span>
-                        @if($item->tipe_item === 'jasa')
-                            <span class="text-[10px] text-gray-500">/ {{ $item->satuan ?: 'sesi' }}</span>
-                        @endif
-                    </div>
-                    <a href="{{ route('marketplace.show', $item->id) }}" class="px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold rounded-xl transition">
-                        Detail Item &rarr;
-                    </a>
-                </div>
-            </div>
+            @if ($item['tipe_aksi'] === 'tambah')
+              <a href="{{ url('/checkout') }}"
+                 class="inline-flex items-center gap-1.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-xs px-3.5 py-2 rounded-lg transition shadow-2xs">
+                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                <span>Tambah</span>
+              </a>
+            @else
+              <a href="{{ url('/checkout') }}"
+                 class="inline-flex items-center gap-1.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-xs px-3.5 py-2 rounded-lg transition shadow-2xs">
+                <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                <span>Booking</span>
+              </a>
+            @endif
+          </div>
         </div>
-        @endforeach
-    </div>
+      </article>
+    @endforeach
+  </div>
 
-    {{-- Pagination --}}
-    <div class="mt-6">
-        {{ $items->links() }}
-    </div>
-@endif
+  <!-- Pagination Bar -->
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs">
+    <p class="text-slate-500">
+      Menampilkan <strong id="visibleCount" class="text-slate-800">1 - 6</strong> dari <strong class="text-slate-800">18</strong> produk & layanan
+    </p>
 
+    <div class="inline-flex items-center gap-1.5">
+      <button type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-400 cursor-not-allowed">
+        < Sebelumnya
+      </button>
+      <button type="button" class="w-8 h-8 rounded-lg bg-[#04786B] text-white font-bold">1</button>
+      <button type="button" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold">2</button>
+      <button type="button" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold">3</button>
+      <button type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 font-semibold">
+        Selanjutnya >
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom CTA Banner -->
+  <section class="rounded-2xl bg-gradient-to-r from-[#04786B] to-[#035C52] p-7 sm:p-9 text-white shadow-md space-y-4">
+    <div class="text-[10px] font-bold tracking-widest uppercase text-emerald-200">
+      Unit Layanan Strategis Politeknik Negeri Jakarta
+    </div>
+    <h2 class="text-xl sm:text-2xl font-extrabold max-w-xl">
+      Memerlukan Pengujian Khusus atau Pengadaan Skala Institusi?
+    </h2>
+    <p class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl leading-relaxed">
+      Konsultasikan langsung kebutuhan riset terapan, kontrak pengujian laboratorium terintegrasi, kalibrasi berkala volume besar, atau lisensi paten inovasi bersama tim ahli kami.
+    </p>
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+      <a href="{{ url('/beranda#alur-transaksi') }}" class="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-[#04786B] font-bold text-xs px-4 py-2.5 rounded-xl transition">
+        <i data-lucide="headphones" class="w-4 h-4"></i>
+        <span>Konsultasi Kemitraan</span>
+      </a>
+      <button type="button" onclick="alert('Katalog Lengkap PNJ Prime (PDF) sedang diunduh.')"
+              class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-semibold text-xs px-4 py-2.5 rounded-xl transition">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Unduh Katalog Lengkap (PDF)</span>
+      </button>
+    </div>
+  </section>
+
+</div>
 @endsection
 
+@push('scripts')
+<script>
+  let activeCategory = 'all';
+
+  function setCategory(category, btn) {
+    activeCategory = category;
+    document.querySelectorAll('.cat-pill').forEach(el => {
+      el.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FAF4EE] text-slate-600 hover:bg-[#F2E5D8] transition';
+    });
+    if (btn) {
+      btn.className = 'cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#04786B] text-white transition';
+    }
+    filterCatalog();
+  }
+
+  function filterCatalog() {
+    const query = document.getElementById('catalogSearch').value.toLowerCase();
+    let shown = 0;
+
+    document.querySelectorAll('.catalog-card').forEach(card => {
+      const cat = card.getAttribute('data-category');
+      const text = card.textContent.toLowerCase();
+      const matchCat =
+        activeCategory === 'all' ||
+        (activeCategory === 'lab' && (cat === 'pengujian' || cat === 'kalibrasi')) ||
+        cat === activeCategory;
+      const matchSearch = text.includes(query);
+
+      if (matchCat && matchSearch) {
+        card.style.display = 'flex';
+        shown++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.getElementById('visibleCount').textContent = shown > 0 ? `1 - ${shown}` : '0';
+  }
+
+  function sortCatalog() {
+    const mode = document.getElementById('catalogSort').value;
+    const grid = document.getElementById('catalogGrid');
+    const cards = Array.from(grid.querySelectorAll('.catalog-card'));
+
+    cards.sort((a, b) => {
+      if (mode === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
+      if (mode === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+      return Number(a.dataset.order) - Number(b.dataset.order);
+    });
+
+    cards.forEach(card => grid.appendChild(card));
+  }
+
+  function resetCatalogFilter() {
+    document.getElementById('catalogSearch').value = '';
+    document.getElementById('catalogSort').value = 'popular';
+    sortCatalog();
+    setCategory('all', document.querySelector('[data-cat-btn="all"]'));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const kat = params.get('kategori');
+    if (kat) {
+      const targetBtn = kat === 'lab'
+        ? document.querySelector('[data-cat-btn="pengujian"]')
+        : document.querySelector(`[data-cat-btn="${kat}"]`);
+      setCategory(kat, targetBtn);
+    } else if (document.getElementById('catalogSearch').value) {
+      filterCatalog();
+    }
+  });
+</script>
+@endpush

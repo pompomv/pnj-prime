@@ -1,139 +1,167 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'PNJ PRIME')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#1e40af',
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@yield('title', 'PNJ Prime - E-Commerce & Layanan Riset Terapan PNJ')</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FBF0E6;
+      color: #1E293B;
+    }
+  </style>
+  @stack('styles')
 </head>
-<body class="bg-gray-50 min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col justify-between bg-[#FBF0E6] text-slate-800 antialiased">
 
-    {{-- ─── Navbar ─────────────────────────────────────────────────────────── --}}
-    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                {{-- Brand & Navigation Links --}}
-                <div class="flex items-center space-x-6">
-                    <a href="{{ route('dashboard') }}" class="flex items-center space-x-2.5">
-                        <div class="w-9 h-9 bg-blue-800 rounded-xl flex items-center justify-center shadow-sm">
-                            <span class="text-white font-extrabold text-sm tracking-tight">PNJ</span>
-                        </div>
-                        <span class="text-xl font-extrabold text-blue-900 tracking-tight">PNJ PRIME</span>
-                    </a>
+  <!-- TOP GLOBAL NAVBAR (SESUAI GAMBAR FIGMA) -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#EAD9CA]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
 
-                    @auth
-                    <div class="hidden md:flex items-center space-x-2">
-                        <a href="{{ route('dashboard') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
-                            Dashboard
-                        </a>
-
-                        @if(in_array(auth()->user()->role, ['dosen', 'mahasiswa']))
-                            <a href="{{ route('inovasi.create') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('inovasi.create') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
-                                + Ajukan Inovasi
-                            </a>
-                        @endif
-
-                        @if(auth()->user()->role === 'eksternal')
-                            <a href="{{ route('marketplace.index') }}" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ request()->routeIs('marketplace.*') ? 'bg-blue-50 text-blue-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100' }} transition">
-                                Katalog Etalase
-                            </a>
-                        @endif
-                    </div>
-                    @endauth
-                </div>
-
-                {{-- Right Side --}}
-                @auth
-                <div class="flex items-center space-x-3">
-                    {{-- Role Badge --}}
-                    @php
-                        $roleBadgeColors = [
-                            'dosen'     => 'bg-blue-100 text-blue-800',
-                            'mahasiswa' => 'bg-green-100 text-green-800',
-                            'p3m'       => 'bg-yellow-100 text-yellow-800',
-                            'rtpu'      => 'bg-purple-100 text-purple-800',
-                            'pimpinan'  => 'bg-red-100 text-red-800',
-                            'eksternal' => 'bg-gray-100 text-gray-800',
-                        ];
-                        $badgeColor = $roleBadgeColors[auth()->user()->role] ?? 'bg-gray-100 text-gray-800';
-                    @endphp
-                    <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider {{ $badgeColor }}">
-                        {{ strtoupper(auth()->user()->role) }}
-                    </span>
-
-                    {{-- User Name --}}
-                    <span class="text-sm text-gray-800 font-semibold hidden sm:block">
-                        {{ auth()->user()->name }}
-                    </span>
-
-                    {{-- Logout --}}
-                    <form action="{{ route('logout') }}" method="POST">
-                        @csrf
-                        <button type="submit"
-                            class="text-xs text-gray-500 hover:text-red-600 transition-colors px-3 py-1.5 rounded-lg hover:bg-red-50 font-medium">
-                            Keluar
-                        </button>
-                    </form>
-                </div>
-                @endauth
-            </div>
+      <!-- 1. Brand Logo Kiri -->
+      <a href="{{ url('/beranda') }}" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-[#04786B] text-white font-extrabold text-sm flex items-center justify-center shadow-xs">
+          PNJ
         </div>
-    </nav>
-
-    {{-- ─── Flash Messages ─────────────────────────────────────────────────── --}}
-    @if(session('success'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
-            <div class="flex items-center p-4 bg-green-50 border border-green-200 rounded-xl text-green-800 text-sm shadow-sm">
-                <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                </svg>
-                <span>{{ session('success') }}</span>
-            </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight text-slate-900 flex items-center gap-1.5">
+            <span>PNJ PRIME</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#FAF4EE] text-[#04786B] text-[9px] font-bold border border-[#E7D4C5]">
+              E-Commerce & Pendidikan
+            </span>
+          </div>
+          <div class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">
+            UPA-RTPU Politeknik Negeri Jakarta
+          </div>
         </div>
-    @endif
+      </a>
 
-    @if(session('error'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
-            <div class="flex items-center p-4 bg-red-50 border border-red-200 rounded-xl text-red-800 text-sm shadow-sm">
-                <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-1-9v4a1 1 0 102 0V9a1 1 0 10-2 0zm0-4a1 1 0 112 0 1 1 0 01-2 0z" clip-rule="evenodd"/>
-                </svg>
-                <span>{{ session('error') }}</span>
-            </div>
+      <!-- 2. Kotak Pencarian (Search Bar) di Tengah (Persis Seperti Gambar) -->
+      <form action="{{ url('/katalog') }}" method="GET" class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <input type="text" name="q" value="{{ request('q') }}"
+                 placeholder="Cari produk inovasi, alat riset, atau pengujian..."
+                 class="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-[#FAF4EE] border border-[#E7D4C5] focus:outline-none focus:border-[#04786B] text-slate-800 shadow-2xs" />
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         </div>
-    @endif
+      </form>
 
-    @if(session('info'))
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
-            <div class="flex items-center p-4 bg-blue-50 border border-blue-200 rounded-xl text-blue-800 text-sm shadow-sm">
-                <svg class="w-5 h-5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-                </svg>
-                <span>{{ session('info') }}</span>
-            </div>
+      <!-- 3. Menu Teks Navigasi Utama & Profil Kanan -->
+      <div class="flex items-center gap-4 shrink-0">
+        
+        <!-- Menu Text Links (Sesuai Gambar) -->
+        <nav class="hidden lg:flex items-center gap-4 text-xs font-bold text-slate-700">
+          <a href="{{ url('/beranda') }}" class="hover:text-[#04786B] transition {{ request()->is('beranda') || request()->is('/') ? 'text-[#04786B]' : '' }}">Beranda</a>
+          <a href="{{ url('/katalog') }}" class="hover:text-[#04786B] transition {{ request()->is('katalog*') ? 'text-[#04786B]' : '' }}">Katalog Produk</a>
+          <a href="{{ url('/detail-produk-po') }}" class="hover:text-[#04786B] transition {{ request()->is('detail-produk-po*') ? 'text-[#04786B]' : '' }}">Layanan Lab</a>
+          <a href="{{ url('/tentang-kami') }}" class="hover:text-[#04786B] transition {{ request()->is('tentang-kami*') ? 'text-[#04786B]' : '' }}">Tentang Kami</a>
+        </nav>
+
+        <!-- Dropdown Menu Navigasi Preview Halaman Lain -->
+        <div class="relative">
+          <button type="button" onclick="document.getElementById('pageSwitcherMenu').classList.toggle('hidden')"
+                  class="p-2 rounded-xl bg-[#FAF4EE] hover:bg-[#F2E4D7] border border-[#E7D4C5] text-slate-700 transition" title="Menu Navigasi Halaman">
+            <i data-lucide="layout-grid" class="w-4 h-4 text-[#04786B]"></i>
+          </button>
+
+          <div id="pageSwitcherMenu"
+               class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-[#EAD9CA] p-2 z-50 text-xs space-y-0.5">
+            <div class="px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pintasan Halaman</div>
+            <a href="{{ url('/beranda') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Beranda Utama</a>
+            <a href="{{ url('/katalog') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Katalog Produk</a>
+            <a href="{{ url('/detail-produk') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Detail Produk (Ready Stock)</a>
+            <a href="{{ url('/detail-produk-po') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Detail Produk (PO & Sewa)</a>
+            <a href="{{ url('/checkout') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Checkout & Pembayaran</a>
+            <a href="{{ url('/profil-pesanan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Status Riwayat Pesanan</a>
+            <a href="{{ url('/bantuan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Pusat Bantuan</a>
+            <a href="{{ url('/preview-404') }}" class="block px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 font-semibold">Error 404</a>
+          </div>
         </div>
-    @endif
 
-    {{-- ─── Main Content ────────────────────────────────────────────────────── --}}
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
-        @yield('content')
-    </main>
+        <!-- Profil Pengguna (Sesuai Pojok Kanan Gambar) -->
+        <a href="{{ url('/profil-pesanan') }}"
+           class="hidden sm:flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl bg-[#FAF4EE] border border-[#E7D4C5] hover:border-[#04786B] transition">
+          <div class="w-7 h-7 rounded-lg bg-[#04786B] text-white text-xs font-extrabold flex items-center justify-center">
+            BS
+          </div>
+          <div class="text-left">
+            <div class="text-[11px] font-extrabold text-slate-900 leading-none">Budi Santoso</div>
+            <div class="text-[9px] text-[#04786B] font-semibold mt-0.5">Mitra Industri / Eksternal</div>
+          </div>
+        </a>
 
-    {{-- ─── Footer ──────────────────────────────────────────────────────────── --}}
-    <footer class="mt-auto py-6 text-center text-xs text-gray-400 border-t border-gray-100 bg-white">
-        &copy; {{ date('Y') }} Politeknik Negeri Jakarta — PNJ PRIME (Sistem E-Commerce &amp; Booking Jasa Kampus)
-    </footer>
+      </div>
+    </div>
+  </header>
 
+  <!-- MAIN PAGE CONTENT -->
+  <main class="flex-1 pb-16">
+    @yield('content')
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="bg-white border-t border-[#EAD9CA] text-xs text-slate-600">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-2.5">
+        <div class="text-base font-extrabold text-slate-900">
+          PNJ <span class="text-[#04786B]">PRIME</span>
+        </div>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Pusat Hilirisasi Inovasi, Pengabdian Masyarakat, dan Layanan Riset Terapan Politeknik Negeri Jakarta dengan Tata Kelola BLU.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-bold text-slate-900">Sentra Bisnis & Layanan RTPU</h4>
+        <p class="text-[11px] text-slate-500 leading-relaxed">
+          Gedung Direktorat Lt. 2, Unit Terpadu PNJ, Kampus UI Depok, Jawa Barat 16425
+        </p>
+        <p class="text-[11px] text-[#04786B] font-semibold">halo@prime.pnj.ac.id</p>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-bold text-slate-900">Navigasi Cepat Platform</h4>
+        <ul class="space-y-1.5 text-[11px]">
+          <li><a href="{{ url('/katalog') }}" class="hover:text-[#04786B]">Katalog Produk & Jasa Lab</a></li>
+          <li><a href="{{ url('/profil-pesanan') }}" class="hover:text-[#04786B]">Lacak Riwayat Pesanan & BAST</a></li>
+          <li><a href="{{ url('/tentang-kami') }}" class="hover:text-[#04786B]">Profil UPA-RTPU PNJ</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-bold text-slate-900">Informasi & Bantuan</h4>
+        <ul class="space-y-1.5 text-[11px]">
+          <li><a href="{{ url('/bantuan') }}" class="hover:text-[#04786B]">Panduan Pembayaran BLU & FAQ</a></li>
+          <li><a href="{{ url('/checkout') }}" class="hover:text-[#04786B]">Halaman Checkout & Invoice</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-100 py-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+      <span>© 2026 Politeknik Negeri Jakarta - Unit Pelaksana Teknis Bisnis dan RTPU PNJ</span>
+      <div class="flex items-center gap-4">
+        <a href="{{ url('/tentang-kami') }}" class="hover:text-slate-600">Kebijakan Privasi</a>
+        <a href="{{ url('/bantuan') }}" class="hover:text-slate-600">Syarat & Ketentuan</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // Tutup dropdown saat klik di luar
+    document.addEventListener('click', function (e) {
+      const menu = document.getElementById('pageSwitcherMenu');
+      if (menu && !menu.contains(e.target) && !e.target.closest('button')) {
+        menu.classList.add('hidden');
+      }
+    });
+  </script>
+  @stack('scripts')
 </body>
 </html>

@@ -1,135 +1,159 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login — PNJ PRIME</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - PNJ Prime</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
 </head>
-<body class="bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen bg-[#FDECE0] flex flex-col items-center justify-center p-4 sm:p-6 text-slate-800">
 
-    <div class="w-full max-w-md space-y-6">
+  <main class="w-full max-w-[440px] bg-white rounded-2xl shadow-[0_10px_35px_rgba(15,23,42,0.06)] border border-[#F5E3D5] p-6 sm:p-8">
 
-        {{-- ─── Logo & Header ──────────────────────────────────────────────── --}}
-        <div class="text-center">
-            <div class="inline-flex items-center justify-center w-16 h-16 bg-white rounded-2xl shadow-lg mb-4">
-                <span class="text-blue-800 font-extrabold text-xl">PNJ</span>
-            </div>
-            <h1 class="text-3xl font-bold text-white">PNJ PRIME</h1>
-            <p class="text-blue-200 text-sm mt-1">Sistem E-Commerce &amp; Booking Jasa Kampus</p>
-        </div>
-
-        {{-- ─── Login Card ──────────────────────────────────────────────────── --}}
-        <div class="bg-white rounded-2xl shadow-xl p-8">
-            <h2 class="text-xl font-semibold text-gray-800 mb-6">Masuk ke Akun</h2>
-
-            {{-- Error Messages --}}
-            @if ($errors->any())
-                <div class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    @foreach ($errors->all() as $error)
-                        <p class="text-red-700 text-sm">{{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
-
-            <form action="{{ route('login.post') }}" method="POST" class="space-y-5">
-                @csrf
-
-                {{-- Email --}}
-                <div>
-                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
-                        Email
-                    </label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        placeholder="nama@pnj.ac.id"
-                        required
-                        autofocus
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition @error('email') border-red-500 @enderror"
-                    >
-                </div>
-
-                {{-- Password --}}
-                <div>
-                    <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
-                        Password
-                    </label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="••••••••"
-                        required
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-                    >
-                </div>
-
-                {{-- Remember Me --}}
-                <div class="flex items-center">
-                    <input type="checkbox" id="remember" name="remember" class="w-4 h-4 text-blue-600 rounded border-gray-300">
-                    <label for="remember" class="ml-2 text-sm text-gray-600">Ingat saya</label>
-                </div>
-
-                {{-- Submit --}}
-                <button
-                    type="submit"
-                    class="w-full bg-blue-800 hover:bg-blue-900 text-white font-semibold py-2.5 px-4 rounded-lg transition-colors duration-200 text-sm"
-                >
-                    Masuk
-                </button>
-            </form>
-        </div>
-
-        {{-- ─── Demo Accounts ───────────────────────────────────────────────── --}}
-        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-5 border border-white/20">
-            <h3 class="text-white font-semibold text-sm mb-3 flex items-center">
-                <svg class="w-4 h-4 mr-1.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
-                </svg>
-                Akun Demo
-            </h3>
-            <div class="overflow-x-auto">
-                <table class="w-full text-xs text-white/90">
-                    <thead>
-                        <tr class="border-b border-white/20">
-                            <th class="text-left py-1.5 pr-4 font-semibold text-white/70">Role</th>
-                            <th class="text-left py-1.5 pr-4 font-semibold text-white/70">Email</th>
-                            <th class="text-left py-1.5 font-semibold text-white/70">Password</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-white/10">
-                        @foreach([
-                            ['Dosen',     'dosen@pnj.ac.id',      'password123'],
-                            ['Mahasiswa', 'mahasiswa@pnj.ac.id',  'password123'],
-                            ['P3M',       'p3m@pnj.ac.id',        'password123'],
-                            ['RTPU',      'rtpu@pnj.ac.id',       'password123'],
-                            ['Pimpinan',  'pimpinan@pnj.ac.id',   'password123'],
-                            ['Eksternal', 'eksternal@gmail.com',   'password123'],
-                        ] as [$role, $email, $pass])
-                        <tr class="hover:bg-white/5 cursor-pointer" onclick="fillLogin('{{ $email }}')">
-                            <td class="py-1.5 pr-4 font-medium">{{ $role }}</td>
-                            <td class="py-1.5 pr-4 font-mono text-blue-200">{{ $email }}</td>
-                            <td class="py-1.5 font-mono text-blue-200">{{ $pass }}</td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-            <p class="text-white/50 text-xs mt-2">Klik baris untuk mengisi email otomatis.</p>
-        </div>
-
+    <!-- Header -->
+    <div class="flex flex-col items-center text-center">
+      <div class="w-12 h-12 rounded-xl bg-[#E6F4F1] text-[#04786B] flex items-center justify-center mb-3">
+        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+      </div>
+      <span class="text-[11px] font-bold tracking-widest text-[#04786B] uppercase">PNJ PRIME</span>
+      <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1 leading-snug">
+        Selamat Datang di PNJ Prime
+      </h1>
+      <p class="text-xs text-slate-500 mt-1.5 max-w-[300px] leading-relaxed">
+        Pusat Pelatihan, Sertifikasi, dan E-Commerce Edukasi PNJ
+      </p>
     </div>
 
-    <script>
-        function fillLogin(email) {
-            document.getElementById('email').value = email;
-            document.getElementById('password').value = 'password123';
-            document.getElementById('password').focus();
-        }
-    </script>
+    <!-- Alert Error / Status dari Laravel -->
+    @if (session('status'))
+      <div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+        {{ session('status') }}
+      </div>
+    @endif
 
+    @if ($errors->any())
+      <div class="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-600 space-y-1">
+        @foreach ($errors->all() as $error)
+          <p>{{ $error }}</p>
+        @endforeach
+      </div>
+    @endif
+
+    <!-- Tombol Login SSO PNJ -->
+    <div class="mt-6">
+      <a href="{{ Route::has('login.sso') ? route('login.sso') : url('/login-sso') }}"
+         class="w-full bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+        <i data-lucide="link-2" class="w-4 h-4"></i>
+        <span>Login SSO PNJ</span>
+      </a>
+      <p class="text-[11px] text-slate-400 text-center mt-2">
+        Civitas Akademika Internal (Dosen, Mahasiswa & Tendik)
+      </p>
+    </div>
+
+    <!-- Divider -->
+    <div class="relative my-6 flex items-center justify-center">
+      <div class="border-t border-[#F2E2D5] w-full"></div>
+      <span class="bg-white px-3 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">ATAU</span>
+      <div class="border-t border-[#F2E2D5] w-full"></div>
+    </div>
+
+    <!-- Header Eksternal -->
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-[11px] font-bold text-slate-700 tracking-wide uppercase">
+        Masuk Sebagai Pengguna Eksternal
+      </span>
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#E6F4F1] text-[#04786B] text-[11px] font-semibold">
+        <i data-lucide="building-2" class="w-3 h-3"></i>
+        Eksternal
+      </span>
+    </div>
+
+    <!-- Form Login Eksternal -->
+    <form method="POST" action="{{ Route::has('login') ? route('login') : url('/login') }}" class="space-y-4">
+      @csrf
+
+      <div>
+        <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+            <i data-lucide="at-sign" class="w-4 h-4"></i>
+          </span>
+          <input type="email" id="email" name="email" value="{{ old('email') }}" required autofocus
+                 placeholder="nama@instansi.com atau email@domain.com"
+                 class="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm bg-[#FFFDFB] border border-[#F0DFD3] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#04786B]/20 focus:border-[#04786B] placeholder:text-slate-400 transition" />
+        </div>
+      </div>
+
+      <div>
+        <label for="password" class="block text-xs font-semibold text-slate-700 mb-1.5">Kata Sandi</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </span>
+          <input type="password" id="password" name="password" required
+                 placeholder="••••••••"
+                 class="w-full pl-10 pr-10 py-2.5 text-xs sm:text-sm bg-[#FFFDFB] border border-[#F0DFD3] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#04786B]/20 focus:border-[#04786B] placeholder:text-slate-400 transition" />
+          <button type="button" onclick="togglePassword('password', this)"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs pt-0.5">
+        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-600 select-none">
+          <input type="checkbox" name="remember" class="w-3.5 h-3.5 rounded border-[#E5CFC0] text-[#04786B] focus:ring-[#04786B]" />
+          <span>Ingat Saya</span>
+        </label>
+        <a href="{{ Route::has('password.request') ? route('password.request') : '#' }}" class="font-semibold text-[#04786B] hover:underline">
+          Lupa Kata Sandi?
+        </a>
+      </div>
+
+      <button type="submit"
+              class="w-full bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+        <span>Masuk ke Akun</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </form>
+
+    <!-- Register Link -->
+    <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+      <p class="text-xs text-slate-500">
+        Belum punya akun?
+        <a href="{{ Route::has('register') ? route('register') : url('/register') }}" class="font-semibold text-[#04786B] hover:underline">
+          Daftar sebagai Pengguna Eksternal
+        </a>
+      </p>
+
+      <div class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FDF3EA] border border-[#F5E2D3] text-[11px] font-medium text-slate-600">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#04786B]"></i>
+        <span>Tersertifikasi SSL • Keamanan Data PNJ</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-5 text-center">
+    <p class="text-[11px] text-slate-500 font-medium">
+      Politeknik Negeri Jakarta • Platform Pembelajaran Resmi
+    </p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      btn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+    }
+  </script>
 </body>
 </html>

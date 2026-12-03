@@ -53,69 +53,76 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-[#FBF0E6] text-slate-800 antialiased">
 
-  <!-- TOP GLOBAL NAVBAR (SESUAI GAMBAR FIGMA) -->
-  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-[#EAD9CA]/80 shadow-[0_2px_16px_rgba(15,23,42,0.03)]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+  <!-- TOP GLOBAL NAVBAR -->
+  <header class="sticky top-0 z-50 bg-white/88 backdrop-blur-lg border-b border-[#EAD9CA]/80 shadow-[0_4px_24px_rgba(15,23,42,0.035)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4">
 
       <!-- 1. Brand Logo Kiri -->
-      <a href="{{ url('/beranda') }}" class="flex items-center gap-3 shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-[#04786B] text-white font-extrabold text-sm flex items-center justify-center shadow-xs">
+      <a href="{{ url('/beranda') }}" class="group flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#04786B] to-[#035C52] text-white font-extrabold text-sm flex items-center justify-center shadow-sm shadow-[#04786B]/25 group-hover:scale-[1.04] transition-transform duration-200">
           PNJ
         </div>
         <div class="leading-tight">
-          <div class="text-sm font-extrabold tracking-tight text-slate-900 flex items-center gap-1.5">
-            <span>PNJ PRIME</span>
-            <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#FAF4EE] text-[#04786B] text-[9px] font-bold border border-[#E7D4C5]">
-              E-Commerce & Pendidikan
-            </span>
+          <div class="text-[15px] font-extrabold tracking-tight text-slate-900">
+            PNJ <span class="text-[#04786B]">PRIME</span>
           </div>
-          <div class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
             UPA-RTPU Politeknik Negeri Jakarta
           </div>
         </div>
       </a>
 
-      <!-- 2. Kotak Pencarian (Search Bar) di Tengah (Persis Seperti Gambar) -->
-      <form action="{{ url('/katalog') }}" method="GET" class="hidden md:flex flex-1 max-w-md mx-4">
-        <div class="relative w-full">
-          <input type="text" name="q" value="{{ request('q') }}"
-                 placeholder="Cari produk inovasi, alat riset, atau pengujian..."
-                 class="w-full pl-10 pr-4 py-2 text-xs rounded-xl bg-[#FAF4EE] border border-[#E7D4C5] focus:outline-none focus:border-[#04786B] text-slate-800 shadow-2xs" />
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        </div>
-      </form>
+      <!-- 2. Navigasi Utama Terpusat (Floating Pill Nav) -->
+      @php
+        $isBeranda = request()->is('beranda') || request()->is('/');
+        $isLab     = (request()->is('katalog*') && request('kategori') === 'lab') || request()->is('layanan-lab*');
+        $isKatalog = ((request()->is('katalog*') && request('kategori') !== 'lab') || request()->is('katalog-inovasi*'));
+        $isTentang = request()->is('tentang-kami*');
+      @endphp
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-1 p-1 rounded-full bg-[#FAF4EE]/95 border border-[#EAD9CA]/90 shadow-inner">
+        <a href="{{ url('/beranda') }}"
+           class="px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 {{ $isBeranda ? 'bg-white text-[#04786B] shadow-xs ring-1 ring-[#E7D4C5]/70' : 'text-slate-600 hover:text-[#04786B] hover:bg-white/60' }}">
+          Beranda
+        </a>
+        <a href="{{ url('/katalog') }}"
+           class="px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 {{ $isKatalog ? 'bg-white text-[#04786B] shadow-xs ring-1 ring-[#E7D4C5]/70' : 'text-slate-600 hover:text-[#04786B] hover:bg-white/60' }}">
+          Katalog Produk
+        </a>
+        <a href="{{ url('/katalog?kategori=lab') }}"
+           class="px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 {{ $isLab ? 'bg-white text-[#04786B] shadow-xs ring-1 ring-[#E7D4C5]/70' : 'text-slate-600 hover:text-[#04786B] hover:bg-white/60' }}">
+          Layanan Lab
+        </a>
+        <a href="{{ url('/tentang-kami') }}"
+           class="px-4 py-1.5 rounded-full text-xs font-bold transition-all duration-200 {{ $isTentang ? 'bg-white text-[#04786B] shadow-xs ring-1 ring-[#E7D4C5]/70' : 'text-slate-600 hover:text-[#04786B] hover:bg-white/60' }}">
+          Tentang Kami
+        </a>
+      </nav>
 
-      <!-- 3. Menu Teks Navigasi Utama & Profil Kanan -->
-      <div class="flex items-center gap-4 shrink-0">
-        
-        <!-- Menu Text Links (Sesuai Gambar) -->
-        <nav class="hidden lg:flex items-center gap-4 text-xs font-bold text-slate-700">
-          <a href="{{ url('/beranda') }}" class="hover:text-[#04786B] transition {{ request()->is('beranda') || request()->is('/') ? 'text-[#04786B]' : '' }}">Beranda</a>
-          <a href="{{ url('/katalog') }}" class="hover:text-[#04786B] transition {{ (request()->is('katalog*') && request('kategori') !== 'lab') || request()->is('katalog-inovasi*') ? 'text-[#04786B]' : '' }}">Katalog Produk</a>
-          <a href="{{ url('/katalog?kategori=lab') }}" class="hover:text-[#04786B] transition {{ (request()->is('katalog*') && request('kategori') === 'lab') || request()->is('layanan-lab*') ? 'text-[#04786B]' : '' }}">Layanan Lab</a>
-          <a href="{{ url('/tentang-kami') }}" class="hover:text-[#04786B] transition {{ request()->is('tentang-kami*') ? 'text-[#04786B]' : '' }}">Tentang Kami</a>
-        </nav>
+      <!-- 3. Aksi & Profil Kanan -->
+      <div class="flex items-center gap-2.5 shrink-0">
 
-        <!-- Dropdown Menu Navigasi Preview Halaman Lain -->
+        <!-- Dropdown Pintasan Halaman -->
         <div class="relative">
-          <button type="button" onclick="document.getElementById('pageSwitcherMenu').classList.toggle('hidden')"
-                  class="p-2 rounded-xl bg-[#FAF4EE] hover:bg-[#F2E4D7] border border-[#E7D4C5] text-slate-700 transition" title="Menu Navigasi Halaman">
-            <i data-lucide="layout-grid" class="w-4 h-4 text-[#04786B]"></i>
+          <button type="button" id="pageSwitcherBtn"
+                  onclick="document.getElementById('pageSwitcherMenu').classList.toggle('hidden')"
+                  class="w-9 h-9 rounded-full bg-[#FAF4EE] hover:bg-[#F2E4D7] border border-[#E7D4C5] text-[#04786B] flex items-center justify-center transition-all duration-200 hover:border-[#04786B]/40"
+                  title="Pintasan Halaman" aria-label="Pintasan Halaman">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
           </button>
 
           <div id="pageSwitcherMenu"
-               class="hidden absolute right-0 mt-2 w-60 bg-white rounded-2xl shadow-xl border border-[#EAD9CA] p-2 z-50 text-xs space-y-0.5">
-            <div class="px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pintasan Halaman</div>
-            <a href="{{ url('/beranda') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Beranda Utama</a>
-            <a href="{{ url('/katalog') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Katalog Produk</a>
-            <a href="{{ url('/detail-produk') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Detail Produk (Ready Stock)</a>
-            <a href="{{ url('/detail-produk-po') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Detail Produk (PO & Sewa)</a>
-            <a href="{{ url('/checkout') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Checkout & Pembayaran</a>
-            <a href="{{ url('/profil-pesanan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Status Riwayat Pesanan</a>
-            <a href="{{ url('/bantuan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold">Pusat Bantuan</a>
-            <a href="{{ url('/preview-404') }}" class="block px-3 py-2 rounded-xl hover:bg-rose-50 hover:text-rose-600 font-semibold">Error 404</a>
+               class="hidden absolute right-0 mt-2.5 w-60 bg-white rounded-2xl shadow-xl border border-[#EAD9CA] p-2 z-50 text-xs space-y-0.5">
+            <div class="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pintasan Halaman</div>
+            <a href="{{ url('/beranda') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Beranda Utama</a>
+            <a href="{{ url('/katalog') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Katalog Produk</a>
+            <a href="{{ url('/katalog?kategori=lab') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Layanan Lab & Pengujian</a>
+            <a href="{{ url('/checkout') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Checkout & Pembayaran</a>
+            <a href="{{ url('/profil-pesanan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Status Riwayat Pesanan</a>
+            <a href="{{ url('/bantuan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Pusat Bantuan</a>
           </div>
         </div>
+
+        <span class="hidden sm:block w-px h-5 bg-[#EAD9CA]"></span>
 
         <!-- Profil Pengguna / Auth Dinamis -->
         @auth
@@ -130,40 +137,73 @@
               'dosen'     => 'Dosen PNJ',
               'mahasiswa' => 'Mahasiswa PNJ',
               'p3m'       => 'Admin Jurusan / P3M',
-              'rtpu'      => 'Admin RTPU (Super Admin)',
+              'rtpu'      => 'Admin RTPU',
               'pimpinan'  => 'Pimpinan PNJ',
               'eksternal' => $authUser->jenis_akun === 'perusahaan' ? 'Mitra Perusahaan' : 'Pengguna Eksternal',
             ];
           @endphp
           <div class="hidden sm:flex items-center gap-2">
             <a href="{{ route('dashboard') }}"
-               class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl bg-[#FAF4EE] border border-[#E7D4C5] hover:border-[#04786B] transition">
-              <div class="w-7 h-7 rounded-lg bg-[#04786B] text-white text-xs font-extrabold flex items-center justify-center">
+               class="flex items-center gap-2.5 pl-1.5 pr-3.5 py-1 rounded-full bg-[#FAF4EE] border border-[#E7D4C5] hover:border-[#04786B] hover:bg-white transition-all duration-200">
+              <div class="w-7 h-7 rounded-full bg-gradient-to-br from-[#04786B] to-[#035C52] text-white text-[11px] font-extrabold flex items-center justify-center">
                 {{ $initials ?: 'PN' }}
               </div>
-              <div class="text-left">
-                <div class="text-[11px] font-extrabold text-slate-900 leading-none">{{ $authUser->name }}</div>
-                <div class="text-[9px] text-[#04786B] font-semibold mt-0.5">{{ $roleLabels[$authUser->role] ?? ucfirst($authUser->role) }}</div>
+              <div class="text-left leading-tight">
+                <div class="text-[11px] font-extrabold text-slate-900 max-w-[120px] truncate">{{ $authUser->name }}</div>
+                <div class="text-[9px] text-[#04786B] font-semibold">{{ $roleLabels[$authUser->role] ?? ucfirst($authUser->role) }}</div>
               </div>
             </a>
             <form action="{{ route('logout') }}" method="POST" class="inline">
               @csrf
-              <button type="submit" class="px-2.5 py-2 rounded-xl text-[11px] font-bold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition" title="Keluar">
-                Keluar
+              <button type="submit"
+                      class="w-9 h-9 rounded-full text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 flex items-center justify-center transition"
+                      title="Keluar" aria-label="Keluar">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
               </button>
             </form>
           </div>
         @else
           <div class="hidden sm:flex items-center gap-2">
-            <a href="{{ route('login.sso') }}" class="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-[#04786B] hover:bg-[#FAF4EE] transition">
-              SSO PNJ
+            <a href="{{ route('login.sso') }}"
+               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-slate-700 bg-[#FAF4EE]/70 border border-[#E7D4C5] hover:text-[#04786B] hover:bg-[#FAF4EE] hover:border-[#04786B]/40 transition-all duration-200">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#04786B]"></i>
+              <span>SSO PNJ</span>
             </a>
-            <a href="{{ route('login') }}" class="px-4 py-2 rounded-xl text-xs font-extrabold text-white bg-[#04786B] hover:bg-[#036257] transition shadow-xs">
-              Masuk
+            <a href="{{ route('login') }}"
+               class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-extrabold text-white bg-[#04786B] hover:bg-[#036257] shadow-sm shadow-[#04786B]/25 hover:shadow-md hover:shadow-[#04786B]/30 hover:-translate-y-0.5 transition-all duration-200">
+              <span>Masuk</span>
             </a>
           </div>
         @endauth
 
+        <!-- Tombol Menu Mobile -->
+        <button type="button" id="mobileMenuBtn"
+                onclick="document.getElementById('mobileNavDrawer').classList.toggle('hidden')"
+                class="lg:hidden w-9 h-9 rounded-full bg-[#FAF4EE] border border-[#E7D4C5] text-slate-700 flex items-center justify-center hover:text-[#04786B] transition"
+                aria-label="Buka Menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden border-t border-[#EAD9CA]/80 bg-white/95 backdrop-blur-md px-4 py-3 space-y-1.5">
+      <a href="{{ url('/beranda') }}" class="block px-3.5 py-2 rounded-xl text-xs font-bold {{ $isBeranda ? 'bg-[#E6F4F1] text-[#04786B]' : 'text-slate-700 hover:bg-[#FAF4EE]' }}">Beranda</a>
+      <a href="{{ url('/katalog') }}" class="block px-3.5 py-2 rounded-xl text-xs font-bold {{ $isKatalog ? 'bg-[#E6F4F1] text-[#04786B]' : 'text-slate-700 hover:bg-[#FAF4EE]' }}">Katalog Produk</a>
+      <a href="{{ url('/katalog?kategori=lab') }}" class="block px-3.5 py-2 rounded-xl text-xs font-bold {{ $isLab ? 'bg-[#E6F4F1] text-[#04786B]' : 'text-slate-700 hover:bg-[#FAF4EE]' }}">Layanan Lab</a>
+      <a href="{{ url('/tentang-kami') }}" class="block px-3.5 py-2 rounded-xl text-xs font-bold {{ $isTentang ? 'bg-[#E6F4F1] text-[#04786B]' : 'text-slate-700 hover:bg-[#FAF4EE]' }}">Tentang Kami</a>
+      <div class="pt-2 mt-2 border-t border-[#EAD9CA]/70 flex items-center gap-2 sm:hidden">
+        @auth
+          <a href="{{ route('dashboard') }}" class="flex-1 text-center px-3.5 py-2 rounded-full text-xs font-bold bg-[#FAF4EE] border border-[#E7D4C5] text-[#04786B]">Dashboard</a>
+          <form action="{{ route('logout') }}" method="POST" class="flex-1">
+            @csrf
+            <button type="submit" class="w-full px-3.5 py-2 rounded-full text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Keluar</button>
+          </form>
+        @else
+          <a href="{{ route('login.sso') }}" class="flex-1 text-center px-3.5 py-2 rounded-full text-xs font-bold bg-[#FAF4EE] border border-[#E7D4C5] text-slate-700">SSO PNJ</a>
+          <a href="{{ route('login') }}" class="flex-1 text-center px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#04786B] text-white">Masuk</a>
+        @endauth
       </div>
     </div>
   </header>

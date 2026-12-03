@@ -8,12 +8,34 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FBF0E6;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(4, 120, 107, 0.10) 0px, transparent 48%),
+        radial-gradient(at 90% 15%, rgba(217, 119, 6, 0.08) 0px, transparent 45%),
+        radial-gradient(rgba(4, 120, 107, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .auth-card { animation: cardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .auth-card { animation: none; } }
   </style>
 </head>
-<body class="min-h-screen bg-[#FDECE0] flex flex-col items-center justify-center p-4 sm:py-10 sm:px-6 text-slate-800">
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:py-10 sm:px-6 text-slate-800">
 
-  <main class="w-full max-w-[640px] bg-white rounded-2xl shadow-[0_10px_35px_rgba(15,23,42,0.06)] border border-[#F5E3D5] p-6 sm:p-9">
+  <div class="w-full max-w-[640px] mb-3 flex items-center justify-between">
+    <a href="{{ url('/beranda') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#EAD9CA] text-xs font-semibold text-slate-600 hover:text-[#04786B] shadow-2xs transition">
+      <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+      <span>Kembali ke Beranda</span>
+    </a>
+    <span class="text-[11px] font-semibold text-slate-500">Registrasi Mitra &amp; Publik</span>
+  </div>
+
+  <main class="auth-card w-full max-w-[640px] bg-white/95 backdrop-blur-sm rounded-3xl shadow-[0_18px_50px_rgba(15,23,42,0.08)] border border-[#F0DFD0] p-6 sm:p-9">
 
     <!-- Top Brand Bar -->
     <div class="flex flex-wrap items-center justify-between gap-3">

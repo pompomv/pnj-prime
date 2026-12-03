@@ -38,15 +38,15 @@
 
       <!-- 3 Key Metrics -->
       <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3 max-w-lg">
-        <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-[#F0E2D6] shadow-2xs">
+        <div class="bg-white/95 rounded-xl p-3.5 sm:p-4 border border-[#F0E2D6] shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-[#04786B]/40 transition duration-200">
           <div class="text-lg sm:text-2xl font-extrabold text-[#04786B]">45<span class="text-sm">+</span></div>
           <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">Paten Terdaftar & Teruji</div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-[#F0E2D6] shadow-2xs">
+        <div class="bg-white/95 rounded-xl p-3.5 sm:p-4 border border-[#F0E2D6] shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-[#04786B]/40 transition duration-200">
           <div class="text-lg sm:text-2xl font-extrabold text-[#04786B]">12</div>
           <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">Lab Terakreditasi KAN</div>
         </div>
-        <div class="bg-white rounded-xl p-3.5 sm:p-4 border border-[#F0E2D6] shadow-2xs">
+        <div class="bg-white/95 rounded-xl p-3.5 sm:p-4 border border-[#F0E2D6] shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-[#04786B]/40 transition duration-200">
           <div class="text-lg sm:text-2xl font-extrabold text-[#04786B]">200<span class="text-sm">+</span></div>
           <div class="text-[11px] text-slate-500 mt-0.5 leading-snug">Mitra Industri & Instansi</div>
         </div>
@@ -55,13 +55,13 @@
 
     <!-- Right Visual Card -->
     <div class="lg:col-span-5">
-      <div class="relative rounded-2xl overflow-hidden bg-slate-900 shadow-lg border-4 border-white aspect-[4/3]">
+      <div class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-xl border-4 border-white aspect-[4/3] hover:shadow-2xl transition duration-300">
         <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80"
              alt="Laboratorium Riset Terapan PNJ"
-             class="w-full h-full object-cover opacity-90" />
+             class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500 ease-out" />
 
         <!-- Floating ISO Badge -->
-        <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur rounded-xl p-3.5 shadow-md border border-slate-100 flex items-center justify-between gap-3">
+        <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur-md rounded-xl p-3.5 shadow-lg border border-slate-100 flex items-center justify-between gap-3 group-hover:-translate-y-0.5 transition-transform duration-300">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-lg bg-[#E6F4F1] text-[#04786B] flex items-center justify-center shrink-0">
               <i data-lucide="award" class="w-5 h-5"></i>

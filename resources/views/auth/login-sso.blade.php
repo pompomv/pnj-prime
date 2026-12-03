@@ -8,12 +8,33 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FBF0E6;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(4, 120, 107, 0.12) 0px, transparent 50%),
+        radial-gradient(at 90% 85%, rgba(217, 119, 6, 0.08) 0px, transparent 45%),
+        radial-gradient(rgba(4, 120, 107, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .auth-card { animation: cardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .auth-card { animation: none; } }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-[#F0F8F6] via-[#FAF6F2] to-[#FDECE0] flex flex-col items-center justify-center p-4 sm:p-6 text-slate-800">
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 text-slate-800">
 
-  <main class="w-full max-w-[440px] bg-white rounded-2xl shadow-[0_12px_40px_rgba(15,23,42,0.07)] border border-slate-100 p-6 sm:p-8">
+  <div class="w-full max-w-[440px] mb-3 flex items-center justify-between">
+    <a href="{{ url('/beranda') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-[#EAD9CA] text-xs font-semibold text-slate-600 hover:text-[#04786B] shadow-2xs transition">
+      <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+      <span>Kembali ke Beranda</span>
+    </a>
+  </div>
+
+  <main class="auth-card w-full max-w-[440px] bg-white/95 backdrop-blur-sm rounded-3xl shadow-[0_18px_50px_rgba(15,23,42,0.08)] border border-[#F0DFD0] p-6 sm:p-8">
 
     <!-- Header -->
     <div class="flex flex-col items-center text-center">

@@ -9,10 +9,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #FBF0E6;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(4, 120, 107, 0.07) 0px, transparent 48%),
+        radial-gradient(at 100% 10%, rgba(217, 119, 6, 0.06) 0px, transparent 42%);
+      background-attachment: fixed;
       color: #1E293B;
+    }
+
+    /* Micro-interactions & tactile polish */
+    main section, main .bg-white.rounded-2xl, main .bg-white.rounded-3xl {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    }
+    main a[class*="bg-[#04786B]"], main button[class*="bg-[#04786B]"] {
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    main a[class*="bg-[#04786B]"]:hover, main button[class*="bg-[#04786B]"]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(4, 120, 107, 0.32);
+    }
+    main a[class*="bg-[#04786B]"]:active, main button[class*="bg-[#04786B]"]:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    /* Smooth scroll reveal */
+    .pnj-reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pnj-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pnj-reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
   @stack('styles')
@@ -20,7 +54,7 @@
 <body class="min-h-screen flex flex-col justify-between bg-[#FBF0E6] text-slate-800 antialiased">
 
   <!-- TOP GLOBAL NAVBAR (SESUAI GAMBAR FIGMA) -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#EAD9CA]">
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-[#EAD9CA]/80 shadow-[0_2px_16px_rgba(15,23,42,0.03)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
 
       <!-- 1. Brand Logo Kiri -->
@@ -136,6 +170,22 @@
 
   <!-- MAIN PAGE CONTENT -->
   <main class="flex-1 pb-16">
+    @if (session('success'))
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2.5 shadow-xs">
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          <span>{{ session('success') }}</span>
+        </div>
+      </div>
+    @endif
+    @if (session('error'))
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-center gap-2.5 shadow-xs">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-rose-600 shrink-0"></i>
+          <span>{{ session('error') }}</span>
+        </div>
+      </div>
+    @endif
     @yield('content')
   </main>
 
@@ -188,6 +238,30 @@
 
   <script>
     lucide.createIcons();
+
+    // Scroll reveal animasi halus untuk setiap section di main
+    document.addEventListener('DOMContentLoaded', function () {
+      const sections = document.querySelectorAll('main section');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        sections.forEach((sec, idx) => {
+          sec.classList.add('pnj-reveal');
+          if (idx === 0) {
+            requestAnimationFrame(() => sec.classList.add('is-visible'));
+          } else {
+            io.observe(sec);
+          }
+        });
+      }
+    });
 
     // Tutup dropdown saat klik di luar
     document.addEventListener('click', function (e) {

@@ -60,7 +60,18 @@ class MarketplaceController extends Controller
         // Sub-filter Kategori
         $kategori = $request->get('kategori', 'semua');
         if ($kategori !== 'semua') {
-            if ($kategori === 'rekayasa' || $kategori === 'mesin') {
+            if ($kategori === 'produk') {
+                $query->where('tipe_item', 'produk_fisik');
+            } elseif ($kategori === 'lab') {
+                $query->where('tipe_item', 'jasa');
+            } elseif ($kategori === 'pengujian') {
+                $query->where('tipe_item', 'jasa')
+                      ->where('judul', 'NOT ILIKE', '%kalibrasi%')
+                      ->where(function ($q) {
+                          $q->whereNull('deskripsi')
+                            ->orWhere('deskripsi', 'NOT ILIKE', '%kalibrasi%');
+                      });
+            } elseif ($kategori === 'rekayasa' || $kategori === 'mesin') {
                 $query->where(function ($q) {
                     $q->where('judul', 'ILIKE', '%mesin%')
                       ->orWhere('judul', 'ILIKE', '%cnc%')
@@ -125,12 +136,19 @@ class MarketplaceController extends Controller
                 break;
         }
 
-        $items = $query->paginate(6)->withQueryString();
+        $items = $query->paginate(12)->withQueryString();
 
         // Hitung total untuk tabs & counter
-        $totalProduk = Inovasi::where('is_published', true)->where('tipe_item', 'produk_fisik')->count();
-        $totalLab    = Inovasi::where('is_published', true)->where('tipe_item', 'jasa')->count();
-        $totalSemua  = $totalProduk + $totalLab;
+        $totalProduk    = Inovasi::where('is_published', true)->where('tipe_item', 'produk_fisik')->count();
+        $totalLab       = Inovasi::where('is_published', true)->where('tipe_item', 'jasa')->count();
+        $totalKalibrasi = Inovasi::where('is_published', true)
+            ->where('tipe_item', 'jasa')
+            ->where(function ($q) {
+                $q->where('judul', 'ILIKE', '%kalibrasi%')
+                  ->orWhere('deskripsi', 'ILIKE', '%kalibrasi%');
+            })->count();
+        $totalPengujian = max(0, $totalLab - $totalKalibrasi);
+        $totalSemua     = $totalProduk + $totalLab;
 
         return view('marketplace.index', compact(
             'items',
@@ -139,7 +157,9 @@ class MarketplaceController extends Controller
             'sort',
             'totalSemua',
             'totalProduk',
-            'totalLab'
+            'totalLab',
+            'totalPengujian',
+            'totalKalibrasi'
         ));
     }
 

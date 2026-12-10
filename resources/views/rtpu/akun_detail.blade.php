@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.rtpu', ['activeMenu' => 'kyc', 'breadcrumb' => 'Detail Verifikasi KYC'])
 
 @section('title', 'Detail Akun Eksternal — PNJ PRIME')
 

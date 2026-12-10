@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.rtpu', ['activeMenu' => 'pesanan', 'breadcrumb' => 'Penjadwalan Jasa Lab'])
 
 @section('title', 'Penjadwalan Jasa — PNJ PRIME')
 

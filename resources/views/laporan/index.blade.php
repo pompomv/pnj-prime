@@ -1,9 +1,10 @@
-@extends('layouts.app')
+@php $isRtpuLayout = auth()->check() && auth()->user()->isRtpu(); @endphp
+@extends($isRtpuLayout ? 'layouts.rtpu' : 'layouts.app', ['activeMenu' => 'laporan', 'breadcrumb' => 'Laporan Keuangan & Analitik BLU'])
 
 @section('title', 'Laporan Keuangan & Analitik — PNJ PRIME')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+<div class="{{ $isRtpuLayout ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8' }}">
 
 {{-- ─── Header & Aksi Ekspor ───────────────────────────────────────────────── --}}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">

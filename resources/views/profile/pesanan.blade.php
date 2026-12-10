@@ -178,11 +178,13 @@
                     $firstItem  = $trx->items->first();
                     $extraCount = max(0, $trx->items->count() - 1);
                     $judulUtama = $firstItem ? $firstItem->judul_saat_transaksi : 'Pesanan PNJ Prime';
-                    $statusBadge = match ($trx->status_pembayaran) {
-                      'lunas'               => ['bg-emerald-50 text-emerald-700', 'bg-emerald-500', 'Lunas'],
-                      'menunggu_pembayaran' => ['bg-amber-50 text-amber-700', 'bg-amber-500', 'Menunggu Pembayaran'],
-                      'gagal'               => ['bg-rose-50 text-rose-700', 'bg-rose-500', 'Gagal'],
-                      default               => ['bg-slate-100 text-slate-600', 'bg-slate-400', ucfirst(str_replace('_', ' ', $trx->status_pembayaran))],
+                    $hasBukti   = ! empty($trx->url_bukti_pembayaran);
+                    $statusBadge = match (true) {
+                      $trx->status_pembayaran === 'lunas'                           => ['bg-emerald-50 text-emerald-700', 'bg-emerald-500', 'Lunas'],
+                      $trx->status_pembayaran === 'menunggu_pembayaran' && $hasBukti => ['bg-sky-50 text-sky-700', 'bg-sky-500', 'Menunggu Verifikasi RTPU'],
+                      $trx->status_pembayaran === 'menunggu_pembayaran'             => ['bg-amber-50 text-amber-700', 'bg-amber-500', 'Menunggu Pembayaran'],
+                      $trx->status_pembayaran === 'gagal'                           => ['bg-rose-50 text-rose-700', 'bg-rose-500', 'Gagal'],
+                      default                                                       => ['bg-slate-100 text-slate-600', 'bg-slate-400', ucfirst(str_replace('_', ' ', $trx->status_pembayaran))],
                     };
                     $rekBank = $trx->rekeningBlu?->nama_bank ?? 'Bank Mandiri';
                     $rekNo   = $trx->rekeningBlu?->nomor_rekening ?? '1234567890';
@@ -190,18 +192,20 @@
                   @endphp
                   <tr class="hover:bg-[#FCF9F6] transition">
                     <td class="py-4 px-5">
-                      <div class="text-[11px] font-mono font-bold text-[#04786B]">#{{ $trx->nomor_order }}</div>
-                      <div class="font-bold text-slate-900 mt-0.5">
+                      <a href="{{ route('pesanan.show', $trx->id) }}" class="text-[11px] font-mono font-bold text-[#04786B] hover:underline">
+                        #{{ $trx->nomor_order }}
+                      </a>
+                      <a href="{{ route('pesanan.show', $trx->id) }}" class="block font-bold text-slate-900 mt-0.5 hover:text-[#04786B]">
                         {{ $judulUtama }}
                         @if ($extraCount > 0)
                           <span class="text-[11px] font-normal text-slate-500">(+{{ $extraCount }} item lainnya)</span>
                         @endif
-                      </div>
-                      @if ($trx->url_bukti_pembayaran)
+                      </a>
+                      @if ($hasBukti)
                         <a href="{{ asset('storage/' . $trx->url_bukti_pembayaran) }}" target="_blank"
                            class="inline-flex items-center gap-1 text-[10px] font-semibold text-[#04786B] hover:underline mt-1">
                           <i data-lucide="file-check-2" class="w-3 h-3"></i>
-                          Lihat bukti transfer yang diunggah
+                          Lihat bukti transfer
                         </a>
                       @endif
                     </td>
@@ -216,21 +220,23 @@
                         <span class="w-1.5 h-1.5 rounded-full {{ $statusBadge[1] }}"></span>
                         {{ $statusBadge[2] }}
                       </span>
-                      @if ($trx->status_pembayaran === 'menunggu_pembayaran' && $trx->url_bukti_pembayaran)
-                        <div class="text-[10px] text-emerald-700 font-semibold mt-1">Menunggu konfirmasi RTPU</div>
-                      @endif
                     </td>
                     <td class="py-4 px-5 text-right whitespace-nowrap">
-                      @if ($trx->status_pembayaran === 'menunggu_pembayaran')
-                        <button type="button"
-                                onclick="openUploadModal('{{ route('pesanan.bukti', $trx->id) }}', '{{ $trx->nomor_order }}', '{{ $fmt($trx->total_harga) }}', '{{ $rekBank }}', '{{ $rekNo }}', '{{ $rekNama }}')"
-                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#04786B] hover:bg-[#036257] text-white text-[11px] font-semibold transition">
-                          <i data-lucide="upload" class="w-3 h-3"></i>
-                          <span>{{ $trx->url_bukti_pembayaran ? 'Ganti Bukti Bayar' : 'Unggah Bukti Bayar' }}</span>
-                        </button>
-                      @else
-                        <span class="text-[11px] text-slate-400 font-medium">Selesai</span>
-                      @endif
+                      <div class="inline-flex items-center justify-end gap-1.5">
+                        <a href="{{ route('pesanan.show', $trx->id) }}"
+                           class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF4EE] hover:bg-[#F2E4D7] border border-[#E7D4C5] text-slate-700 text-[11px] font-semibold transition">
+                          <i data-lucide="eye" class="w-3 h-3"></i>
+                          <span>Detail</span>
+                        </a>
+                        @if ($trx->status_pembayaran === 'menunggu_pembayaran')
+                          <button type="button"
+                                  onclick="openUploadModal('{{ route('pesanan.bukti', $trx->id) }}', '{{ $trx->nomor_order }}', '{{ $fmt($trx->total_harga) }}', '{{ $rekBank }}', '{{ $rekNo }}', '{{ $rekNama }}')"
+                                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#04786B] hover:bg-[#036257] text-white text-[11px] font-semibold transition">
+                            <i data-lucide="upload" class="w-3 h-3"></i>
+                            <span>{{ $hasBukti ? 'Ganti Bukti' : 'Unggah Bukti Bayar' }}</span>
+                          </button>
+                        @endif
+                      </div>
                     </td>
                   </tr>
                 @endforeach

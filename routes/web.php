@@ -65,6 +65,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout', [PesananController::class, 'checkout'])->name('checkout.index');
     Route::post('/checkout', [PesananController::class, 'storeCheckout'])->name('checkout.store');
     Route::get('/profil-pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/profil-pesanan/{id}', [PesananController::class, 'show'])->name('pesanan.show');
     Route::post('/profil-pesanan/{id}/bukti', [PesananController::class, 'uploadBukti'])->name('pesanan.bukti');
 
     // Riwayat Dosen & Mahasiswa

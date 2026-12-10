@@ -222,6 +222,15 @@ class PesananController extends Controller
         return view('profile.pesanan', compact('user', 'transaksiList'));
     }
 
+    public function show(string $id)
+    {
+        $transaksi = Transaksi::where('pembeli_id', Auth::id())
+            ->with(['pembeli', 'rekeningBlu', 'dikonfirmasiOleh', 'items.inovasi', 'items.jadwal'])
+            ->findOrFail($id);
+
+        return view('profile.pesanan-detail', compact('transaksi'));
+    }
+
     public function uploadBukti(Request $request, string $id)
     {
         $trx = Transaksi::where('pembeli_id', Auth::id())->findOrFail($id);

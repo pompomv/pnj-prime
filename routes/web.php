@@ -73,8 +73,8 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:dosen,mahasiswa')
         ->name('pengaju.riwayat');
 
-    // ── PENGAJUAN INOVASI (Melalui Admin Jurusan / P3M & RTPU) ────────────────
-    Route::middleware('role:p3m,rtpu')->prefix('inovasi')->name('inovasi.')->group(function () {
+    // ── PENGAJUAN INOVASI (Diatur oleh Matriks Role: modul `pengajuan`) ───────
+    Route::middleware('module:pengajuan')->prefix('inovasi')->name('inovasi.')->group(function () {
         Route::get('/ajukan', [InovasiController::class, 'create'])->name('create');
         Route::post('/ajukan', [InovasiController::class, 'store'])->name('store');
         Route::get('/{id}/edit', [InovasiController::class, 'edit'])->name('edit');
@@ -82,7 +82,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/{id}', [InovasiController::class, 'destroy'])->name('destroy');
     });
     Route::get('/p3m/ajukan', [InovasiController::class, 'p3mAjukan'])
-        ->middleware('role:p3m,rtpu')
+        ->middleware('module:pengajuan')
         ->name('p3m.ajukan');
 
     // Detail inovasi bisa dilihat semua role internal
@@ -90,50 +90,55 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:dosen,mahasiswa,p3m,rtpu,pimpinan')
         ->name('inovasi.show');
 
-    // ── KURASI (P3M) ──────────────────────────────────────────────────────────
-    Route::middleware('role:p3m')->prefix('kurasi')->name('kurasi.')->group(function () {
+    // ── KURASI (Diatur oleh Matriks Role: modul `kurasi`) ─────────────────────
+    Route::middleware('module:kurasi')->prefix('kurasi')->name('kurasi.')->group(function () {
         Route::get('/{id}', [KurasiController::class, 'show'])->name('show');
         Route::post('/{id}/setujui', [KurasiController::class, 'setujui'])->name('setujui');
         Route::post('/{id}/revisi', [KurasiController::class, 'revisi'])->name('revisi');
         Route::post('/{id}/tolak', [KurasiController::class, 'tolak'])->name('tolak');
     });
 
-    // ── PENETAPAN HARGA (Pimpinan) ────────────────────────────────────────────
-    Route::middleware('role:pimpinan')->prefix('harga')->name('harga.')->group(function () {
+    // ── PENETAPAN HARGA (Diatur oleh Matriks Role: modul `hpp`) ───────────────
+    Route::middleware('module:hpp')->prefix('harga')->name('harga.')->group(function () {
         Route::get('/', [HargaController::class, 'index'])->name('index');
         Route::get('/{id}/tetapkan', [HargaController::class, 'form'])->name('form');
         Route::post('/{id}/tetapkan', [HargaController::class, 'tetapkan'])->name('tetapkan');
     });
 
     // ── KELOLA RTPU & SUPERADMIN ──────────────────────────────────────────────
-    Route::middleware('role:rtpu')->prefix('rtpu')->name('rtpu.')->group(function () {
-        // Verifikasi akun eksternal (KYC)
-        Route::get('/kyc', [RtpuController::class, 'kyc'])->name('kyc');
-        Route::get('/verifikasi/{id}', [RtpuController::class, 'detailAkun'])->name('verifikasi.detail');
-        Route::post('/verifikasi/{id}/setujui', [RtpuController::class, 'setujuiAkun'])->name('verifikasi.setujui');
-        Route::post('/verifikasi/{id}/tolak', [RtpuController::class, 'tolakAkun'])->name('verifikasi.tolak');
+    Route::prefix('rtpu')->name('rtpu.')->group(function () {
+        // Verifikasi akun eksternal (modul `kyc`)
+        Route::middleware('module:kyc')->group(function () {
+            Route::get('/kyc', [RtpuController::class, 'kyc'])->name('kyc');
+            Route::get('/verifikasi/{id}', [RtpuController::class, 'detailAkun'])->name('verifikasi.detail');
+            Route::post('/verifikasi/{id}/setujui', [RtpuController::class, 'setujuiAkun'])->name('verifikasi.setujui');
+            Route::post('/verifikasi/{id}/tolak', [RtpuController::class, 'tolakAkun'])->name('verifikasi.tolak');
+        });
 
-        // Tambah produk & Publikasi inovasi
-        Route::get('/tambah-produk', [RtpuController::class, 'tambahProduk'])->name('tambah-produk');
-        Route::get('/publikasi', [RtpuController::class, 'publikasiList'])->name('publikasi.index');
-        Route::get('/publikasi/{id}', [RtpuController::class, 'formPublikasi'])->name('publikasi.form');
-        Route::post('/publikasi/{id}', [RtpuController::class, 'publikasi'])->name('publikasi.simpan');
+        // Manajemen etalase, pesanan & jadwal (modul `etalase`)
+        Route::middleware('module:etalase')->group(function () {
+            Route::get('/tambah-produk', [RtpuController::class, 'tambahProduk'])->name('tambah-produk');
+            Route::get('/publikasi', [RtpuController::class, 'publikasiList'])->name('publikasi.index');
+            Route::get('/publikasi/{id}', [RtpuController::class, 'formPublikasi'])->name('publikasi.form');
+            Route::post('/publikasi/{id}', [RtpuController::class, 'publikasi'])->name('publikasi.simpan');
 
-        // Manajemen pesanan, konfirmasi pembayaran & penjadwalan jasa
-        Route::get('/pesanan', [RtpuController::class, 'pesananIndex'])->name('pesanan.index');
-        Route::get('/pesanan/{id}', [RtpuController::class, 'pesananShow'])->name('pesanan.show');
-        Route::post('/transaksi/{id}/konfirmasi', [RtpuController::class, 'konfirmasiPembayaran'])->name('transaksi.konfirmasi');
-        Route::get('/jadwal/{detailId}/form', [RtpuController::class, 'formJadwal'])->name('jadwal.form');
-        Route::post('/jadwal/{detailId}', [RtpuController::class, 'simpanJadwal'])->name('jadwal.simpan');
-        Route::post('/jadwal/{jadwalId}/selesai', [RtpuController::class, 'selesaiJadwal'])->name('jadwal.selesai');
+            Route::get('/pesanan', [RtpuController::class, 'pesananIndex'])->name('pesanan.index');
+            Route::get('/pesanan/{id}', [RtpuController::class, 'pesananShow'])->name('pesanan.show');
+            Route::post('/transaksi/{id}/konfirmasi', [RtpuController::class, 'konfirmasiPembayaran'])->name('transaksi.konfirmasi');
+            Route::get('/jadwal/{detailId}/form', [RtpuController::class, 'formJadwal'])->name('jadwal.form');
+            Route::post('/jadwal/{detailId}', [RtpuController::class, 'simpanJadwal'])->name('jadwal.simpan');
+            Route::post('/jadwal/{jadwalId}/selesai', [RtpuController::class, 'selesaiJadwal'])->name('jadwal.selesai');
+        });
 
-        // Pengaturan Role & Permissions
-        Route::get('/roles', [RtpuController::class, 'roles'])->name('roles');
-        Route::post('/roles', [RtpuController::class, 'simpanRoles'])->name('roles.simpan');
+        // Pengaturan Role & Permissions (selalu khusus Admin RTPU)
+        Route::middleware('role:rtpu')->group(function () {
+            Route::get('/roles', [RtpuController::class, 'roles'])->name('roles');
+            Route::post('/roles', [RtpuController::class, 'simpanRoles'])->name('roles.simpan');
+        });
     });
 
-    // ── LAPORAN KEUANGAN & ANALITIK (RTPU & Pimpinan) ─────────────────────────
-    Route::middleware('role:rtpu,pimpinan')->prefix('laporan')->name('laporan.')->group(function () {
+    // ── LAPORAN KEUANGAN & ANALITIK (Diatur oleh Matriks Role: modul `laporan`)
+    Route::middleware('module:laporan')->prefix('laporan')->name('laporan.')->group(function () {
         Route::get('/', [LaporanController::class, 'index'])->name('index');
         Route::get('/transaksi', [LaporanController::class, 'transaksi'])->name('transaksi');
         Route::get('/export-csv', [LaporanController::class, 'exportCsv'])->name('export');

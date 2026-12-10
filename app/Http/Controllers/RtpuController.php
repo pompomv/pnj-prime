@@ -8,9 +8,9 @@ use App\Models\Inovasi;
 use App\Models\PenjadwalanJasa;
 use App\Models\Transaksi;
 use App\Models\User;
+use App\Support\RolePermissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 
 /**
  * RtpuController
@@ -55,7 +55,7 @@ class RtpuController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return redirect()->route('dashboard')
+        return redirect()->route('rtpu.kyc')
             ->with('success', 'Akun eksternal "' . $user->name . '" telah disetujui dan diaktifkan.');
     }
 
@@ -97,7 +97,7 @@ class RtpuController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return redirect()->route('dashboard')
+        return redirect()->route('rtpu.kyc')
             ->with('success', 'Akun eksternal "' . $user->name . '" telah ditolak.');
     }
 
@@ -253,15 +253,42 @@ class RtpuController extends Controller
             ->with('success', 'Jasa telah ditandai selesai dilaksanakan.');
     }
 
-    // ── Halaman Antrean Verifikasi KYC (Tampilan Baru) ───────────────────────
-    public function kyc()
+    // ── Halaman Antrean Verifikasi KYC ───────────────────────────────────────
+    public function kyc(Request $request)
     {
-        $akunMenunggu = User::where('role', 'eksternal')
-            ->where('status_verifikasi', 'menunggu')
-            ->latest()
-            ->get();
+        $status = $request->get('status', 'menunggu');
+        if (! in_array($status, ['menunggu', 'disetujui', 'ditolak', 'semua'], true)) {
+            $status = 'menunggu';
+        }
+        $search = trim((string) $request->get('q', ''));
 
-        return view('dashboard.rtpu-kyc', compact('akunMenunggu'));
+        $base = User::where('role', 'eksternal');
+
+        $akunList = (clone $base)
+            ->when($status !== 'semua', fn ($q) => $q->where('status_verifikasi', $status))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($qq) use ($search) {
+                    $qq->where('name', 'ILIKE', "%{$search}%")
+                       ->orWhere('nama_lengkap', 'ILIKE', "%{$search}%")
+                       ->orWhere('email', 'ILIKE', "%{$search}%")
+                       ->orWhere('nama_perusahaan', 'ILIKE', "%{$search}%")
+                       ->orWhere('nik', 'ILIKE', "%{$search}%")
+                       ->orWhere('nib', 'ILIKE', "%{$search}%");
+                });
+            })
+            ->with('verifikator')
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        $stats = [
+            'menunggu'  => (clone $base)->where('status_verifikasi', 'menunggu')->count(),
+            'disetujui' => (clone $base)->where('status_verifikasi', 'disetujui')->count(),
+            'ditolak'   => (clone $base)->where('status_verifikasi', 'ditolak')->count(),
+            'semua'     => (clone $base)->count(),
+        ];
+
+        return view('dashboard.rtpu-kyc', compact('akunList', 'stats', 'status', 'search'));
     }
 
     // ── Halaman Tambah Produk dari Hasil Kurasi ──────────────────────────────
@@ -360,22 +387,14 @@ class RtpuController extends Controller
     // ── Pengaturan Role & Permissions (Superadmin RTPU) ──────────────────────
     public function roles()
     {
-        $permissions = Cache::get('pnj_prime_role_permissions', [
-            'pengajuan' => ['p3m' => true,  'pimp' => false, 'rtpu' => true],
-            'kurasi'    => ['p3m' => true,  'pimp' => true,  'rtpu' => true],
-            'hpp'       => ['p3m' => false, 'pimp' => true,  'rtpu' => false],
-            'kyc'       => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
-            'etalase'   => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
-            'laporan'   => ['p3m' => false, 'pimp' => true,  'rtpu' => true],
-        ]);
+        $permissions = RolePermissions::matrix();
 
         return view('dashboard.superadmin-roles', compact('permissions'));
     }
 
     public function simpanRoles(Request $request)
     {
-        $matrix = $request->input('permissions', []);
-        Cache::forever('pnj_prime_role_permissions', $matrix);
+        $matrix = RolePermissions::save($request->input('permissions', []));
 
         AuditLog::create([
             'user_id'    => Auth::id(),
@@ -389,7 +408,7 @@ class RtpuController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return back()->with('success', 'Matriks Role & Permissions berhasil disimpan dan dicatat ke Audit Log.');
+        return back()->with('success', 'Matriks Role & Permissions berhasil disimpan dan langsung diberlakukan.');
     }
 }
 

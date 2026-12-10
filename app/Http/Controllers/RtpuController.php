@@ -291,6 +291,44 @@ class RtpuController extends Controller
         return view('dashboard.rtpu-publikasi', compact('inovasi'));
     }
 
+    // ── Manajemen & Detail Pesanan (Admin RTPU) ──────────────────────────────
+    public function pesananIndex(Request $request)
+    {
+        $status = $request->get('status', 'semua');
+        $search = trim((string) $request->get('q', ''));
+
+        $query = Transaksi::with(['pembeli', 'rekeningBlu', 'items.jadwal'])
+            ->when($status === 'menunggu_verifikasi', fn ($q) => $q->where('status_pembayaran', 'menunggu_pembayaran')->whereNotNull('url_bukti_pembayaran'))
+            ->when($status === 'menunggu_pembayaran', fn ($q) => $q->where('status_pembayaran', 'menunggu_pembayaran')->whereNull('url_bukti_pembayaran'))
+            ->when($status === 'lunas', fn ($q) => $q->where('status_pembayaran', 'lunas'))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($qq) use ($search) {
+                    $qq->where('nomor_order', 'ILIKE', "%{$search}%")
+                       ->orWhereHas('pembeli', fn ($qu) => $qu->where('name', 'ILIKE', "%{$search}%")->orWhere('nama_perusahaan', 'ILIKE', "%{$search}%"));
+                });
+            })
+            ->latest();
+
+        $transaksiList = $query->paginate(12)->withQueryString();
+
+        $stats = [
+            'total'               => Transaksi::count(),
+            'menunggu_verifikasi' => Transaksi::where('status_pembayaran', 'menunggu_pembayaran')->whereNotNull('url_bukti_pembayaran')->count(),
+            'menunggu_pembayaran' => Transaksi::where('status_pembayaran', 'menunggu_pembayaran')->whereNull('url_bukti_pembayaran')->count(),
+            'lunas'               => Transaksi::where('status_pembayaran', 'lunas')->count(),
+        ];
+
+        return view('rtpu.pesanan', compact('transaksiList', 'stats', 'status', 'search'));
+    }
+
+    public function pesananShow(string $id)
+    {
+        $transaksi = Transaksi::with(['pembeli', 'rekeningBlu', 'dikonfirmasiOleh', 'items.inovasi', 'items.jadwal'])
+            ->findOrFail($id);
+
+        return view('rtpu.pesanan_detail', compact('transaksi'));
+    }
+
     // ── Konfirmasi Pembayaran BLU ────────────────────────────────────────────
     public function konfirmasiPembayaran(string $id)
     {

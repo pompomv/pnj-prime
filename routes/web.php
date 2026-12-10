@@ -119,7 +119,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/publikasi/{id}', [RtpuController::class, 'formPublikasi'])->name('publikasi.form');
         Route::post('/publikasi/{id}', [RtpuController::class, 'publikasi'])->name('publikasi.simpan');
 
-        // Konfirmasi pembayaran & Penjadwalan jasa
+        // Manajemen pesanan, konfirmasi pembayaran & penjadwalan jasa
+        Route::get('/pesanan', [RtpuController::class, 'pesananIndex'])->name('pesanan.index');
+        Route::get('/pesanan/{id}', [RtpuController::class, 'pesananShow'])->name('pesanan.show');
         Route::post('/transaksi/{id}/konfirmasi', [RtpuController::class, 'konfirmasiPembayaran'])->name('transaksi.konfirmasi');
         Route::get('/jadwal/{detailId}/form', [RtpuController::class, 'formJadwal'])->name('jadwal.form');
         Route::post('/jadwal/{detailId}', [RtpuController::class, 'simpanJadwal'])->name('jadwal.simpan');

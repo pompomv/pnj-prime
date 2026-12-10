@@ -10,22 +10,7 @@
   <style>body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FBF0E6; color: #1E293B; }</style>
 </head>
 <body class="min-h-screen flex bg-[#FBF0E6] text-slate-800 antialiased">
-  <aside class="w-64 bg-[#F9EFE6] border-r border-[#EAD9CA] flex flex-col justify-between shrink-0 sticky top-0 h-screen">
-    <div class="p-5 space-y-6">
-      <a href="{{ url('/beranda') }}" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#04786B] text-white font-extrabold text-sm flex items-center justify-center">P</div>
-        <div><div class="text-sm font-extrabold text-slate-900 leading-none">PNJ Prime</div><div class="text-[9px] font-bold uppercase text-[#04786B] mt-1">Admin RTPU</div></div>
-      </a>
-      <nav class="space-y-1.5 text-xs font-semibold">
-        <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="package" class="w-4 h-4 text-slate-400"></i><span>Inventaris Produk</span></a>
-        <a href="{{ route('rtpu.publikasi.index') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#04786B] text-white font-bold shadow-xs"><i data-lucide="store" class="w-4 h-4"></i><span>Publikasi Produk</span></a>
-        <a href="{{ route('rtpu.kyc') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="shield-check" class="w-4 h-4 text-slate-400"></i><span>Verifikasi KYC</span></a>
-        <a href="{{ route('laporan.index') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-400"></i><span>Laporan &amp; Arsip</span></a>
-        <a href="{{ route('rtpu.roles') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="users" class="w-4 h-4 text-slate-400"></i><span>Pengaturan Role</span></a>
-      </nav>
-    </div>
-    <div class="p-4"><div class="p-3 rounded-2xl bg-white border border-[#EAD9CA] text-xs font-extrabold">Staf RTPU &bull; Sentra Bisnis PNJ</div></div>
-  </aside>
+  @include('rtpu.partials.sidebar', ['active' => 'publikasi'])
   <div class="flex-1 flex flex-col min-w-0">
     <header class="h-16 bg-[#FBF0E6]/95 border-b border-[#EAD9CA] px-8 flex items-center justify-between sticky top-0 z-30">
       <div class="text-xs text-slate-500">Riset &amp; Tata Kelola / <span class="font-bold text-slate-900">Sentra Publikasi Produk</span></div>

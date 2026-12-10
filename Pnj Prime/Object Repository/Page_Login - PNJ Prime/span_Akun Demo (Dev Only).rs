@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>span_Akun Demo (Dev Only)</name>
+   <tag></tag>
+   <elementGuidId>779f9f41-9716-4084-b44e-840146e38747</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//summary//span</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>summary span</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorCollection>
+      <entry>
+         <key>SMART_LOCATOR</key>
+         <value>internal:text=&quot;Akun Demo (Dev Only)&quot;i</value>
+      </entry>
+   </smartLocatorCollection>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>span</value>
+      <webElementGuid>46aa2cca-52f9-41a2-a663-bcd5406777bb</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>Akun Demo (Dev Only)</value>
+      <webElementGuid>295955ce-f025-4593-b7c5-58bce57683d3</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-372659f10a6ae786a15e7956c63244f5</value>
+      <webElementGuid>66aeffa1-5568-43a6-b979-0621cf54dfef</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//summary//span</value>
+      <webElementGuid>cb9e634f-1fdd-45ad-ba77-2d546d825cad</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//summary//span</value>
+      <webElementGuid>95394b2e-1c99-423d-aa01-b6fedfe9c92f</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//span[(text() = 'Akun Demo (Dev Only)' or . = 'Akun Demo (Dev Only)')]</value>
+      <webElementGuid>654d1366-ac4c-48b5-88ec-9d0654b6e822</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

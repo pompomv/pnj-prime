@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebElementEntity>
+   <description></description>
+   <name>td_rtpupnj.ac.id</name>
+   <tag></tag>
+   <elementGuidId>89b53536-722e-4253-a204-07b65ed854a7</elementGuidId>
+   <selectorCollection>
+      <entry>
+         <key>XPATH</key>
+         <value>//*[@onclick = 'fillLogin('rtpu@pnj.ac.id')']//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' font-mono ') and (position() = 2)]</value>
+      </entry>
+      <entry>
+         <key>CSS</key>
+         <value>[onclick=&quot;fillLogin\(\'rtpu\@pnj\.ac\.id\'\)&quot;] .font-mono:nth-child(2)</value>
+      </entry>
+   </selectorCollection>
+   <selectorMethod>XPATH</selectorMethod>
+   <smartLocatorCollection>
+      <entry>
+         <key>SMART_LOCATOR</key>
+         <value>internal:role=cell[name=&quot;rtpu@pnj.ac.id&quot;i]</value>
+      </entry>
+   </smartLocatorCollection>
+   <smartLocatorEnabled>false</smartLocatorEnabled>
+   <useRalativeImagePath>true</useRalativeImagePath>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>tag</name>
+      <type>Main</type>
+      <value>td</value>
+      <webElementGuid>3f36af35-3e1f-4de1-9bce-4eca60ca19ae</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>class</name>
+      <type>Main</type>
+      <value>py-1.5 pr-2 font-mono text-[10px] text-[#04786B]</value>
+      <webElementGuid>e96b8ef5-1a96-4250-a98c-0f2b12c1da9a</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>true</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>text</name>
+      <type>Main</type>
+      <value>rtpu@pnj.ac.id</value>
+      <webElementGuid>b7901b6b-98e4-45a1-9d13-6742781ee666</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>parent</name>
+      <type>Main</type>
+      <value>md5.v1-ce2f6f8f7c8d6b678af64a1064d02a7b</value>
+      <webElementGuid>d74d66c9-bbea-437f-86be-22ae576fabc8</webElementGuid>
+   </webElementProperties>
+   <webElementProperties>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath</name>
+      <type>Main</type>
+      <value>//*[@onclick = 'fillLogin('rtpu@pnj.ac.id')']//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' font-mono ') and (position() = 2)]</value>
+      <webElementGuid>5055e5b2-d989-42d5-b1ac-d3c75b3d4855</webElementGuid>
+   </webElementProperties>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:attributes</name>
+      <type>Main</type>
+      <value>//*[@onclick = 'fillLogin('rtpu@pnj.ac.id')']//*[@class and contains(concat(' ', normalize-space(@class), ' '), ' font-mono ') and (position() = 2)]</value>
+      <webElementGuid>15b9492b-9f56-46d2-ab44-4dae8d6d5304</webElementGuid>
+   </webElementXpaths>
+   <webElementXpaths>
+      <isSelected>false</isSelected>
+      <matchCondition>equals</matchCondition>
+      <name>xpath:customAttributes</name>
+      <type>Main</type>
+      <value>//td[(text() = 'rtpu@pnj.ac.id' or . = 'rtpu@pnj.ac.id')]</value>
+      <webElementGuid>b0cf6f22-0144-47b1-bd98-c13a125336f2</webElementGuid>
+   </webElementXpaths>
+</WebElementEntity>

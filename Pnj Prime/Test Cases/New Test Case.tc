@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>New Test Case</name>
+   <tag></tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>createdByName</key>
+            <value>RIFA FAVIANDRA Mahasiswa PNJ</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>RIFA FAVIANDRA Mahasiswa PNJ</value>
+         </entry>
+         <entry>
+            <key>createdByUuid</key>
+            <value>e591b1ce-6bec-47d7-b97a-d67d5dbc5158</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>e591b1ce-6bec-47d7-b97a-d67d5dbc5158</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <origin>WEB_RECORDER</origin>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>118bed4d-c6f0-4782-90eb-661bafcaf9fa</testCaseGuid>
+</TestCaseEntity>

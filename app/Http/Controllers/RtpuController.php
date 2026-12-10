@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AuditLog;
 use App\Models\DetailTransaksi;
 use App\Models\Inovasi;
+use App\Models\MediaInovasi;
 use App\Models\PenjadwalanJasa;
 use App\Models\Transaksi;
 use App\Models\User;
@@ -125,8 +126,14 @@ class RtpuController extends Controller
         }
 
         $validated = $request->validate([
-            'is_published'      => 'required|boolean',
-            'deskripsi_promosi' => 'nullable|string',
+            'is_published'        => 'required|boolean',
+            'judul'               => 'nullable|string|max:255',
+            'deskripsi_promosi'   => 'nullable|string',
+            'status_ketersediaan' => 'nullable|in:tersedia,pre_order',
+            'estimasi_preorder'   => 'nullable|string|max:100',
+            'stok'                => 'nullable|integer|min:0',
+            'foto_prototipe'      => 'nullable|image|max:4096',
+            'url_video_youtube'   => 'nullable|url|max:500',
         ]);
 
         $isPublished = $request->boolean('is_published');
@@ -136,12 +143,37 @@ class RtpuController extends Controller
             'deskripsi_promosi' => $inovasi->deskripsi_promosi,
         ];
 
+        $fotoUrl = $inovasi->url_foto_prototipe;
+        if ($request->hasFile('foto_prototipe')) {
+            $path = $request->file('foto_prototipe')->store('inovasi/foto', 'public');
+            $fotoUrl = asset('storage/' . $path);
+        }
+
         $inovasi->update([
-            'is_published'      => $isPublished,
-            'deskripsi_promosi' => $validated['deskripsi_promosi'] ?? $inovasi->deskripsi_promosi,
-            'dipublikasi_oleh'  => Auth::id(),
-            'dipublikasi_pada'  => $isPublished ? now() : $inovasi->dipublikasi_pada,
+            'judul'               => $validated['judul'] ?? $inovasi->judul,
+            'is_published'        => $isPublished,
+            'deskripsi_promosi'   => $validated['deskripsi_promosi'] ?? $inovasi->deskripsi_promosi,
+            'status_ketersediaan' => $validated['status_ketersediaan'] ?? $inovasi->status_ketersediaan,
+            'estimasi_preorder'   => $validated['estimasi_preorder'] ?? $inovasi->estimasi_preorder,
+            'stok'                => $inovasi->tipe_item === 'produk_fisik' && array_key_exists('stok', $validated) && $validated['stok'] !== null
+                ? (int) $validated['stok']
+                : $inovasi->stok,
+            'url_foto_prototipe'  => $fotoUrl,
+            'dipublikasi_oleh'    => Auth::id(),
+            'dipublikasi_pada'    => $isPublished ? now() : $inovasi->dipublikasi_pada,
         ]);
+
+        if (array_key_exists('url_video_youtube', $validated)) {
+            $ytUrl = trim((string) ($validated['url_video_youtube'] ?? ''));
+            if ($ytUrl !== '') {
+                MediaInovasi::updateOrCreate(
+                    ['inovasi_id' => $inovasi->id, 'tipe_media' => 'video'],
+                    ['url_media' => $ytUrl, 'judul_media' => 'Video Demo Produk (YouTube)', 'urutan' => 1]
+                );
+            } else {
+                MediaInovasi::where('inovasi_id', $inovasi->id)->where('tipe_media', 'video')->delete();
+            }
+        }
 
         AuditLog::create([
             'user_id'    => Auth::id(),
@@ -159,8 +191,8 @@ class RtpuController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return redirect()->route('dashboard')
-            ->with('success', 'Status publikasi inovasi "' . $inovasi->judul . '" berhasil diperbarui.');
+        return redirect()->route('rtpu.publikasi.index', ['inovasi_id' => $inovasi->id])
+            ->with('success', 'Detail & status publikasi "' . $inovasi->judul . '" berhasil disimpan.');
     }
 
     // ── Form Penjadwalan Jasa ─────────────────────────────────────────────────
@@ -304,18 +336,23 @@ class RtpuController extends Controller
         return view('dashboard.rtpu-tambah-produk', compact('siapPublikasi'));
     }
 
-    // ── Halaman Publikasi Produk (Tampilan Baru) ─────────────────────────────
-    public function publikasiList(?string $id = null)
+    // ── Halaman Publikasi Produk ──────────────────────────────────────────────
+    public function publikasiList(Request $request, ?string $id = null)
     {
-        $inovasi = $id
-            ? Inovasi::with(['pengaju', 'kurator', 'penetapHarga'])->findOrFail($id)
-            : Inovasi::where('status_kurasi', 'lolos_p3m')
-                ->whereNotNull('harga_jual')
-                ->with(['pengaju', 'kurator', 'penetapHarga'])
-                ->latest()
-                ->first();
+        $kandidatPublikasi = Inovasi::where('status_kurasi', 'lolos_p3m')
+            ->whereNotNull('harga_jual')
+            ->with(['pengaju', 'kurator', 'penetapHarga', 'media'])
+            ->orderBy('is_published', 'asc')
+            ->latest()
+            ->get();
 
-        return view('dashboard.rtpu-publikasi', compact('inovasi'));
+        $selectedId = $id ?: $request->query('inovasi_id');
+        $inovasi = $selectedId
+            ? $kandidatPublikasi->firstWhere('id', $selectedId)
+                ?? Inovasi::with(['pengaju', 'kurator', 'penetapHarga', 'media'])->findOrFail($selectedId)
+            : $kandidatPublikasi->first();
+
+        return view('dashboard.rtpu-publikasi', compact('inovasi', 'kandidatPublikasi'));
     }
 
     // ── Manajemen & Detail Pesanan (Admin RTPU) ──────────────────────────────

@@ -145,6 +145,7 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($users as $userData) {
+            unset($userData['id'], $userData['created_at']);
             User::updateOrCreate(
                 ['email' => $userData['email']],
                 $userData

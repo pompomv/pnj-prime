@@ -268,6 +268,7 @@ class InovasiSeeder extends Seeder
         ];
 
         foreach ($inovasiList as $data) {
+            unset($data['id'], $data['created_at']);
             $inovasi = Inovasi::updateOrCreate(
                 ['judul' => $data['judul']],
                 $data

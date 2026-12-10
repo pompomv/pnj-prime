@@ -12,9 +12,22 @@ use Illuminate\Support\Str;
 class AuthController extends Controller
 {
     // ─── Show Login ────────────────────────────────────────────────────────
-    public function showLogin()
+    public function showLogin(Request $request)
     {
+        $this->rememberNextUrl($request);
+
         return view('auth.login');
+    }
+
+    /**
+     * Simpan ?next=... (URL internal) sebagai tujuan setelah login berhasil.
+     */
+    private function rememberNextUrl(Request $request): void
+    {
+        $next = (string) $request->query('next', '');
+        if ($next !== '' && Str::startsWith($next, url('/'))) {
+            $request->session()->put('url.intended', $next);
+        }
     }
 
     // ─── Login (Eksternal) ─────────────────────────────────────────────────
@@ -53,8 +66,10 @@ class AuthController extends Controller
     }
 
     // ─── Show SSO Login ────────────────────────────────────────────────────
-    public function showSso()
+    public function showSso(Request $request)
     {
+        $this->rememberNextUrl($request);
+
         return view('auth.login-sso');
     }
 
@@ -105,7 +120,7 @@ class AuthController extends Controller
         $user->update(['last_login_at' => now()]);
         $request->session()->regenerate();
 
-        return redirect()->route('home');
+        return redirect()->intended(route('home'));
     }
 
     // ─── Show Register ─────────────────────────────────────────────────────

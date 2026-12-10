@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HargaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InovasiController;
+use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KurasiController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MarketplaceController;
@@ -47,8 +48,7 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::post('/register/personal', [AuthController::class, 'registerPersonal'])->name('register.personal.post');
 Route::post('/register/perusahaan', [AuthController::class, 'registerPerusahaan'])->name('register.perusahaan.post');
 
-// ─── Checkout & Profil Pesanan ───────────────────────────────────────────────
-Route::get('/checkout', [PesananController::class, 'checkout'])->name('checkout.index');
+// ─── Profil Pesanan ───────────────────────────────────────────────────────────
 Route::get('/profil-pesanan', [PesananController::class, 'index'])->name('pesanan.index');
 
 // ─── Authenticated Routes (Backend Terintegrasi PostgreSQL) ──────────────────
@@ -57,6 +57,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Checkout & Upload Bukti Pembayaran (Semua user terautentikasi)
+    // Keranjang & Checkout (wajib login; tamu diarahkan ke halaman login/daftar)
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    Route::post('/keranjang', [KeranjangController::class, 'store'])->name('keranjang.store');
+    Route::patch('/keranjang/{id}', [KeranjangController::class, 'update'])->name('keranjang.update');
+    Route::delete('/keranjang/{id}', [KeranjangController::class, 'destroy'])->name('keranjang.destroy');
+
+    Route::get('/checkout', [PesananController::class, 'checkout'])->name('checkout.index');
     Route::post('/checkout', [PesananController::class, 'storeCheckout'])->name('checkout.store');
     Route::post('/profil-pesanan/{id}/bukti', [PesananController::class, 'uploadBukti'])->name('pesanan.bukti');
 

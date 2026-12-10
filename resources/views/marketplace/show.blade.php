@@ -362,17 +362,12 @@
 
         <!-- CTA Buttons -->
         <div class="space-y-2.5">
-          <a href="{{ url('/checkout') }}"
-             class="w-full py-3 px-4 rounded-xl bg-[#04786B] hover:bg-[#036257] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition">
-            <i data-lucide="zap" class="w-4 h-4"></i>
-            <span>Beli Langsung Sekarang</span>
-          </a>
-
-          <button type="button" onclick="addReadyToCart()"
-                  class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-[#FAF6F2] text-[#04786B] border border-[#04786B] font-bold text-xs flex items-center justify-center gap-2 transition">
-            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-            <span>Tambah ke Keranjang Belanja</span>
-          </button>
+          @include('marketplace.partials.beli-actions', [
+            'inovasi'   => $inovasi ?? null,
+            'qtyExpr'   => 'readyQty',
+            'beliLabel' => 'Beli Langsung Sekarang',
+            'beliIcon'  => 'zap',
+          ])
         </div>
 
         <!-- Guarantee Checklist -->
@@ -519,14 +514,6 @@
   function recalcReadyTotal() {
     document.getElementById('readyUnitPriceDisplay').textContent = formatIdr(readyUnitPrice);
     document.getElementById('readyTotalDisplay').textContent = formatIdr(readyUnitPrice * readyQty);
-  }
-
-  function addReadyToCart() {
-    const badge = document.getElementById('navCartCount');
-    if (badge) {
-      badge.textContent = Number(badge.textContent || 0) + readyQty;
-    }
-    alert('Berhasil menambahkan ' + readyQty + ' unit ke Keranjang Belanja PNJ Prime!');
   }
 </script>
 @endpush

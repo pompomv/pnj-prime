@@ -313,11 +313,12 @@
 
         <!-- Primary & Secondary CTAs -->
         <div class="space-y-2.5">
-          <a href="{{ url('/checkout') }}"
-             class="w-full py-3.5 px-4 rounded-xl bg-[#04786B] hover:bg-[#036257] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition">
-            <i data-lucide="file-check-2" class="w-4 h-4"></i>
-            <span>Pesan Sekarang (PO / Beli Langsung)</span>
-          </a>
+          @include('marketplace.partials.beli-actions', [
+            'inovasi'   => $inovasi ?? null,
+            'qtyExpr'   => 'poQty',
+            'beliLabel' => 'Pesan Sekarang (PO / Beli Langsung)',
+            'beliIcon'  => 'file-check-2',
+          ])
 
           <button type="button" onclick="document.getElementById('demoModal').classList.remove('hidden')"
                   class="w-full py-3 px-4 rounded-xl bg-white hover:bg-[#FAF6F2] text-slate-800 border border-[#E7D4C5] font-bold text-xs flex items-center justify-center gap-2 transition">

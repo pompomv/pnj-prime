@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AuditLog;
 use App\Models\DetailTransaksi;
 use App\Models\Inovasi;
+use App\Models\Keranjang;
 use App\Models\PenjadwalanJasa;
 use App\Models\RekeningBlu;
 use App\Models\Transaksi;
@@ -19,87 +20,126 @@ use Illuminate\Support\Str;
  */
 class PesananController extends Controller
 {
+    public const BIAYA_ADMIN = 5000.00;
+
+    /**
+     * Halaman checkout. Dua mode:
+     *  - langsung  : ?inovasi_id=...&kuantitas=... (tombol "Beli Sekarang")
+     *  - keranjang : tanpa inovasi_id, mengambil item keranjang user (opsional ?pilih[]=id)
+     */
     public function checkout(Request $request)
     {
-        $inovasi = null;
-        if ($request->filled('inovasi_id')) {
-            $inovasi = Inovasi::where('is_published', true)->find($request->inovasi_id);
-        }
-        if (! $inovasi) {
-            $inovasi = Inovasi::where('is_published', true)
-                ->whereNotNull('harga_jual')
-                ->latest('dipublikasi_pada')
-                ->first();
+        [$mode, $lines] = $this->resolveCheckoutLines($request);
+
+        if ($lines->isEmpty()) {
+            return redirect()->route('keranjang.index')
+                ->with('error', 'Keranjang Anda masih kosong. Tambahkan produk atau layanan terlebih dahulu.');
         }
 
+        $subtotal        = (float) $lines->sum('subtotal');
+        $biayaAdmin      = self::BIAYA_ADMIN;
+        $totalHarga      = $subtotal + $biayaAdmin;
         $rekeningBluList = RekeningBlu::where('is_active', true)->get();
+        $user            = Auth::user();
 
-        return view('marketplace.checkout', compact('inovasi', 'rekeningBluList'));
+        return view('marketplace.checkout', compact(
+            'mode',
+            'lines',
+            'subtotal',
+            'biayaAdmin',
+            'totalHarga',
+            'rekeningBluList',
+            'user'
+        ));
     }
 
     public function storeCheckout(Request $request)
     {
         $validated = $request->validate([
-            'inovasi_id'        => 'required|uuid|exists:inovasi,id',
-            'kuantitas'         => 'required|integer|min:1|max:100',
+            'mode'              => 'required|in:langsung,keranjang',
+            'inovasi_id'        => 'required_if:mode,langsung|nullable|uuid|exists:inovasi,id',
+            'kuantitas'         => 'required_if:mode,langsung|nullable|integer|min:1|max:100',
+            'pilih'             => 'nullable|array',
+            'pilih.*'           => 'uuid',
             'rekening_blu_id'   => 'nullable|uuid|exists:rekening_blu,id',
             'metode_pembayaran' => 'nullable|string|max:100',
             'catatan_pembeli'   => 'nullable|string|max:1000',
+            'bukti_pembayaran'  => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:5120',
         ]);
 
-        $inovasi = Inovasi::where('is_published', true)->findOrFail($validated['inovasi_id']);
+        [$mode, $lines] = $this->resolveCheckoutLines($request);
+
+        if ($lines->isEmpty()) {
+            return redirect()->route('keranjang.index')
+                ->with('error', 'Tidak ada item yang dapat di-checkout.');
+        }
+
         $rekeningId = $validated['rekening_blu_id']
             ?? RekeningBlu::where('is_active', true)->value('id');
 
-        $hargaSatuan = (float) ($inovasi->harga_jual ?? 0);
-        $kuantitas   = (int) $validated['kuantitas'];
-        $subtotal    = $hargaSatuan * $kuantitas;
-        $biayaAdmin  = 5000.00;
-        $totalHarga  = $subtotal + $biayaAdmin;
+        $subtotal   = (float) $lines->sum('subtotal');
+        $biayaAdmin = self::BIAYA_ADMIN;
+        $totalHarga = $subtotal + $biayaAdmin;
+
+        $buktiPath = $request->hasFile('bukti_pembayaran')
+            ? $request->file('bukti_pembayaran')->store('dokumen/bukti-bayar', 'public')
+            : null;
 
         $transaksi = DB::transaction(function () use (
-            $inovasi,
+            $mode,
+            $lines,
             $rekeningId,
             $validated,
-            $hargaSatuan,
-            $kuantitas,
             $subtotal,
             $biayaAdmin,
-            $totalHarga
+            $totalHarga,
+            $buktiPath
         ) {
             $nomorOrder = 'ORD-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
 
             $trx = Transaksi::create([
-                'pembeli_id'        => Auth::id(),
-                'nomor_order'       => $nomorOrder,
-                'subtotal'          => $subtotal,
-                'biaya_admin'       => $biayaAdmin,
-                'total_harga'       => $totalHarga,
-                'metode_pembayaran' => $validated['metode_pembayaran'] ?? 'Transfer Bank BLU',
-                'status_pembayaran' => 'menunggu_pembayaran',
-                'rekening_blu_id'   => $rekeningId,
-                'catatan_pembeli'   => $validated['catatan_pembeli'] ?? null,
-                'batas_waktu_bayar' => now()->addDay(),
-            ]);
-
-            $detail = DetailTransaksi::create([
-                'transaksi_id'         => $trx->id,
-                'inovasi_id'           => $inovasi->id,
-                'judul_saat_transaksi' => $inovasi->judul,
-                'tipe_item'            => $inovasi->tipe_item,
-                'kuantitas'            => $kuantitas,
-                'harga_saat_transaksi' => $hargaSatuan,
+                'pembeli_id'           => Auth::id(),
+                'nomor_order'          => $nomorOrder,
                 'subtotal'             => $subtotal,
-                'catatan'              => $validated['catatan_pembeli'] ?? null,
+                'biaya_admin'          => $biayaAdmin,
+                'total_harga'          => $totalHarga,
+                'metode_pembayaran'    => $validated['metode_pembayaran'] ?? 'Transfer Bank BLU',
+                'status_pembayaran'    => 'menunggu_pembayaran',
+                'rekening_blu_id'      => $rekeningId,
+                'catatan_pembeli'      => $validated['catatan_pembeli'] ?? null,
+                'url_bukti_pembayaran' => $buktiPath,
+                'batas_waktu_bayar'    => now()->addDay(),
             ]);
 
-            if ($inovasi->tipe_item === 'jasa') {
-                PenjadwalanJasa::create([
-                    'detail_transaksi_id' => $detail->id,
-                    'waktu_mulai'         => now()->addDays(2)->setTime(9, 0),
-                    'waktu_selesai'       => now()->addDays(2)->setTime(11, 0),
-                    'status_jadwal'       => 'menunggu_jadwal',
+            foreach ($lines as $line) {
+                $inovasi = $line['inovasi'];
+
+                $detail = DetailTransaksi::create([
+                    'transaksi_id'         => $trx->id,
+                    'inovasi_id'           => $inovasi->id,
+                    'judul_saat_transaksi' => $inovasi->judul,
+                    'tipe_item'            => $inovasi->tipe_item,
+                    'kuantitas'            => $line['kuantitas'],
+                    'harga_saat_transaksi' => $line['harga'],
+                    'subtotal'             => $line['subtotal'],
+                    'catatan'              => $validated['catatan_pembeli'] ?? null,
                 ]);
+
+                if ($inovasi->tipe_item === 'jasa') {
+                    PenjadwalanJasa::create([
+                        'detail_transaksi_id' => $detail->id,
+                        'waktu_mulai'         => now()->addDays(2)->setTime(9, 0),
+                        'waktu_selesai'       => now()->addDays(2)->setTime(11, 0),
+                        'status_jadwal'       => 'menunggu_jadwal',
+                    ]);
+                }
+            }
+
+            // Item keranjang yang sudah di-checkout dihapus
+            if ($mode === 'keranjang') {
+                Keranjang::where('user_id', Auth::id())
+                    ->whereIn('id', $lines->pluck('keranjang_id')->filter()->all())
+                    ->delete();
             }
 
             AuditLog::create([
@@ -109,8 +149,8 @@ class PesananController extends Controller
                 'aksi'       => 'INSERT',
                 'nama_tabel' => 'transaksi',
                 'record_id'  => $trx->id,
-                'nilai_baru' => ['nomor_order' => $nomorOrder, 'total_harga' => $totalHarga],
-                'deskripsi'  => 'Pembuatan order baru ' . $nomorOrder . ' untuk ' . $inovasi->judul,
+                'nilai_baru' => ['nomor_order' => $nomorOrder, 'total_harga' => $totalHarga, 'jumlah_item' => $lines->count()],
+                'deskripsi'  => 'Pembuatan order baru ' . $nomorOrder . ' (' . $lines->count() . ' item, via ' . $mode . ')',
                 'ip_address' => request()->ip(),
             ]);
 
@@ -119,6 +159,54 @@ class PesananController extends Controller
 
         return redirect()->route('pesanan.index')
             ->with('success', 'Pesanan ' . $transaksi->nomor_order . ' berhasil dibuat. Silakan selesaikan pembayaran ke Rekening BLU PNJ.');
+    }
+
+    /**
+     * Susun baris checkout dari mode langsung (1 inovasi) atau dari keranjang user.
+     *
+     * @return array{0: string, 1: \Illuminate\Support\Collection}
+     */
+    private function resolveCheckoutLines(Request $request): array
+    {
+        if ($request->filled('inovasi_id') && $request->input('mode', 'langsung') === 'langsung') {
+            $inovasi = Inovasi::where('is_published', true)
+                ->whereNotNull('harga_jual')
+                ->find($request->input('inovasi_id'));
+
+            if (! $inovasi) {
+                return ['langsung', collect()];
+            }
+
+            $qty   = max(1, min(100, (int) $request->input('kuantitas', 1)));
+            $harga = (float) $inovasi->harga_jual;
+
+            return ['langsung', collect([[
+                'keranjang_id' => null,
+                'inovasi'      => $inovasi,
+                'kuantitas'    => $qty,
+                'harga'        => $harga,
+                'subtotal'     => $harga * $qty,
+            ]])];
+        }
+
+        $pilih = array_filter((array) $request->input('pilih', []));
+
+        $lines = Keranjang::where('user_id', Auth::id())
+            ->when(! empty($pilih), fn ($q) => $q->whereIn('id', $pilih))
+            ->with('inovasi')
+            ->latest()
+            ->get()
+            ->filter(fn ($row) => $row->inovasi && $row->inovasi->is_published && $row->inovasi->harga_jual !== null)
+            ->map(fn ($row) => [
+                'keranjang_id' => $row->id,
+                'inovasi'      => $row->inovasi,
+                'kuantitas'    => (int) $row->kuantitas,
+                'harga'        => (float) $row->inovasi->harga_jual,
+                'subtotal'     => (float) $row->inovasi->harga_jual * (int) $row->kuantitas,
+            ])
+            ->values();
+
+        return ['keranjang', $lines];
     }
 
     public function index()

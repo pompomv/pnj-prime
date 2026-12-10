@@ -146,6 +146,11 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Transaksi::class, 'pembeli_id');
     }
 
+    public function keranjang()
+    {
+        return $this->hasMany(Keranjang::class, 'user_id');
+    }
+
     public function penjadwalanDibuat()
     {
         return $this->hasMany(PenjadwalanJasa::class, 'dijadwalkan_oleh');

@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             InovasiSeeder::class,
             TransaksiDummySeeder::class,
+            KeranjangDummySeeder::class,
         ]);
     }
 }

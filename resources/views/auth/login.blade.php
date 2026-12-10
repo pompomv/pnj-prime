@@ -51,6 +51,19 @@
     </div>
 
     <!-- Alert Error / Status dari Laravel -->
+    @if (session()->has('url.intended') && \Illuminate\Support\Str::contains(session('url.intended'), ['checkout', 'keranjang', 'detail-produk']))
+      <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-start gap-2">
+        <i data-lucide="shopping-cart" class="w-4 h-4 shrink-0 mt-0.5"></i>
+        <span>Silakan <strong>masuk</strong> atau <strong>daftar akun</strong> terlebih dahulu untuk menambahkan item ke keranjang atau melanjutkan checkout. Setelah masuk, Anda akan diarahkan kembali.</span>
+      </div>
+    @endif
+
+    @if (session('success'))
+      <div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+        {{ session('success') }}
+      </div>
+    @endif
+
     @if (session('status'))
       <div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
         {{ session('status') }}

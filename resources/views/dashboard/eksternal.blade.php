@@ -24,7 +24,7 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-      <a href="{{ url('/checkout') }}"
+      <a href="{{ url('/keranjang') }}"
          class="inline-flex items-center gap-2 bg-white hover:bg-[#FAF6F2] text-slate-800 border border-[#E7D4C5] font-semibold text-xs px-4 py-2.5 rounded-xl transition">
         <i data-lucide="shopping-cart" class="w-4 h-4 text-[#04786B]"></i>
         <span>Keranjang & Bayar</span>
@@ -122,7 +122,7 @@
                   </span>
                 </td>
                 <td class="py-4 px-5 text-right">
-                  <a href="{{ url('/checkout') }}" class="text-[#04786B] font-semibold hover:underline">Detail</a>
+                  <a href="{{ url('/profil-pesanan') }}" class="text-[#04786B] font-semibold hover:underline">Detail</a>
                 </td>
               </tr>
             @empty
@@ -143,7 +143,7 @@
                   </span>
                 </td>
                 <td class="py-4 px-5 text-right">
-                  <a href="{{ url('/checkout') }}" class="text-[#04786B] font-semibold hover:underline">Lihat Invoice</a>
+                  <a href="{{ url('/profil-pesanan') }}" class="text-[#04786B] font-semibold hover:underline">Lihat Invoice</a>
                 </td>
               </tr>
 

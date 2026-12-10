@@ -116,13 +116,25 @@
             <a href="{{ url('/beranda') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Beranda Utama</a>
             <a href="{{ url('/katalog') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Katalog Produk</a>
             <a href="{{ url('/katalog?kategori=lab') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Layanan Lab & Pengujian</a>
-            <a href="{{ url('/checkout') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Checkout & Pembayaran</a>
+            <a href="{{ url('/keranjang') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Keranjang Belanja</a>
             <a href="{{ url('/profil-pesanan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Status Riwayat Pesanan</a>
             <a href="{{ url('/bantuan') }}" class="block px-3 py-2 rounded-xl hover:bg-[#E6F4F1] hover:text-[#04786B] font-semibold transition">Pusat Bantuan</a>
           </div>
         </div>
 
         <span class="hidden sm:block w-px h-5 bg-[#EAD9CA]"></span>
+
+        <!-- Keranjang Belanja -->
+        @auth
+          @php $navCartCount = (int) \App\Models\Keranjang::where('user_id', auth()->id())->sum('kuantitas'); @endphp
+          <a href="{{ route('keranjang.index') }}" title="Keranjang Belanja" aria-label="Keranjang Belanja"
+             class="relative w-9 h-9 rounded-full bg-[#FAF4EE] hover:bg-[#F2E4D7] border border-[#E7D4C5] text-[#04786B] flex items-center justify-center transition-all duration-200 hover:border-[#04786B]/40 {{ request()->is('keranjang*') ? 'ring-2 ring-[#04786B]/30' : '' }}">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            @if ($navCartCount > 0)
+              <span id="navCartCount" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold flex items-center justify-center ring-2 ring-white">{{ $navCartCount > 99 ? '99+' : $navCartCount }}</span>
+            @endif
+          </a>
+        @endauth
 
         <!-- Profil Pengguna / Auth Dinamis -->
         @auth
@@ -262,7 +274,7 @@
         <h4 class="font-bold text-slate-900">Informasi & Bantuan</h4>
         <ul class="space-y-1.5 text-[11px]">
           <li><a href="{{ url('/bantuan') }}" class="hover:text-[#04786B]">Panduan Pembayaran BLU & FAQ</a></li>
-          <li><a href="{{ url('/checkout') }}" class="hover:text-[#04786B]">Halaman Checkout & Invoice</a></li>
+          <li><a href="{{ url('/keranjang') }}" class="hover:text-[#04786B]">Keranjang Belanja</a></li>
         </ul>
       </div>
     </div>

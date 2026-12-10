@@ -48,8 +48,7 @@ Route::post('/register', [AuthController::class, 'register'])->name('register.po
 Route::post('/register/personal', [AuthController::class, 'registerPersonal'])->name('register.personal.post');
 Route::post('/register/perusahaan', [AuthController::class, 'registerPerusahaan'])->name('register.perusahaan.post');
 
-// ─── Profil Pesanan ───────────────────────────────────────────────────────────
-Route::get('/profil-pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+// ─── Halaman Publik & Katalog ──────────────────────────────────────────────────
 
 // ─── Authenticated Routes (Backend Terintegrasi PostgreSQL) ──────────────────
 Route::middleware('auth')->group(function () {
@@ -65,6 +64,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/checkout', [PesananController::class, 'checkout'])->name('checkout.index');
     Route::post('/checkout', [PesananController::class, 'storeCheckout'])->name('checkout.store');
+    Route::get('/profil-pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::post('/profil-pesanan/{id}/bukti', [PesananController::class, 'uploadBukti'])->name('pesanan.bukti');
 
     // Riwayat Dosen & Mahasiswa

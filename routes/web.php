@@ -51,7 +51,7 @@ Route::post('/register/perusahaan', [AuthController::class, 'registerPerusahaan'
 // ─── Halaman Publik & Katalog ──────────────────────────────────────────────────
 
 // ─── Authenticated Routes (Backend Terintegrasi PostgreSQL) ──────────────────
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'nocache'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -146,7 +146,7 @@ Route::middleware('auth')->group(function () {
 });
 
 // ─── Kompatibilitas Link Preview Dashboard (Terproteksi Auth & RolePermissions) ─
-Route::middleware('auth')->prefix('preview-dashboard')->group(function () {
+Route::middleware(['auth', 'nocache'])->prefix('preview-dashboard')->group(function () {
     Route::get('/pimpinan', fn () => redirect()->route('dashboard'))->middleware('role:pimpinan')->name('preview.pimpinan');
     Route::get('/pimpinan/transaksi', fn () => redirect()->route('laporan.transaksi'))->middleware('module:laporan')->name('preview.pimpinan.transaksi');
     Route::get('/pimpinan/harga', fn () => redirect()->route('harga.index'))->middleware('module:hpp')->name('preview.pimpinan.harga');

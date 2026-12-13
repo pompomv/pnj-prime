@@ -1,5 +1,5 @@
 @php
-  $hargaLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : 'layouts.app');
+  $hargaLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : (auth()->user()?->isPimpinan() ? 'layouts.pimpinan' : 'layouts.app'));
 @endphp
 @extends($hargaLayout, ['activeMenu' => 'hpp', 'breadcrumb' => 'Penetapan HPP & Harga Jual'])
 

@@ -1,5 +1,5 @@
 @php
-  $invLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : 'layouts.app');
+  $invLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : (auth()->user()?->isPimpinan() ? 'layouts.pimpinan' : 'layouts.app'));
 @endphp
 @extends($invLayout, ['activeMenu' => 'pengajuan', 'breadcrumb' => 'Ajukan Inovasi Baru'])
 

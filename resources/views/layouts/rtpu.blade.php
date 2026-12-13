@@ -12,7 +12,13 @@
 </head>
 <body class="min-h-screen flex bg-[#FBF0E6] text-slate-800 antialiased">
 
-  @include('rtpu.partials.sidebar', ['active' => $activeMenu ?? 'inventaris'])
+  @if (auth()->check() && auth()->user()->isP3m())
+    @include('p3m.partials.sidebar', ['active' => $activeMenu ?? 'dashboard'])
+  @elseif (auth()->check() && auth()->user()->isPimpinan())
+    @include('pimpinan.partials.sidebar', ['active' => $activeMenu ?? 'dashboard'])
+  @else
+    @include('rtpu.partials.sidebar', ['active' => $activeMenu ?? 'inventaris'])
+  @endif
 
   <div class="flex-1 flex flex-col min-w-0">
     <header class="h-16 bg-[#FBF0E6]/95 backdrop-blur border-b border-[#EAD9CA] px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30 print:hidden">

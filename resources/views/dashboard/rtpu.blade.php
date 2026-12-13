@@ -10,7 +10,7 @@
   <style>body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FBF0E6; color: #1E293B; }</style>
 </head>
 <body class="min-h-screen flex bg-[#FBF0E6] text-slate-800 antialiased">
-  @include('rtpu.partials.sidebar', ['active' => 'inventaris'])
+  @include(auth()->check() && auth()->user()->isP3m() ? 'p3m.partials.sidebar' : 'rtpu.partials.sidebar', ['active' => 'inventaris'])
   <div class="flex-1 flex flex-col min-w-0">
     <header class="h-16 bg-[#FBF0E6]/95 backdrop-blur border-b border-[#EAD9CA] px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
       <nav class="flex items-center gap-1.5 text-xs text-slate-500 font-medium"><span>Sentra Bisnis &amp; Inovasi</span><span>&gt;</span><span class="text-[#04786B] font-bold">Inventaris Produk</span></nav>

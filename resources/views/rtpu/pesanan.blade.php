@@ -1,37 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manajemen Pesanan &amp; Konfirmasi BLU - Admin RTPU PNJ Prime</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FBF0E6; color: #1E293B; }</style>
-</head>
-<body class="min-h-screen flex bg-[#FBF0E6] text-slate-800 antialiased">
+@extends('layouts.rtpu', ['activeMenu' => 'pesanan', 'breadcrumb' => 'Manajemen Pesanan'])
 
-  @include('rtpu.partials.sidebar', ['active' => 'pesanan'])
+@section('title', 'Manajemen Pesanan & Konfirmasi BLU - Admin RTPU PNJ Prime')
 
-  <div class="flex-1 flex flex-col min-w-0">
-    <header class="h-16 bg-[#FBF0E6]/95 backdrop-blur border-b border-[#EAD9CA] px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
-      <nav class="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-        <span>Sentra Bisnis &amp; Inovasi</span>
-        <span>&gt;</span>
-        <span class="text-[#04786B] font-bold">Manajemen Pesanan</span>
-      </nav>
-      <a href="{{ route('laporan.index') }}" class="px-3.5 py-1.5 rounded-xl bg-white border border-[#EAD9CA] text-xs font-bold text-[#04786B] hover:bg-[#FAF4EE] transition">
-        Lihat Laporan BLU &rarr;
-      </a>
-    </header>
-
-    <main class="p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
-      @if (session('success'))
-        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-          <span>{{ session('success') }}</span>
-        </div>
-      @endif
+@section('content')
 
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -174,9 +145,4 @@
           @endif
         @endif
       </section>
-    </main>
-  </div>
-
-  <script>lucide.createIcons();</script>
-</body>
-</html>
+@endsection

@@ -1,0 +1,85 @@
+@php
+  use App\Support\RolePermissions;
+
+  $active = $active ?? 'dashboard';
+  $pimpUser = auth()->user();
+
+  $canPengajuan = RolePermissions::allows($pimpUser, 'pengajuan');
+  $canHpp       = RolePermissions::allows($pimpUser, 'hpp');
+  $canKyc       = RolePermissions::allows($pimpUser, 'kyc');
+  $canEtalase   = RolePermissions::allows($pimpUser, 'etalase');
+  $canLaporan   = RolePermissions::allows($pimpUser, 'laporan');
+
+  $navItem = function (string $key, string $href, string $icon, string $label) use ($active) {
+      $isActive = $active === $key;
+      $cls = $isActive
+          ? 'bg-[#04786B] text-white font-bold shadow-xs'
+          : 'text-slate-600 hover:bg-white/80 hover:text-[#04786B]';
+      $iconCls = $isActive ? '' : 'text-slate-400';
+      return [$href, $icon, $label, $cls, $iconCls];
+  };
+
+  $menus = [
+      $navItem('dashboard', route('dashboard'), 'layout-grid', 'Ringkasan Dasbor'),
+  ];
+  if ($canHpp) {
+      $menus[] = $navItem('hpp', route('harga.index'), 'badge-dollar-sign', 'Kurasi & Harga Inovasi');
+  }
+  if ($canPengajuan) {
+      $menus[] = $navItem('pengajuan', route('inovasi.create'), 'plus-circle', 'Ajukan Inovasi Baru');
+  }
+  if ($canKyc) {
+      $menus[] = $navItem('kyc', route('rtpu.kyc'), 'shield-check', 'Verifikasi KYC');
+  }
+  if ($canEtalase) {
+      $menus[] = $navItem('pesanan', route('rtpu.pesanan.index'), 'shopping-bag', 'Manajemen Pesanan');
+      $menus[] = $navItem('publikasi', route('rtpu.publikasi.index'), 'store', 'Publikasi Etalase');
+  }
+  if ($canLaporan) {
+      $menus[] = $navItem('laporan', route('laporan.index'), 'bar-chart-3', 'Laporan & Analitik BLU');
+  }
+@endphp
+
+<aside class="w-64 bg-[#F9EFE6] border-r border-[#EAD9CA] flex flex-col justify-between shrink-0 sticky top-0 h-screen">
+  <div class="p-5 space-y-6 overflow-y-auto">
+    <a href="{{ url('/beranda') }}" class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-[#04786B] text-white font-extrabold text-sm flex items-center justify-center shadow-2xs">P</div>
+      <div>
+        <div class="text-sm font-extrabold text-slate-900 leading-none">PNJ Prime</div>
+        <div class="text-[9px] font-bold tracking-wider uppercase text-[#04786B] mt-1">Dasbor Pimpinan</div>
+      </div>
+    </a>
+
+    <div>
+      <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu Pimpinan</div>
+      <nav class="space-y-1.5 text-xs font-semibold">
+        @foreach ($menus as [$href, $icon, $label, $cls, $iconCls])
+          <a href="{{ $href }}" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ $cls }}">
+            <i data-lucide="{{ $icon }}" class="w-4 h-4 shrink-0 {{ $iconCls }}"></i>
+            <span class="truncate">{{ $label }}</span>
+          </a>
+        @endforeach
+      </nav>
+    </div>
+  </div>
+
+  <div class="p-4">
+    <div class="p-3 rounded-2xl bg-white border border-[#EAD9CA] flex items-center justify-between gap-2 shadow-2xs">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full bg-[#04786B] text-white flex items-center justify-center shrink-0">
+          <i data-lucide="user" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-slate-900 truncate">{{ $pimpUser->name ?? 'Pimpinan PNJ' }}</div>
+          <div class="text-[10px] text-[#04786B] font-semibold">Pimpinan / Kurator Utama</div>
+        </div>
+      </div>
+      <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit" class="text-slate-400 hover:text-rose-600 shrink-0" title="Keluar">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</aside>

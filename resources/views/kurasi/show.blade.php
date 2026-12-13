@@ -1,5 +1,5 @@
 @php
-  $kurasiLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : 'layouts.app');
+  $kurasiLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : (auth()->user()?->isPimpinan() ? 'layouts.pimpinan' : 'layouts.app'));
 @endphp
 @extends($kurasiLayout, ['activeMenu' => 'kurasi', 'breadcrumb' => 'Validasi Kurasi Inovasi'])
 

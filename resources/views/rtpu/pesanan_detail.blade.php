@@ -1,18 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Detail Pesanan #{{ $transaksi->nomor_order }} - Admin RTPU PNJ Prime</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FBF0E6; color: #1E293B; }</style>
-</head>
-<body class="min-h-screen flex bg-[#FBF0E6] text-slate-800 antialiased">
+@extends('layouts.rtpu', ['activeMenu' => 'pesanan', 'breadcrumb' => 'Detail Pesanan #' . $transaksi->nomor_order])
 
-  @include('rtpu.partials.sidebar', ['active' => 'pesanan'])
+@section('title', 'Detail Pesanan #' . $transaksi->nomor_order . ' - Admin RTPU PNJ Prime')
 
+@section('content')
   @php
     $fmt = fn ($n) => 'Rp ' . number_format((float) $n, 0, ',', '.');
     $hasBukti = ! empty($transaksi->url_bukti_pembayaran);
@@ -23,26 +13,6 @@
       default                                                             => ['bg-slate-100 text-slate-600 border-slate-200', 'bg-slate-400', ucfirst(str_replace('_', ' ', $transaksi->status_pembayaran))],
     };
   @endphp
-
-  <div class="flex-1 flex flex-col min-w-0">
-    <header class="h-16 bg-[#FBF0E6]/95 backdrop-blur border-b border-[#EAD9CA] px-6 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
-      <nav class="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-        <a href="{{ route('rtpu.pesanan.index') }}" class="hover:text-[#04786B]">Manajemen Pesanan</a>
-        <span>&gt;</span>
-        <span class="text-[#04786B] font-bold">#{{ $transaksi->nomor_order }}</span>
-      </nav>
-      <a href="{{ route('rtpu.pesanan.index') }}" class="px-3.5 py-1.5 rounded-xl bg-white border border-[#EAD9CA] text-xs font-bold text-slate-700 hover:text-[#04786B]">
-        &larr; Kembali ke Daftar Pesanan
-      </a>
-    </header>
-
-    <main class="p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
-      @if (session('success'))
-        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-          <span>{{ session('success') }}</span>
-        </div>
-      @endif
 
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -170,9 +140,4 @@
           </section>
         </div>
       </div>
-    </main>
-  </div>
-
-  <script>lucide.createIcons();</script>
-</body>
-</html>
+@endsection

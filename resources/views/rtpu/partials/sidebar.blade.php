@@ -1,4 +1,6 @@
 @php
+  use App\Support\RolePermissions;
+
   $active = $active ?? 'inventaris';
   $rtpuUser = auth()->user();
   $pendingVerifCount = \App\Models\Transaksi::where('status_pembayaran', 'menunggu_pembayaran')
@@ -7,6 +9,12 @@
   $pendingKycCount = \App\Models\User::where('role', 'eksternal')
       ->where('status_verifikasi', 'menunggu')
       ->count();
+
+  $canPengajuan = RolePermissions::allows($rtpuUser, 'pengajuan');
+  $canHpp       = RolePermissions::allows($rtpuUser, 'hpp');
+  $canKyc       = RolePermissions::allows($rtpuUser, 'kyc');
+  $canEtalase   = RolePermissions::allows($rtpuUser, 'etalase');
+  $canLaporan   = RolePermissions::allows($rtpuUser, 'laporan');
 
   $navItem = function (string $key, string $href, string $icon, string $label, int $badge = 0) use ($active) {
       $isActive = $active === $key;
@@ -17,14 +25,27 @@
       return [$href, $icon, $label, $cls, $iconCls, $badge, $isActive];
   };
 
-  $menus = [
-      $navItem('pesanan', route('rtpu.pesanan.index'), 'shopping-bag', 'Manajemen Pesanan', $pendingVerifCount),
-      $navItem('inventaris', route('dashboard'), 'package', 'Inventaris Produk'),
-      $navItem('publikasi', route('rtpu.publikasi.index'), 'store', 'Publikasi Produk'),
-      $navItem('kyc', route('rtpu.kyc'), 'shield-check', 'Verifikasi KYC', $pendingKycCount),
-      $navItem('laporan', route('laporan.index'), 'bar-chart-3', 'Laporan & Arsip'),
-      $navItem('roles', route('rtpu.roles'), 'users', 'Pengaturan Role'),
-  ];
+  $menus = [];
+  if ($canEtalase) {
+      $menus[] = $navItem('pesanan', route('rtpu.pesanan.index'), 'shopping-bag', 'Manajemen Pesanan', $pendingVerifCount);
+  }
+  $menus[] = $navItem('inventaris', route('dashboard'), 'package', 'Inventaris Produk');
+  if ($canPengajuan) {
+      $menus[] = $navItem('pengajuan', route('inovasi.create'), 'plus-circle', 'Ajukan Inovasi');
+  }
+  if ($canHpp) {
+      $menus[] = $navItem('hpp', route('harga.index'), 'badge-dollar-sign', 'Penetapan HPP & Harga');
+  }
+  if ($canEtalase) {
+      $menus[] = $navItem('publikasi', route('rtpu.publikasi.index'), 'store', 'Publikasi Produk');
+  }
+  if ($canKyc) {
+      $menus[] = $navItem('kyc', route('rtpu.kyc'), 'shield-check', 'Verifikasi KYC', $pendingKycCount);
+  }
+  if ($canLaporan) {
+      $menus[] = $navItem('laporan', route('laporan.index'), 'bar-chart-3', 'Laporan & Arsip');
+  }
+  $menus[] = $navItem('roles', route('rtpu.roles'), 'users', 'Pengaturan Role');
 @endphp
 
 <aside class="w-64 bg-[#F9EFE6] border-r border-[#EAD9CA] flex flex-col justify-between shrink-0 sticky top-0 h-screen">
@@ -41,7 +62,7 @@
       <div class="px-3 mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menu Utama</div>
       <nav class="space-y-1.5 text-xs font-semibold">
         @foreach ($menus as [$href, $icon, $label, $cls, $iconCls, $badge, $isActive])
-          <a href="{{ $href }}" class="flex items-center justify-between gap-2 px-3.5 py-3 rounded-xl transition {{ $cls }}">
+          <a href="{{ $href }}" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl transition {{ $cls }}">
             <span class="flex items-center gap-3 min-w-0">
               <i data-lucide="{{ $icon }}" class="w-4 h-4 shrink-0 {{ $iconCls }}"></i>
               <span class="truncate">{{ $label }}</span>
@@ -68,9 +89,12 @@
           <div class="text-[10px] text-[#04786B] font-semibold">Sentra Bisnis PNJ</div>
         </div>
       </div>
-      <a href="{{ url('/beranda') }}" class="text-slate-400 hover:text-[#04786B] shrink-0" title="Ke Beranda Publik">
-        <i data-lucide="external-link" class="w-4 h-4"></i>
-      </a>
+      <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit" class="text-slate-400 hover:text-rose-600 shrink-0" title="Keluar">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </form>
     </div>
   </div>
 </aside>

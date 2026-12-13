@@ -17,5 +17,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->render(function (\Illuminate\Session\TokenMismatchException $e, \Illuminate\Http\Request $request) {
+            if ($request->is('logout')) {
+                return redirect()->route('login')
+                    ->with('status', 'Sesi Anda telah berakhir.');
+            }
+
+            return back()
+                ->withInput($request->except('password', 'password_confirmation'))
+                ->with('error', 'Sesi halaman telah kedaluwarsa. Silakan coba lagi.');
+        });
     })->create();

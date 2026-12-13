@@ -1,4 +1,4 @@
-﻿@extends('layouts.p3m', ['activeMenu' => 'dashboard', 'breadcrumb' => 'Kelola & Kurasi Usulan'])
+@extends('layouts.p3m', ['activeMenu' => 'dashboard', 'breadcrumb' => 'Kelola & Kurasi Usulan'])
 
 @section('title', 'Pengelolaan & Kurasi Usulan Inovasi - P3M PNJ Prime')
 

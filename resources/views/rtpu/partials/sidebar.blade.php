@@ -78,7 +78,13 @@
     </div>
   </div>
 
-  <div class="p-4">
+  <div class="p-4 space-y-2.5">
+    <a href="{{ route('home') }}"
+       class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-white hover:bg-[#E6F4F1] border border-[#EAD9CA] hover:border-[#04786B]/40 text-xs font-bold text-slate-700 hover:text-[#04786B] transition">
+      <i data-lucide="home" class="w-3.5 h-3.5 text-[#04786B]"></i>
+      <span>Kembali ke Beranda</span>
+    </a>
+
     <div class="p-3 rounded-2xl bg-white border border-[#EAD9CA] flex items-center justify-between gap-2 shadow-2xs">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-8 h-8 rounded-full bg-[#04786B] text-white flex items-center justify-center shrink-0">

@@ -1,10 +1,14 @@
-@php $isRtpuLayout = auth()->check() && auth()->user()->isRtpu(); @endphp
-@extends($isRtpuLayout ? 'layouts.rtpu' : 'layouts.app', ['activeMenu' => 'laporan', 'breadcrumb' => 'Laporan Keuangan & Analitik BLU'])
+@php
+  $isRtpuLayout = auth()->check() && auth()->user()->isRtpu();
+  $isP3mLayout  = auth()->check() && auth()->user()->isP3m();
+  $lapLayout    = $isRtpuLayout ? 'layouts.rtpu' : ($isP3mLayout ? 'layouts.p3m' : 'layouts.app');
+@endphp
+@extends($lapLayout, ['activeMenu' => 'laporan', 'breadcrumb' => 'Laporan Keuangan & Analitik BLU'])
 
 @section('title', 'Laporan Keuangan & Analitik — PNJ PRIME')
 
 @section('content')
-<div class="{{ $isRtpuLayout ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8' }}">
+<div class="{{ ($isRtpuLayout || $isP3mLayout) ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8' }}">
 
 {{-- ─── Header & Aksi Ekspor ───────────────────────────────────────────────── --}}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">

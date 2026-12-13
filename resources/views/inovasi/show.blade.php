@@ -1,4 +1,7 @@
-@extends('layouts.app')
+@php
+  $invLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : 'layouts.app');
+@endphp
+@extends($invLayout, ['activeMenu' => 'dashboard', 'breadcrumb' => 'Detail Inovasi'])
 
 @section('title', $inovasi->judul . ' — Detail Inovasi')
 

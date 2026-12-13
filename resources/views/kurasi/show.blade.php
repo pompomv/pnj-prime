@@ -1,4 +1,7 @@
-@extends('layouts.app')
+@php
+  $kurasiLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : 'layouts.app');
+@endphp
+@extends($kurasiLayout, ['activeMenu' => 'kurasi', 'breadcrumb' => 'Validasi Kurasi Inovasi'])
 
 @section('title', 'Validasi Kurasi — PNJ PRIME')
 

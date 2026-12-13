@@ -10,19 +10,25 @@
   <style>body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FBF0E6; color: #1E293B; }</style>
 </head>
 <body class="min-h-screen flex bg-[#FBF0E6] text-slate-800 antialiased">
-  <aside class="w-64 bg-[#F9EFE6] border-r border-[#EAD9CA] flex flex-col justify-between shrink-0 sticky top-0 h-screen">
-    <div class="p-5 space-y-6">
-      <a href="{{ url('/beranda') }}" class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-[#04786B] text-white font-extrabold text-sm flex items-center justify-center">P</div>
-        <div><div class="text-sm font-extrabold text-slate-900 leading-none">PNJ Prime</div><div class="text-[10px] text-slate-500 mt-1">Dasbor Pimpinan</div></div>
-      </a>
-      <nav class="space-y-1.5 text-xs font-semibold">
-        <a href="{{ url('/preview-dashboard/pimpinan/harga') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#04786B] text-white font-bold shadow-xs"><i data-lucide="badge-dollar-sign" class="w-4 h-4"></i><span>Kurasi &amp; Harga Inovasi</span></a>
-        <a href="{{ url('/preview-dashboard/pimpinan') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="bar-chart-2" class="w-4 h-4 text-slate-400"></i><span>Laporan &amp; Analitik</span></a>
-      </nav>
-    </div>
-    <div class="p-4"><div class="p-3 rounded-2xl bg-white border border-[#EAD9CA] text-xs font-extrabold">Prof. Hendra K. &bull; Pimpinan</div></div>
-  </aside>
+  @if (auth()->check() && auth()->user()->isP3m())
+    @include('p3m.partials.sidebar', ['active' => 'hpp'])
+  @elseif (auth()->check() && auth()->user()->isRtpu())
+    @include('rtpu.partials.sidebar', ['active' => 'inventaris'])
+  @else
+    <aside class="w-64 bg-[#F9EFE6] border-r border-[#EAD9CA] flex flex-col justify-between shrink-0 sticky top-0 h-screen">
+      <div class="p-5 space-y-6">
+        <a href="{{ url('/beranda') }}" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#04786B] text-white font-extrabold text-sm flex items-center justify-center">P</div>
+          <div><div class="text-sm font-extrabold text-slate-900 leading-none">PNJ Prime</div><div class="text-[10px] text-slate-500 mt-1">Dasbor Pimpinan</div></div>
+        </a>
+        <nav class="space-y-1.5 text-xs font-semibold">
+          <a href="{{ route('harga.index') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#04786B] text-white font-bold shadow-xs"><i data-lucide="badge-dollar-sign" class="w-4 h-4"></i><span>Kurasi &amp; Harga Inovasi</span></a>
+          <a href="{{ route('laporan.index') }}" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-600 hover:bg-white/80"><i data-lucide="bar-chart-2" class="w-4 h-4 text-slate-400"></i><span>Laporan &amp; Analitik</span></a>
+        </nav>
+      </div>
+      <div class="p-4"><div class="p-3 rounded-2xl bg-white border border-[#EAD9CA] text-xs font-extrabold">{{ auth()->user()?->name ?? 'Pimpinan PNJ' }}</div></div>
+    </aside>
+  @endif
   <div class="flex-1 flex flex-col min-w-0">
     <header class="h-16 bg-[#FBF0E6]/95 border-b border-[#EAD9CA] px-8 flex items-center justify-between sticky top-0 z-30">
       <div class="text-xs font-extrabold text-slate-800">Kurasi &amp; Penetapan Harga Inovasi</div>

@@ -1,4 +1,7 @@
-@extends('layouts.app')
+@php
+  $hargaLayout = auth()->user()?->isP3m() ? 'layouts.p3m' : (auth()->user()?->isRtpu() ? 'layouts.rtpu' : 'layouts.app');
+@endphp
+@extends($hargaLayout, ['activeMenu' => 'hpp', 'breadcrumb' => 'Penetapan HPP & Harga Jual'])
 
 @section('title', 'Penetapan HPP & Harga Jual — PNJ PRIME')
 

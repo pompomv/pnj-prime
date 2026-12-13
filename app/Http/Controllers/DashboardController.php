@@ -62,9 +62,11 @@ class DashboardController extends Controller
     private function dashboardP3m(User $user)
     {
         $stats = [
+            'total'    => Inovasi::count(),
             'menunggu' => Inovasi::where('status_kurasi', 'menunggu_validasi')->count(),
             'revisi'   => Inovasi::where('status_kurasi', 'revisi')->count(),
             'lolos'    => Inovasi::where('status_kurasi', 'lolos_p3m')->count(),
+            'ditolak'  => Inovasi::where('status_kurasi', 'ditolak')->count(),
         ];
 
         $antrian = Inovasi::whereIn('status_kurasi', ['menunggu_validasi', 'revisi'])
@@ -72,7 +74,13 @@ class DashboardController extends Controller
             ->latest()
             ->get();
 
-        return view('dashboard.p3m', compact('user', 'stats', 'antrian'));
+        $riwayat = Inovasi::whereIn('status_kurasi', ['lolos_p3m', 'ditolak'])
+            ->with(['pengaju', 'kurator'])
+            ->latest()
+            ->take(10)
+            ->get();
+
+        return view('dashboard.p3m', compact('user', 'stats', 'antrian', 'riwayat'));
     }
 
     private function dashboardRtpu(User $user)

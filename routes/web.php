@@ -145,39 +145,29 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-// ─── Kompatibilitas Link Preview Dashboard (dari cabang fitur-dashboard-lengkap) ─
-Route::prefix('preview-dashboard')->group(function () {
-    Route::get('/pimpinan', fn () => view('dashboard.pimpinan'))->name('preview.pimpinan');
-    Route::get('/pimpinan/transaksi', [LaporanController::class, 'transaksi'])->name('preview.pimpinan.transaksi');
-    Route::get('/pimpinan/harga', [HargaController::class, 'index'])->name('preview.pimpinan.harga');
-    Route::get('/pengaju/ajukan', fn () => view('dashboard.pengaju-ajukan'))->name('preview.pengaju.ajukan');
-    Route::get('/pengaju/riwayat', fn () => view('dashboard.pengaju-riwayat'))->name('preview.pengaju.riwayat');
-    Route::get('/rtpu/tambah-produk', [RtpuController::class, 'tambahProduk'])->name('preview.rtpu.tambah-produk');
-    Route::get('/rtpu/publikasi', [RtpuController::class, 'publikasiList'])->name('preview.rtpu.publikasi');
-    Route::get('/rtpu/kyc', [RtpuController::class, 'kyc'])->name('preview.rtpu.kyc');
-    Route::get('/superadmin/roles', [RtpuController::class, 'roles'])->name('preview.superadmin.roles');
-    Route::get('/p3m/ajukan', [InovasiController::class, 'p3mAjukan'])->name('preview.p3m.ajukan');
+// ─── Kompatibilitas Link Preview Dashboard (Terproteksi Auth & RolePermissions) ─
+Route::middleware('auth')->prefix('preview-dashboard')->group(function () {
+    Route::get('/pimpinan', fn () => redirect()->route('dashboard'))->middleware('role:pimpinan')->name('preview.pimpinan');
+    Route::get('/pimpinan/transaksi', fn () => redirect()->route('laporan.transaksi'))->middleware('module:laporan')->name('preview.pimpinan.transaksi');
+    Route::get('/pimpinan/harga', fn () => redirect()->route('harga.index'))->middleware('module:hpp')->name('preview.pimpinan.harga');
+    Route::get('/pengaju/ajukan', fn () => view('dashboard.pengaju-ajukan'))->middleware('role:dosen,mahasiswa')->name('preview.pengaju.ajukan');
+    Route::get('/pengaju/riwayat', fn () => redirect()->route('pengaju.riwayat'))->middleware('role:dosen,mahasiswa')->name('preview.pengaju.riwayat');
+    Route::get('/rtpu/tambah-produk', fn () => redirect()->route('rtpu.tambah-produk'))->middleware('module:etalase')->name('preview.rtpu.tambah-produk');
+    Route::get('/rtpu/publikasi', fn () => redirect()->route('rtpu.publikasi.index'))->middleware('module:etalase')->name('preview.rtpu.publikasi');
+    Route::get('/rtpu/kyc', fn () => redirect()->route('rtpu.kyc'))->middleware('module:kyc')->name('preview.rtpu.kyc');
+    Route::get('/superadmin/roles', fn () => redirect()->route('rtpu.roles'))->middleware('role:rtpu')->name('preview.superadmin.roles');
+    Route::get('/p3m/ajukan', fn () => redirect()->route('p3m.ajukan'))->middleware('module:pengajuan')->name('preview.p3m.ajukan');
 
     Route::get('/{role}', function (string $role) {
-        abort_unless(in_array($role, ['eksternal', 'pengaju', 'p3m', 'rtpu'], true), 404);
-        $user = auth()->user() ?? new \App\Models\User([
-            'name'  => ucfirst($role) . ' PNJ Prime',
-            'email' => "{$role}@pnj.ac.id",
-            'role'  => $role,
-        ]);
+        $user = auth()->user();
+        $allowed = $role === $user->role
+            || ($role === 'pengaju' && in_array($user->role, ['dosen', 'mahasiswa'], true));
 
-        return view("dashboard.{$role}", [
-            'user'        => $user,
-            'stats'       => [
-                'total' => 12, 'lolos' => 8, 'published' => 5,
-                'menunggu' => 4, 'revisi' => 1, 'ditolak' => 1,
-                'pendapatan' => 148500000, 'transaksi' => 24,
-            ],
-            'transaksis'  => collect(),
-            'inovasis'    => collect(),
-            'notifikasis' => collect(),
-            'jadwals'     => collect(),
-            'users'       => collect(),
-        ]);
+        if (! $allowed) {
+            return redirect()->route('dashboard')
+                ->with('error', 'Akses tidak diizinkan untuk role tersebut.');
+        }
+
+        return redirect()->route('dashboard');
     })->name('preview.dashboard.role');
 });

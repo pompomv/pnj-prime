@@ -6,7 +6,7 @@
 
 <div class="max-w-3xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-[#04786B] hover:underline inline-flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -67,7 +67,7 @@
                         name="waktu_mulai"
                         value="{{ old('waktu_mulai', $detail->jadwal?->waktu_mulai ? $detail->jadwal->waktu_mulai->format('Y-m-d\TH:i') : '') }}"
                         required
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                 </div>
 
@@ -81,7 +81,7 @@
                         name="waktu_selesai"
                         value="{{ old('waktu_selesai', $detail->jadwal?->waktu_selesai ? $detail->jadwal->waktu_selesai->format('Y-m-d\TH:i') : '') }}"
                         required
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                 </div>
             </div>
@@ -97,7 +97,7 @@
                     value="{{ old('lokasi', $detail->jadwal?->lokasi ?? '') }}"
                     placeholder="Contoh: Lab Uji Material Gedung H Lantai 2, Kampus PNJ"
                     required
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >
             </div>
 
@@ -110,7 +110,7 @@
                     name="keterangan_jadwal"
                     rows="3"
                     placeholder="Contoh: Harap membawa sampel material uji sebelum pukul 09.00 WIB dan mengenakan APD laboratorium..."
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >{{ old('keterangan_jadwal', $detail->jadwal?->keterangan_jadwal ?? '') }}</textarea>
             </div>
 
@@ -118,7 +118,7 @@
                 <a href="{{ route('dashboard') }}" class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+                <button type="submit" class="px-6 py-2.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-sm rounded-xl shadow-sm transition">
                     Simpan &amp; Jadwalkan Layanan
                 </button>
             </div>

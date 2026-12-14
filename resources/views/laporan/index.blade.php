@@ -14,7 +14,7 @@
 {{-- ─── Header & Aksi Ekspor ───────────────────────────────────────────────── --}}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
-        <a href="{{ route('dashboard') }}" class="text-xs font-semibold text-blue-800 hover:underline inline-flex items-center mb-1">
+        <a href="{{ route('dashboard') }}" class="text-xs font-semibold text-[#04786B] hover:underline inline-flex items-center mb-1">
             &larr; Kembali ke Dashboard
         </a>
         <h1 class="text-2xl font-bold text-gray-900">Laporan Keuangan &amp; Analitik BLU</h1>
@@ -40,16 +40,16 @@
         <div>
             <label for="start_date" class="block text-xs font-semibold text-gray-600 mb-1">Dari Tanggal</label>
             <input type="date" id="start_date" name="start_date" value="{{ request('start_date') }}"
-                   class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-600">
+                   class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#04786B]">
         </div>
         <div>
             <label for="end_date" class="block text-xs font-semibold text-gray-600 mb-1">Sampai Tanggal</label>
             <input type="date" id="end_date" name="end_date" value="{{ request('end_date') }}"
-                   class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-600">
+                   class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#04786B]">
         </div>
         <div>
             <label for="status" class="block text-xs font-semibold text-gray-600 mb-1">Status Pembayaran</label>
-            <select id="status" name="status" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <select id="status" name="status" class="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs bg-white focus:outline-none focus:ring-2 focus:ring-[#04786B]">
                 <option value="semua" {{ $status === 'semua' ? 'selected' : '' }}>Semua Status</option>
                 <option value="lunas" {{ $status === 'lunas' ? 'selected' : '' }}>Lunas</option>
                 <option value="menunggu_pembayaran" {{ $status === 'menunggu_pembayaran' ? 'selected' : '' }}>Menunggu Pembayaran</option>
@@ -58,7 +58,7 @@
             </select>
         </div>
         <div class="flex items-center gap-2">
-            <button type="submit" class="flex-1 px-4 py-2 bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold rounded-xl transition">
+            <button type="submit" class="flex-1 px-4 py-2 bg-[#04786B] hover:bg-[#036257] text-white text-xs font-semibold rounded-xl transition">
                 Terapkan Filter
             </button>
             @if(request()->hasAny(['start_date', 'end_date', 'status']))
@@ -79,7 +79,7 @@
     </div>
     <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
         <p class="text-xs font-medium text-gray-500">Estimasi Margin Kotor (Jual - HPP)</p>
-        <p class="text-2xl font-extrabold text-blue-800 mt-1">Rp {{ number_format($estimasiMargin, 0, ',', '.') }}</p>
+        <p class="text-2xl font-extrabold text-[#04786B] mt-1">Rp {{ number_format($estimasiMargin, 0, ',', '.') }}</p>
         <p class="text-[11px] text-gray-400 mt-1">Biaya admin BLU: Rp {{ number_format($totalBiayaAdmin, 0, ',', '.') }}</p>
     </div>
     <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
@@ -87,7 +87,7 @@
         <div class="mt-1 space-y-0.5 text-xs">
             <div class="flex justify-between">
                 <span class="text-gray-600">Produk Fisik:</span>
-                <span class="font-bold text-indigo-700">Rp {{ number_format($pendapatanProduk, 0, ',', '.') }}</span>
+                <span class="font-bold text-[#04786B]">Rp {{ number_format($pendapatanProduk, 0, ',', '.') }}</span>
             </div>
             <div class="flex justify-between">
                 <span class="text-gray-600">Layanan Jasa:</span>
@@ -122,7 +122,7 @@
                     <div class="text-[10px] font-semibold text-gray-600 mb-1 text-center">
                         {{ $bulan['total'] > 0 ? 'Rp ' . number_format($bulan['total'] / 1000, 0, ',', '.') . 'rb' : '0' }}
                     </div>
-                    <div class="w-full max-w-[44px] rounded-t-lg transition-all {{ $bulan['total'] > 0 ? 'bg-blue-800 group-hover:bg-blue-700' : 'bg-gray-100' }}"
+                    <div class="w-full max-w-[44px] rounded-t-lg transition-all {{ $bulan['total'] > 0 ? 'bg-[#04786B] group-hover:bg-[#036257]' : 'bg-gray-100' }}"
                          style="height: {{ $pct }}%"
                          title="{{ $bulan['label'] }}: Rp {{ number_format($bulan['total'], 0, ',', '.') }} ({{ $bulan['jumlah'] }} trx)">
                     </div>
@@ -180,7 +180,7 @@
                 @foreach($topInovasi as $idx => $top)
                     <div class="flex items-center justify-between p-3 rounded-xl bg-gray-50 border border-gray-100">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 text-xs font-bold flex items-center justify-center shrink-0">
+                            <span class="w-6 h-6 rounded-full bg-[#E6F4F1] text-[#04786B] text-xs font-bold flex items-center justify-center shrink-0">
                                 {{ $idx + 1 }}
                             </span>
                             <div class="min-w-0">
@@ -217,9 +217,9 @@
                     <div class="text-lg font-extrabold text-green-700">{{ $analitikInovasi['lolos_p3m'] }}</div>
                     <div class="text-[11px] text-green-700">Lolos P3M</div>
                 </div>
-                <div class="p-3 rounded-xl bg-blue-50 border border-blue-100">
-                    <div class="text-lg font-extrabold text-blue-700">{{ $analitikInovasi['published'] }}</div>
-                    <div class="text-[11px] text-blue-700">Tayang Publik</div>
+                <div class="p-3 rounded-xl bg-[#E6F4F1] border border-[#B7DFD8]">
+                    <div class="text-lg font-extrabold text-[#04786B]">{{ $analitikInovasi['published'] }}</div>
+                    <div class="text-[11px] text-[#04786B]">Tayang Publik</div>
                 </div>
             </div>
         </div>
@@ -232,9 +232,9 @@
                     <div class="text-lg font-extrabold text-orange-700">{{ $analitikJadwal['menunggu_jadwal'] }}</div>
                     <div class="text-[11px] text-orange-700">Menunggu Jadwal</div>
                 </div>
-                <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
-                    <div class="text-lg font-extrabold text-indigo-700">{{ $analitikJadwal['terjadwal'] }}</div>
-                    <div class="text-[11px] text-indigo-700">Terjadwal</div>
+                <div class="p-3 rounded-xl bg-[#E6F4F1] border border-[#B7DFD8]">
+                    <div class="text-lg font-extrabold text-[#04786B]">{{ $analitikJadwal['terjadwal'] }}</div>
+                    <div class="text-[11px] text-[#04786B]">Terjadwal</div>
                 </div>
                 <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
                     <div class="text-lg font-extrabold text-emerald-700">{{ $analitikJadwal['selesai'] }}</div>

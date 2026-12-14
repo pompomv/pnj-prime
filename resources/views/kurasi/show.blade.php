@@ -9,7 +9,7 @@
 
 <div class="max-w-5xl mx-auto">
     <div class="mb-6">
-        <a href="{{ auth()->user()?->isRtpu() ? route('rtpu.kurasi.index') : route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+        <a href="{{ auth()->user()?->isRtpu() ? route('rtpu.kurasi.index') : route('dashboard') }}" class="text-sm font-medium text-[#04786B] hover:underline inline-flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -55,7 +55,7 @@
             <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
                 <h2 class="text-xl font-bold text-gray-900 mb-2">{{ $inovasi->judul }}</h2>
                 <div class="flex items-center space-x-3 text-xs text-gray-500 mb-4 pb-4 border-b border-gray-100">
-                    <span class="px-2.5 py-0.5 rounded-full font-medium {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-indigo-100 text-indigo-700' : 'bg-teal-100 text-teal-700' }}">
+                    <span class="px-2.5 py-0.5 rounded-full font-medium {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-[#E6F4F1] text-[#04786B]' : 'bg-teal-100 text-teal-700' }}">
                         {{ $inovasi->tipe_label }}
                     </span>
                     <span>Diajukan: {{ $inovasi->created_at->format('d M Y, H:i') }}</span>
@@ -73,7 +73,7 @@
                     @if($inovasi->url_dokumen_pendukung)
                     <div class="pt-4 border-t border-gray-100">
                         <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Dokumen Pendukung Riset</h3>
-                        <a href="{{ $inovasi->url_dokumen_pendukung }}" target="_blank" class="inline-flex items-center px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-blue-700 hover:bg-gray-100 transition">
+                        <a href="{{ $inovasi->url_dokumen_pendukung }}" target="_blank" class="inline-flex items-center px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-[#04786B] hover:bg-gray-100 transition">
                             <svg class="w-4 h-4 mr-2 text-red-500" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/>
                             </svg>

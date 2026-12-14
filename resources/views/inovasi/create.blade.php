@@ -10,7 +10,7 @@
 <div class="max-w-4xl mx-auto">
     {{-- Breadcrumb / Back --}}
     <div class="mb-6">
-        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-[#04786B] hover:underline inline-flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -47,7 +47,7 @@
                     id="pengaju_id"
                     name="pengaju_id"
                     required
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >
                     <option value="">-- Pilih Dosen atau Mahasiswa --</option>
                     @foreach($pengajuList as $p)
@@ -70,7 +70,7 @@
                     value="{{ old('judul') }}"
                     placeholder="Contoh: Mesin Pemilah Sampah Organik Berbasis AI"
                     required
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >
             </div>
 
@@ -80,16 +80,16 @@
                     Tipe Inovasi <span class="text-red-500">*</span>
                 </label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label class="relative flex items-center p-4 border rounded-xl cursor-pointer hover:bg-gray-50 transition border-gray-200 has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/50">
-                        <input type="radio" name="tipe_item" value="produk_fisik" class="h-4 w-4 text-blue-600" {{ old('tipe_item', 'produk_fisik') === 'produk_fisik' ? 'checked' : '' }} onchange="toggleItemFields()">
+                    <label class="relative flex items-center p-4 border rounded-xl cursor-pointer hover:bg-gray-50 transition border-gray-200 has-[:checked]:border-[#04786B] has-[:checked]:bg-[#E6F4F1]/50">
+                        <input type="radio" name="tipe_item" value="produk_fisik" class="h-4 w-4 text-[#04786B]" {{ old('tipe_item', 'produk_fisik') === 'produk_fisik' ? 'checked' : '' }} onchange="toggleItemFields()">
                         <div class="ml-3">
                             <span class="block text-sm font-medium text-gray-900">Produk Fisik</span>
                             <span class="block text-xs text-gray-500">Alat, perangkat keras, prototipe mesin, atau produk jadi yang memiliki kuantitas/stok.</span>
                         </div>
                     </label>
 
-                    <label class="relative flex items-center p-4 border rounded-xl cursor-pointer hover:bg-gray-50 transition border-gray-200 has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50/50">
-                        <input type="radio" name="tipe_item" value="jasa" class="h-4 w-4 text-blue-600" {{ old('tipe_item') === 'jasa' ? 'checked' : '' }} onchange="toggleItemFields()">
+                    <label class="relative flex items-center p-4 border rounded-xl cursor-pointer hover:bg-gray-50 transition border-gray-200 has-[:checked]:border-[#04786B] has-[:checked]:bg-[#E6F4F1]/50">
+                        <input type="radio" name="tipe_item" value="jasa" class="h-4 w-4 text-[#04786B]" {{ old('tipe_item') === 'jasa' ? 'checked' : '' }} onchange="toggleItemFields()">
                         <div class="ml-3">
                             <span class="block text-sm font-medium text-gray-900">Jasa / Layanan Pengujian</span>
                             <span class="block text-xs text-gray-500">Layanan pengujian lab, konsultasi teknis, kalibrasi, atau penggunaan fasilitas ruangan.</span>
@@ -109,7 +109,7 @@
                     rows="5"
                     placeholder="Jelaskan latar belakang riset, spesifikasi teknis inovasi, keunggulan produk/layanan, dan target pengguna..."
                     required
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >{{ old('deskripsi') }}</textarea>
             </div>
 
@@ -148,7 +148,7 @@
                             name="stok"
                             value="{{ old('stok', 1) }}"
                             min="0"
-                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         >
                     </div>
                     <div>
@@ -161,7 +161,7 @@
                             name="satuan"
                             value="{{ old('satuan', 'unit') }}"
                             placeholder="Contoh: unit, pcs, paket"
-                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         >
                     </div>
                     <div>
@@ -174,7 +174,7 @@
                             name="estimasi_preorder"
                             value="{{ old('estimasi_preorder') }}"
                             placeholder="Contoh: 14 hari kerja"
-                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         >
                     </div>
                 </div>
@@ -192,7 +192,7 @@
                         name="url_dokumen_pendukung"
                         value="{{ old('url_dokumen_pendukung') }}"
                         placeholder="https://drive.google.com/file/..."
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                     <span class="text-xs text-gray-400 mt-1 block">Tautan ke proposal, datasheet, atau laporan hasil uji.</span>
                 </div>
@@ -206,7 +206,7 @@
                         name="url_foto_prototipe"
                         value="{{ old('url_foto_prototipe') }}"
                         placeholder="https://images.unsplash.com/... atau URL gambar"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                     <span class="text-xs text-gray-400 mt-1 block">Tautan gambar visual produk/ruangan untuk ditampilkan di etalase.</span>
                 </div>
@@ -220,14 +220,14 @@
                         name="url_video_youtube"
                         value="{{ old('url_video_youtube') }}"
                         placeholder="https://www.youtube.com/watch?v=xxxxxxxxxxx atau https://youtu.be/xxxxxxxxxxx"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                     <span class="text-xs text-gray-400 mt-1 block">Disimpan pada tabel media_inovasi dan ditampilkan sebagai video player di bawah gambar produk.</span>
                 </div>
             </div>
 
             {{-- Informasi Alur --}}
-            <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 space-y-1">
+            <div class="p-4 bg-[#E6F4F1] border border-[#B7DFD8] rounded-xl text-xs text-[#036257] space-y-1">
                 <p class="font-semibold text-sm">ℹ️ Catatan Alur Hilirisasi:</p>
                 <p>1. Setelah dikirim, status inovasi menjadi <strong>Menunggu Validasi P3M</strong>.</p>
                 <p>2. Jika dinyatakan lolos, Pimpinan PNJ akan menetapkan HPP &amp; Harga Jual resmi.</p>
@@ -239,7 +239,7 @@
                 <a href="{{ route('dashboard') }}" class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+                <button type="submit" class="px-6 py-2.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-sm rounded-xl shadow-sm transition">
                     Kirim Pengajuan Inovasi
                 </button>
             </div>

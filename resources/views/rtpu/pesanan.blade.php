@@ -18,9 +18,9 @@
           <div class="text-[10px] font-extrabold uppercase text-slate-400">Total Pesanan</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ $stats['total'] }}</div>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-sky-200 shadow-2xs">
-          <div class="text-[10px] font-extrabold uppercase text-sky-700">Menunggu Verifikasi RTPU</div>
-          <div class="text-2xl font-extrabold text-sky-700 mt-1">{{ $stats['menunggu_verifikasi'] }}</div>
+        <div class="bg-white rounded-2xl p-5 border border-[#B7DFD8] shadow-2xs">
+          <div class="text-[10px] font-extrabold uppercase text-[#04786B]">Menunggu Verifikasi RTPU</div>
+          <div class="text-2xl font-extrabold text-[#04786B] mt-1">{{ $stats['menunggu_verifikasi'] }}</div>
         </div>
         <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-2xs">
           <div class="text-[10px] font-extrabold uppercase text-amber-700">Belum Unggah Bukti</div>
@@ -81,7 +81,7 @@
                     $hasBukti  = ! empty($trx->url_bukti_pembayaran);
                     $badge = match (true) {
                       $trx->status_pembayaran === 'lunas'                           => ['bg-emerald-50 text-emerald-700', 'bg-emerald-500', 'Lunas'],
-                      $trx->status_pembayaran === 'menunggu_pembayaran' && $hasBukti => ['bg-sky-50 text-sky-700', 'bg-sky-500', 'Menunggu Verifikasi RTPU'],
+                      $trx->status_pembayaran === 'menunggu_pembayaran' && $hasBukti => ['bg-[#E6F4F1] text-[#04786B]', 'bg-[#04786B]', 'Menunggu Verifikasi RTPU'],
                       $trx->status_pembayaran === 'menunggu_pembayaran'             => ['bg-amber-50 text-amber-700', 'bg-amber-500', 'Menunggu Pembayaran'],
                       default                                                       => ['bg-slate-100 text-slate-600', 'bg-slate-400', ucfirst(str_replace('_', ' ', $trx->status_pembayaran))],
                     };

@@ -8,7 +8,7 @@
     {{-- ─── Header & Navigasi ──────────────────────────────────────────────── --}}
     <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-            <a href="{{ route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+            <a href="{{ route('dashboard') }}" class="text-sm font-medium text-[#04786B] hover:underline inline-flex items-center">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
@@ -142,7 +142,7 @@
                             <div class="border border-gray-200 rounded-xl p-3 bg-gray-50 flex flex-col justify-between">
                                 <div class="flex items-center justify-between mb-2">
                                     <span class="text-xs font-semibold text-gray-800">{{ $dok['label'] }}</span>
-                                    <a href="{{ $url }}" target="_blank" class="text-[11px] font-semibold text-blue-700 hover:underline">
+                                    <a href="{{ $url }}" target="_blank" class="text-[11px] font-semibold text-[#04786B] hover:underline">
                                         Buka &rarr;
                                     </a>
                                 </div>

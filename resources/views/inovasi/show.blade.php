@@ -11,7 +11,7 @@
     {{-- Top navigation --}}
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-            <a href="{{ route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+            <a href="{{ route('dashboard') }}" class="text-sm font-medium text-[#04786B] hover:underline inline-flex items-center">
                 <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                 </svg>
@@ -90,10 +90,10 @@
             </div>
 
             {{-- Tahap 3 --}}
-            <div class="p-4 rounded-xl border {{ $inovasi->is_published ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200' }}">
+            <div class="p-4 rounded-xl border {{ $inovasi->is_published ? 'bg-[#E6F4F1] border-[#B7DFD8]' : 'bg-gray-50 border-gray-200' }}">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Tahap 3: Etalase RTPU</span>
-                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $inovasi->is_published ? 'bg-blue-200 text-blue-800' : 'bg-gray-200 text-gray-600' }}">
+                    <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $inovasi->is_published ? 'bg-[#E6F4F1] text-[#04786B]' : 'bg-gray-200 text-gray-600' }}">
                         {{ $inovasi->is_published ? 'Aktif di Etalase' : 'Belum Publik' }}
                     </span>
                 </div>
@@ -119,10 +119,10 @@
 
                 @if($inovasi->deskripsi_promosi)
                     <div class="mt-6 pt-6 border-t border-gray-100">
-                        <h4 class="font-bold text-blue-900 text-sm mb-2 flex items-center">
+                        <h4 class="font-bold text-[#036257] text-sm mb-2 flex items-center">
                             <span class="mr-1.5">📢</span> Narasi Promosi Etalase (oleh RTPU)
                         </h4>
-                        <p class="text-xs text-gray-600 italic bg-blue-50/60 p-3 rounded-xl border border-blue-100">
+                        <p class="text-xs text-gray-600 italic bg-[#E6F4F1]/60 p-3 rounded-xl border border-[#B7DFD8]">
                             "{{ $inovasi->deskripsi_promosi }}"
                         </p>
                     </div>
@@ -139,7 +139,7 @@
                                 <span class="text-red-600 font-bold text-xs uppercase px-2 py-0.5 bg-red-100 rounded">DOC</span>
                                 <span class="font-medium text-gray-800">Dokumen / Proposal Riset</span>
                             </div>
-                            <a href="{{ $inovasi->url_dokumen_pendukung }}" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-700 font-semibold hover:underline inline-flex items-center">
+                            <a href="{{ $inovasi->url_dokumen_pendukung }}" target="_blank" rel="noopener noreferrer" class="text-xs text-[#04786B] font-semibold hover:underline inline-flex items-center">
                                 Buka Tautan &rarr;
                             </a>
                         </div>
@@ -165,7 +165,7 @@
                     <div>
                         <dt class="text-xs text-gray-500">Tipe Inovasi</dt>
                         <dd class="font-semibold text-gray-800 mt-0.5">
-                            <span class="px-2.5 py-0.5 rounded-full text-xs {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-indigo-100 text-indigo-700' : 'bg-teal-100 text-teal-700' }}">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-[#E6F4F1] text-[#04786B]' : 'bg-teal-100 text-teal-700' }}">
                                 {{ $inovasi->tipe_label }}
                             </span>
                         </dd>
@@ -203,7 +203,7 @@
 
                     <div>
                         <dt class="text-xs text-gray-500">Harga Jual Resmi</dt>
-                        <dd class="text-lg font-bold text-blue-800 mt-0.5">{{ $inovasi->harga_jual ? $inovasi->harga_format : 'Belum ditetapkan' }}</dd>
+                        <dd class="text-lg font-bold text-[#04786B] mt-0.5">{{ $inovasi->harga_jual ? $inovasi->harga_format : 'Belum ditetapkan' }}</dd>
                     </div>
 
                     <div class="pt-3 border-t border-gray-100">

@@ -114,7 +114,7 @@
                 <div class="bg-white rounded-2xl p-4 border border-[#F0E2D6] shadow-2xs space-y-2">
                     <div class="flex items-center justify-between text-[10px] font-bold uppercase text-slate-400">
                         <span>Proses Rekonsiliasi BLU</span>
-                        <i data-lucide="refresh-cw" class="w-4 h-4 text-sky-600"></i>
+                        <i data-lucide="refresh-cw" class="w-4 h-4 text-[#04786B]"></i>
                     </div>
                     <div class="text-xs font-semibold text-slate-600">4 Transaksi</div>
                     <div class="text-base font-extrabold text-slate-900">Rp 13.000.000</div>
@@ -272,7 +272,7 @@
                                             </span>
                                         @else
                                             <span
-                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 text-[10px] font-bold">
+                                                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E6F4F1] text-[#04786B] text-[10px] font-bold">
                                                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Verifikasi Rekonsiliasi
                                             </span>
                                         @endif

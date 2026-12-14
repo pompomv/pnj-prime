@@ -8,7 +8,7 @@
   $hasBukti = ! empty($transaksi->url_bukti_pembayaran);
   $statusBadge = match (true) {
     $transaksi->status_pembayaran === 'lunas'                           => ['bg-emerald-50 text-emerald-700 border-emerald-200', 'bg-emerald-500', 'Lunas'],
-    $transaksi->status_pembayaran === 'menunggu_pembayaran' && $hasBukti => ['bg-sky-50 text-sky-700 border-sky-200', 'bg-sky-500', 'Menunggu Verifikasi RTPU'],
+    $transaksi->status_pembayaran === 'menunggu_pembayaran' && $hasBukti => ['bg-[#E6F4F1] text-[#04786B] border-[#B7DFD8]', 'bg-[#04786B]', 'Menunggu Verifikasi RTPU'],
     $transaksi->status_pembayaran === 'menunggu_pembayaran'             => ['bg-amber-50 text-amber-700 border-amber-200', 'bg-amber-500', 'Menunggu Pembayaran'],
     $transaksi->status_pembayaran === 'gagal'                           => ['bg-rose-50 text-rose-700 border-rose-200', 'bg-rose-500', 'Gagal'],
     default                                                             => ['bg-slate-100 text-slate-600 border-slate-200', 'bg-slate-400', ucfirst(str_replace('_', ' ', $transaksi->status_pembayaran))],

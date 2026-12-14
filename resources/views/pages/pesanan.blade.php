@@ -212,8 +212,8 @@
                 <td class="py-4 px-4 text-slate-600 whitespace-nowrap">18 Nov 2026</td>
                 <td class="py-4 px-4 font-extrabold text-slate-900 whitespace-nowrap">Rp 3.108.000</td>
                 <td class="py-4 px-4 whitespace-nowrap">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 text-[11px] font-semibold">
-                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E6F4F1] text-[#04786B] text-[11px] font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#04786B]"></span>
                     Proses Uji Lab
                   </span>
                 </td>

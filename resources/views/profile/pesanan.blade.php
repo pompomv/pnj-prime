@@ -181,7 +181,7 @@
                     $hasBukti   = ! empty($trx->url_bukti_pembayaran);
                     $statusBadge = match (true) {
                       $trx->status_pembayaran === 'lunas'                           => ['bg-emerald-50 text-emerald-700', 'bg-emerald-500', 'Lunas'],
-                      $trx->status_pembayaran === 'menunggu_pembayaran' && $hasBukti => ['bg-sky-50 text-sky-700', 'bg-sky-500', 'Menunggu Verifikasi RTPU'],
+                      $trx->status_pembayaran === 'menunggu_pembayaran' && $hasBukti => ['bg-[#E6F4F1] text-[#04786B]', 'bg-[#04786B]', 'Menunggu Verifikasi RTPU'],
                       $trx->status_pembayaran === 'menunggu_pembayaran'             => ['bg-amber-50 text-amber-700', 'bg-amber-500', 'Menunggu Pembayaran'],
                       $trx->status_pembayaran === 'gagal'                           => ['bg-rose-50 text-rose-700', 'bg-rose-500', 'Gagal'],
                       default                                                       => ['bg-slate-100 text-slate-600', 'bg-slate-400', ucfirst(str_replace('_', ' ', $trx->status_pembayaran))],

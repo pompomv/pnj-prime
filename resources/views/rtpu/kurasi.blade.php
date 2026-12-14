@@ -78,7 +78,7 @@
                 'lolos_p3m' => 'bg-emerald-50 text-emerald-700',
                 'revisi'    => 'bg-amber-50 text-amber-700',
                 'ditolak'   => 'bg-rose-50 text-rose-700',
-                default     => 'bg-sky-50 text-sky-700',
+                default     => 'bg-[#E6F4F1] text-[#04786B]',
               };
             @endphp
             <tr class="hover:bg-[#FCF9F6] transition">

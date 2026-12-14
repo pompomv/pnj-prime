@@ -9,7 +9,7 @@
 
 <div class="max-w-3xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('harga.index') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+        <a href="{{ route('harga.index') }}" class="text-sm font-medium text-[#04786B] hover:underline inline-flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -35,7 +35,7 @@
     <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm mb-6">
         <div class="flex items-center justify-between pb-4 border-b border-gray-100">
             <div>
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-indigo-100 text-indigo-700' : 'bg-teal-100 text-teal-700' }}">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-[#E6F4F1] text-[#04786B]' : 'bg-teal-100 text-teal-700' }}">
                     {{ $inovasi->tipe_label }}
                 </span>
                 <h2 class="text-lg font-bold text-gray-900 mt-1">{{ $inovasi->judul }}</h2>
@@ -81,7 +81,7 @@
                         min="0"
                         placeholder="Contoh: 500000"
                         required
-                        class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         oninput="hitungMargin()"
                     >
                 </div>
@@ -105,7 +105,7 @@
                         min="0"
                         placeholder="Contoh: 750000"
                         required
-                        class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full pl-12 pr-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         oninput="hitungMargin()"
                     >
                 </div>
@@ -122,7 +122,7 @@
                 <a href="{{ route('dashboard') }}" class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+                <button type="submit" class="px-6 py-2.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-sm rounded-xl shadow-sm transition">
                     Sahkan Penetapan Harga
                 </button>
             </div>

@@ -9,7 +9,7 @@
 
 <div class="max-w-4xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('inovasi.show', $inovasi->id) }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+        <a href="{{ route('inovasi.show', $inovasi->id) }}" class="text-sm font-medium text-[#04786B] hover:underline inline-flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
@@ -44,7 +44,7 @@
                     id="pengaju_id"
                     name="pengaju_id"
                     required
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >
                     @foreach($pengajuList as $p)
                         <option value="{{ $p->id }}" {{ old('pengaju_id', $inovasi->pengaju_id) === $p->id ? 'selected' : '' }}>
@@ -64,13 +64,13 @@
                     name="judul"
                     value="{{ old('judul', $inovasi->judul) }}"
                     required
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >
             </div>
 
             <div>
                 <span class="block text-sm font-semibold text-gray-800 mb-1">Tipe Inovasi</span>
-                <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-indigo-100 text-indigo-700' : 'bg-teal-100 text-teal-700' }}">
+                <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold {{ $inovasi->tipe_item === 'produk_fisik' ? 'bg-[#E6F4F1] text-[#04786B]' : 'bg-teal-100 text-teal-700' }}">
                     {{ $inovasi->tipe_label }} (Tipe tidak dapat diubah)
                 </div>
             </div>
@@ -84,7 +84,7 @@
                     name="deskripsi"
                     rows="6"
                     required
-                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                    class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                 >{{ old('deskripsi', $inovasi->deskripsi) }}</textarea>
             </div>
 
@@ -118,7 +118,7 @@
                             name="stok"
                             value="{{ old('stok', $inovasi->stok) }}"
                             min="0"
-                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         >
                     </div>
                     <div>
@@ -128,7 +128,7 @@
                             id="satuan"
                             name="satuan"
                             value="{{ old('satuan', $inovasi->satuan) }}"
-                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         >
                     </div>
                     <div>
@@ -139,7 +139,7 @@
                             name="estimasi_preorder"
                             value="{{ old('estimasi_preorder', $inovasi->estimasi_preorder) }}"
                             placeholder="Contoh: 14 hari kerja"
-                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                            class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                         >
                     </div>
                 </div>
@@ -156,7 +156,7 @@
                         id="url_dokumen_pendukung"
                         name="url_dokumen_pendukung"
                         value="{{ old('url_dokumen_pendukung', $inovasi->url_dokumen_pendukung) }}"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                 </div>
                 <div>
@@ -168,7 +168,7 @@
                         id="url_foto_prototipe"
                         name="url_foto_prototipe"
                         value="{{ old('url_foto_prototipe', $inovasi->url_foto_prototipe) }}"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                 </div>
                 <div class="sm:col-span-2">
@@ -181,7 +181,7 @@
                         name="url_video_youtube"
                         value="{{ old('url_video_youtube', $inovasi->video_youtube) }}"
                         placeholder="https://www.youtube.com/watch?v=xxxxxxxxxxx atau https://youtu.be/xxxxxxxxxxx"
-                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#04786B] focus:border-transparent transition"
                     >
                 </div>
             </div>
@@ -190,7 +190,7 @@
                 <a href="{{ route('inovasi.show', $inovasi->id) }}" class="px-5 py-2.5 rounded-xl border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 transition">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm rounded-xl shadow-sm transition">
+                <button type="submit" class="px-6 py-2.5 bg-[#04786B] hover:bg-[#036257] text-white font-semibold text-sm rounded-xl shadow-sm transition">
                     Simpan &amp; Kirim Ulang Validasi
                 </button>
             </div>

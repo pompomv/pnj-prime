@@ -337,6 +337,7 @@
         </footer>
     </div>
 
+    @include('partials.confirm-modal')
     <script>
         lucide.createIcons();
 

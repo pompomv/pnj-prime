@@ -44,6 +44,7 @@
     </main>
   </div>
 
+  @include('partials.confirm-modal')
   <script>lucide.createIcons();</script>
   @stack('scripts')
 </body>

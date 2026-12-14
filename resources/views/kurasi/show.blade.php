@@ -9,11 +9,11 @@
 
 <div class="max-w-5xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+        <a href="{{ auth()->user()?->isRtpu() ? route('rtpu.kurasi.index') : route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
-            Kembali ke Antrian Kurasi P3M
+            Kembali ke Antrian Review &amp; Kurasi
         </a>
         <div class="flex flex-wrap items-center justify-between gap-4 mt-2">
             <div>
@@ -111,17 +111,17 @@
         <div class="space-y-6">
             <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
                 <h3 class="text-base font-bold text-gray-900 mb-4 flex items-center">
-                    <span class="mr-2">⚖️</span> Keputusan Kurasi P3M
+                    <span class="mr-2">⚖️</span> Keputusan Review &amp; Kurasi
                 </h3>
 
                 {{-- Opsi 1: Setujui --}}
                 <div class="p-4 bg-green-50 rounded-xl border border-green-200 mb-4">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-green-900 mb-1">1. Loloskan Inovasi</h4>
-                    <p class="text-xs text-green-700 mb-3">Inovasi memenuhi syarat dan diteruskan ke Pimpinan untuk penetapan HPP &amp; harga jual.</p>
-                    <form action="{{ route('kurasi.setujui', $inovasi->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menyatakan inovasi ini LOLOS KURASI P3M?')">
+                    <p class="text-xs text-green-700 mb-3">Inovasi memenuhi syarat dan diteruskan ke tahap penetapan HPP &amp; harga jual.</p>
+                    <form action="{{ route('kurasi.setujui', $inovasi->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menyatakan inovasi ini LOLOS KURASI?')">
                         @csrf
                         <button type="submit" class="w-full py-2.5 px-4 bg-green-600 hover:bg-green-700 text-white font-semibold text-xs rounded-xl transition">
-                            ✓ Nyatakan Lolos P3M
+                            ✓ Nyatakan Lolos Kurasi
                         </button>
                     </form>
                 </div>

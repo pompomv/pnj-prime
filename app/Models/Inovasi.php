@@ -147,7 +147,7 @@ class Inovasi extends Model
             'menunggu_validasi' => 'Menunggu Validasi',
             'revisi'            => 'Perlu Revisi',
             'ditolak'           => 'Ditolak',
-            'lolos_p3m'         => 'Lolos P3M',
+            'lolos_p3m'         => 'Lolos Kurasi',
             default             => ucfirst($this->status_kurasi ?? '-'),
         };
     }

@@ -323,6 +323,42 @@ class RtpuController extends Controller
         return view('dashboard.rtpu-kyc', compact('akunList', 'stats', 'status', 'search'));
     }
 
+    // ── Halaman Review / Kurasi Usulan Inovasi (Admin RTPU) ─────────────────
+    public function kurasiIndex(Request $request)
+    {
+        $status = $request->get('status', 'menunggu');
+        if (! in_array($status, ['menunggu', 'revisi', 'lolos_p3m', 'ditolak', 'semua'], true)) {
+            $status = 'menunggu';
+        }
+        $search = trim((string) $request->get('q', ''));
+
+        $base = Inovasi::query();
+
+        $inovasiList = (clone $base)
+            ->when($status === 'menunggu', fn ($q) => $q->where('status_kurasi', 'menunggu_validasi'))
+            ->when(in_array($status, ['revisi', 'lolos_p3m', 'ditolak'], true), fn ($q) => $q->where('status_kurasi', $status))
+            ->when($search !== '', function ($q) use ($search) {
+                $q->where(function ($qq) use ($search) {
+                    $qq->where('judul', 'ILIKE', "%{$search}%")
+                       ->orWhereHas('pengaju', fn ($qu) => $qu->where('name', 'ILIKE', "%{$search}%"));
+                });
+            })
+            ->with(['pengaju', 'kurator'])
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        $stats = [
+            'menunggu'  => (clone $base)->where('status_kurasi', 'menunggu_validasi')->count(),
+            'revisi'    => (clone $base)->where('status_kurasi', 'revisi')->count(),
+            'lolos_p3m' => (clone $base)->where('status_kurasi', 'lolos_p3m')->count(),
+            'ditolak'   => (clone $base)->where('status_kurasi', 'ditolak')->count(),
+            'semua'     => (clone $base)->count(),
+        ];
+
+        return view('rtpu.kurasi', compact('inovasiList', 'stats', 'status', 'search'));
+    }
+
     // ── Halaman Tambah Produk dari Hasil Kurasi ──────────────────────────────
     public function tambahProduk()
     {

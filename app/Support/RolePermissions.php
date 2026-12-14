@@ -20,8 +20,8 @@ class RolePermissions
     {
         return [
             'pengajuan' => ['p3m' => true,  'pimp' => false, 'rtpu' => true],
-            'kurasi'    => ['p3m' => true,  'pimp' => true,  'rtpu' => true],
-            'hpp'       => ['p3m' => false, 'pimp' => true,  'rtpu' => false],
+            'kurasi'    => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
+            'hpp'       => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
             'kyc'       => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
             'etalase'   => ['p3m' => false, 'pimp' => false, 'rtpu' => true],
             'laporan'   => ['p3m' => false, 'pimp' => true,  'rtpu' => true],

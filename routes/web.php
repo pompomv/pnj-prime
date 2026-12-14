@@ -107,6 +107,11 @@ Route::middleware(['auth', 'nocache'])->group(function () {
 
     // ── KELOLA RTPU & SUPERADMIN ──────────────────────────────────────────────
     Route::prefix('rtpu')->name('rtpu.')->group(function () {
+        // Review & Kurasi Usulan Inovasi (modul `kurasi`)
+        Route::middleware('module:kurasi')->group(function () {
+            Route::get('/kurasi', [RtpuController::class, 'kurasiIndex'])->name('kurasi.index');
+        });
+
         // Verifikasi akun eksternal (modul `kyc`)
         Route::middleware('module:kyc')->group(function () {
             Route::get('/kyc', [RtpuController::class, 'kyc'])->name('kyc');

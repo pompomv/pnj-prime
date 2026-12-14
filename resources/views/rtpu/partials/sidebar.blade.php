@@ -9,8 +9,11 @@
   $pendingKycCount = \App\Models\User::where('role', 'eksternal')
       ->where('status_verifikasi', 'menunggu')
       ->count();
+  $pendingKurasiCount = \App\Models\Inovasi::whereIn('status_kurasi', ['menunggu_validasi', 'revisi'])
+      ->count();
 
   $canPengajuan = RolePermissions::allows($rtpuUser, 'pengajuan');
+  $canKurasi    = RolePermissions::allows($rtpuUser, 'kurasi');
   $canHpp       = RolePermissions::allows($rtpuUser, 'hpp');
   $canKyc       = RolePermissions::allows($rtpuUser, 'kyc');
   $canEtalase   = RolePermissions::allows($rtpuUser, 'etalase');
@@ -32,6 +35,9 @@
   $menus[] = $navItem('inventaris', route('dashboard'), 'package', 'Inventaris Produk');
   if ($canPengajuan) {
       $menus[] = $navItem('pengajuan', route('inovasi.create'), 'plus-circle', 'Ajukan Inovasi');
+  }
+  if ($canKurasi) {
+      $menus[] = $navItem('kurasi', route('rtpu.kurasi.index'), 'folder-check', 'Review Usulan', $pendingKurasiCount);
   }
   if ($canHpp) {
       $menus[] = $navItem('hpp', route('harga.index'), 'badge-dollar-sign', 'Penetapan HPP & Harga');

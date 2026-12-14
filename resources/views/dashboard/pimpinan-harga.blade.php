@@ -13,7 +13,7 @@
   @if (auth()->check() && auth()->user()->isP3m())
     @include('p3m.partials.sidebar', ['active' => 'hpp'])
   @elseif (auth()->check() && auth()->user()->isRtpu())
-    @include('rtpu.partials.sidebar', ['active' => 'inventaris'])
+    @include('rtpu.partials.sidebar', ['active' => 'hpp'])
   @else
     @include('pimpinan.partials.sidebar', ['active' => 'hpp'])
   @endif

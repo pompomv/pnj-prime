@@ -47,8 +47,10 @@ class KurasiController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return redirect()->route('dashboard')
-            ->with('success', 'Inovasi "' . $inovasi->judul . '" berhasil disetujui. Menunggu penetapan harga oleh Pimpinan.');
+        $target = Auth::user()?->isRtpu() ? route('rtpu.kurasi.index') : route('dashboard');
+
+        return redirect($target)
+            ->with('success', 'Inovasi "' . $inovasi->judul . '" berhasil disetujui. Silakan tetapkan HPP & Harga Jual.');
     }
 
     // ── Minta Revisi ──────────────────────────────────────────────────────────
@@ -85,7 +87,9 @@ class KurasiController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return redirect()->route('dashboard')
+        $target = Auth::user()?->isRtpu() ? route('rtpu.kurasi.index') : route('dashboard');
+
+        return redirect($target)
             ->with('success', 'Permintaan revisi untuk inovasi "' . $inovasi->judul . '" berhasil dikirim ke pengaju.');
     }
 
@@ -123,7 +127,9 @@ class KurasiController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return redirect()->route('dashboard')
+        $target = Auth::user()?->isRtpu() ? route('rtpu.kurasi.index') : route('dashboard');
+
+        return redirect($target)
             ->with('success', 'Inovasi "' . $inovasi->judul . '" ditolak.');
     }
 }

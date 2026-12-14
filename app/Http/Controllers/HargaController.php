@@ -93,7 +93,7 @@ class HargaController extends Controller
             'ip_address' => request()->ip(),
         ]);
 
-        return redirect()->route('dashboard')
+        return redirect()->route('harga.index')
             ->with('success', 'Harga untuk inovasi "' . $inovasi->judul . '" berhasil ditetapkan. Sekarang RTPU dapat mempublikasikan ke etalase.');
     }
 }

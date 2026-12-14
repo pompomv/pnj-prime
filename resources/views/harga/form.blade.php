@@ -9,15 +9,15 @@
 
 <div class="max-w-3xl mx-auto">
     <div class="mb-6">
-        <a href="{{ route('dashboard') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
+        <a href="{{ route('harga.index') }}" class="text-sm font-medium text-blue-800 hover:underline inline-flex items-center">
             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
             </svg>
-            Kembali ke Dashboard Pimpinan
+            Kembali ke Daftar Penetapan Harga
         </a>
         <h1 class="text-2xl font-bold text-gray-900 mt-2">Penetapan HPP &amp; Harga Pasar</h1>
         <p class="text-gray-500 text-sm mt-0.5">
-            Pimpinan mengesahkan Harga Pokok Penjualan (HPP) dan Harga Jual resmi SK Politeknik Negeri Jakarta.
+            Pengesahan Harga Pokok Penjualan (HPP) dan Harga Jual resmi Politeknik Negeri Jakarta.
         </p>
     </div>
 
@@ -39,11 +39,11 @@
                     {{ $inovasi->tipe_label }}
                 </span>
                 <h2 class="text-lg font-bold text-gray-900 mt-1">{{ $inovasi->judul }}</h2>
-                <p class="text-xs text-gray-500">Pengaju: {{ $inovasi->pengaju?->name }} &bull; Lolos kurasi P3M pada: {{ $inovasi->dikurasi_pada?->format('d M Y') }}</p>
+                <p class="text-xs text-gray-500">Pengaju: {{ $inovasi->pengaju?->name }} &bull; Lolos kurasi pada: {{ $inovasi->dikurasi_pada?->format('d M Y') }}</p>
             </div>
             <div class="text-right">
                 <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
-                    ✓ Lolos P3M
+                    ✓ {{ $inovasi->status_label }}
                 </span>
             </div>
         </div>

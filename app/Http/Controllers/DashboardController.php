@@ -162,22 +162,42 @@ class DashboardController extends Controller
 
     private function dashboardEksternal(User $user)
     {
-        $stats = [];
-        $transaksiList = collect();
+        $stats = [
+            'total_pesanan'       => 0,
+            'pesanan_aktif'       => 0,
+            'menunggu_verifikasi' => 0,
+            'jadwal_terjadwal'    => 0,
+            'lunas'               => 0,
+        ];
+        $transaksiList   = collect();
+        $jadwalMendatang = null;
 
         if ($user->status_verifikasi === 'disetujui') {
-            $stats = [
-                'total_pesanan'  => Transaksi::where('pembeli_id', $user->id)->count(),
-                'pesanan_aktif'  => Transaksi::where('pembeli_id', $user->id)
-                    ->whereIn('status_pembayaran', ['menunggu_pembayaran', 'lunas'])
-                    ->count(),
-            ];
-
             $transaksiList = Transaksi::where('pembeli_id', $user->id)
+                ->with(['items.inovasi', 'items.jadwal', 'rekeningBlu'])
                 ->latest()
                 ->get();
+
+            $jadwals = $transaksiList->flatMap->items
+                ->pluck('jadwal')
+                ->filter();
+
+            $jadwalMendatang = $jadwals
+                ->where('status_jadwal', 'terjadwal')
+                ->sortBy('waktu_mulai')
+                ->first();
+
+            $stats = [
+                'total_pesanan'       => $transaksiList->count(),
+                'pesanan_aktif'       => $transaksiList->whereIn('status_pembayaran', ['menunggu_pembayaran', 'lunas'])->count(),
+                'menunggu_verifikasi' => $transaksiList->where('status_pembayaran', 'menunggu_pembayaran')->count(),
+                'jadwal_terjadwal'    => $jadwals->where('status_jadwal', 'terjadwal')->count(),
+                'lunas'               => $transaksiList->where('status_pembayaran', 'lunas')->count(),
+            ];
         }
 
-        return view('dashboard.eksternal', compact('user', 'stats', 'transaksiList'));
+        $transaksis = $transaksiList;
+
+        return view('dashboard.eksternal', compact('user', 'stats', 'transaksiList', 'transaksis', 'jadwalMendatang'));
     }
 }

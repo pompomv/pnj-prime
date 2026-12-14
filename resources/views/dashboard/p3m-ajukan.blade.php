@@ -28,6 +28,19 @@
   <div class="bg-white rounded-3xl p-6 sm:p-7 border border-[#F0E2D6] space-y-4 text-xs">
     <h2 class="text-base font-extrabold text-slate-900">1. Data Dasar Inovasi &amp; Kategori</h2>
 
+    <div>
+      <label for="pengaju_id" class="block font-extrabold mb-1">Pemilik / Pengaju Inovasi (Dosen atau Mahasiswa PNJ) <span class="text-rose-500">*</span></label>
+      <select id="pengaju_id" name="pengaju_id" required
+              class="w-full px-4 py-2.5 rounded-xl bg-[#FCF9F6] border border-[#E7D4C5] font-bold focus:outline-none focus:border-[#04786B]">
+        <option value="">-- Pilih Dosen / Mahasiswa Pemilik Inovasi --</option>
+        @foreach ($pengajuList ?? [] as $p)
+          <option value="{{ $p->id }}" {{ old('pengaju_id') == $p->id ? 'selected' : '' }}>
+            [{{ strtoupper($p->role) }}] {{ $p->name }}{{ $p->nim_nip ? ' (' . $p->nim_nip . ')' : '' }}
+          </option>
+        @endforeach
+      </select>
+    </div>
+
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="sm:col-span-2">
         <label for="judul" class="block font-extrabold mb-1">Judul Inovasi / Nama Layanan <span class="text-rose-500">*</span></label>

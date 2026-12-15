@@ -247,67 +247,6 @@
     </div>
   </section>
 
-  <!-- ALUR TRANSAKSI & VERIFIKASI RESMI -->
-  <section id="alur-transaksi" class="space-y-8 pt-2">
-    <div class="text-center max-w-xl mx-auto">
-      <span class="text-[10px] font-bold tracking-widest text-[#04786B] uppercase">Tata Kelola Akuntabel</span>
-      <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">Alur Transaksi & Verifikasi Resmi</h2>
-      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-        Pemanfaatan aset inovasi dan jasa pengujian dilindungi regulasi resmi BLU (Badan Layanan Umum) Kementerian Pendidikan dengan audit transparan.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <!-- Step 1 -->
-      <div class="bg-white rounded-2xl p-5 border border-[#F0E2D6] shadow-2xs">
-        <div class="flex items-center justify-between mb-4">
-          <span class="w-8 h-8 rounded-lg bg-[#FBECE0] text-[#8C5828] text-xs font-extrabold flex items-center justify-center">01</span>
-          <i data-lucide="shopping-bag" class="w-4 h-4 text-slate-400"></i>
-        </div>
-        <h3 class="text-sm font-bold text-slate-900">Pilih Produk & Layanan</h3>
-        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-          Eksplorasi spesifikasi teknis purwarupa, layanan kalibrasi, atau modul silabus pelatihan di katalog resmi kami.
-        </p>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="bg-white rounded-2xl p-5 border border-[#F0E2D6] shadow-2xs">
-        <div class="flex items-center justify-between mb-4">
-          <span class="w-8 h-8 rounded-lg bg-[#FBECE0] text-[#8C5828] text-xs font-extrabold flex items-center justify-center">02</span>
-          <i data-lucide="user-check" class="w-4 h-4 text-slate-400"></i>
-        </div>
-        <h3 class="text-sm font-bold text-slate-900">Verifikasi Akun & Legalitas</h3>
-        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-          Pengisian profil instansi atau perorangan untuk penyesuaian klausul MoU, NDA lisensi, atau dokumen SPK pengujian lab.
-        </p>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="bg-white rounded-2xl p-5 border border-[#F0E2D6] shadow-2xs">
-        <div class="flex items-center justify-between mb-4">
-          <span class="w-8 h-8 rounded-lg bg-[#E6F4F1] text-[#04786B] text-xs font-extrabold flex items-center justify-center">03</span>
-          <i data-lucide="landmark" class="w-4 h-4 text-slate-400"></i>
-        </div>
-        <h3 class="text-sm font-bold text-slate-900">Pembayaran Billing BLU Resmi</h3>
-        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-          Penerbitan kode Virtual Account atau Surat Setoran Elektronik ke kas resmi BLU Politeknik Negeri Jakarta.
-        </p>
-      </div>
-
-      <!-- Step 4 -->
-      <div class="bg-white rounded-2xl p-5 border border-[#F0E2D6] shadow-2xs">
-        <div class="flex items-center justify-between mb-4">
-          <span class="w-8 h-8 rounded-lg bg-[#04786B] text-white text-xs font-extrabold flex items-center justify-center">04</span>
-          <i data-lucide="file-check-2" class="w-4 h-4 text-[#04786B]"></i>
-        </div>
-        <h3 class="text-sm font-bold text-slate-900">Serah Terima & BAST</h3>
-        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-          Penyampaian sertifikat uji kalibrasi, pengiriman modul purwarupa teknologi, serta penandatanganan BAST sah.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <!-- BOTTOM CTA BANNER -->
   <section class="rounded-2xl bg-gradient-to-r from-[#04786B] to-[#035C52] p-7 sm:p-10 text-white shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
     <div class="space-y-2.5 max-w-2xl">
